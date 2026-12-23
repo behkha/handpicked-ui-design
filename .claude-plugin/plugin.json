@@ -1,0 +1,14 @@
+{
+  "name": "one-loud-thing-ui-design",
+  "displayName": "One Loud Thing",
+  "version": "2.0.0",
+  "description": "UI design taste for coding agents: quiet surfaces, one loud thing. Buildable rules learned from hand-picked interfaces, with a direction for each kind of product, platform and style.",
+  "author": {
+    "name": "behkha",
+    "url": "https://github.com/behkha"
+  },
+  "homepage": "https://github.com/behkha/one-loud-thing-ui-design",
+  "repository": "https://github.com/behkha/one-loud-thing-ui-design",
+  "license": "MIT",
+  "keywords": ["ui", "design", "taste", "frontend", "dashboard", "landing-page", "ios", "android", "macos"]
+}
