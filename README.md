@@ -1,10 +1,22 @@
+<a href="https://behkha.github.io/handpicked-ui-design/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/still.webp"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/line.webp" width="100%" alt="A line with two cherries sweeps over three pages. Left of it each page as the model builds it by itself, right of it the same page with this skill."></picture></a>
+
 # Handpicked
 
 A UI design skill for Claude Code, Codex and other coding agents. Its rules are learned from designs picked by hand, and they change when the collection does.
 
-![The same money app in five directions: soft, bold and playful on the web, a technical Mac app, a natural Apple Watch app](docs/five-directions.png)
+**[Grab the line yourself →](https://behkha.github.io/handpicked-ui-design/)**
 
-One brief, built five times. What changed is where it runs and how it should look.
+## Before and after
+
+<table>
+<tr><th>Without</th><th>With</th></tr>
+<tr><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/#tuppence"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/phones-without.webp" alt="Three phone apps: money on a green card, a swimming pool with a yellow header, a street in outlined cards"></a></td><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/#tuppence"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/phones-with.webp" alt="The same three apps: spending as stacks of coins, the pool seen from above, one large picture of a ladder"></a></td></tr>
+<tr><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/deliveries/without.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/deliveries-desk-without-1440.webp" alt="A delivery dashboard with a green sidebar and small cards"></a></td><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/deliveries/with.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/deliveries-desk-with-1440.webp" alt="The same dashboard: 121 of 184 in one large block, a chart made of parcels, a list of nine late deliveries"></a></td></tr>
+<tr><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/oncall/without.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/oncall-desk-without-1440.webp" alt="A page for on-call alerts: headline at the left, a card at the right, amber buttons"></a></td><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/oncall/with.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/oncall-desk-with-1440.webp" alt="The same page: a violet city at night with one lit window"></a></td></tr>
+<tr><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/agents/without.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/agents-desk-without-1440.webp" alt="A tool for AI agents with a green sidebar and small text"></a></td><td width="50%"><a href="https://behkha.github.io/handpicked-ui-design/pairs/agents/with.html"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/img/agents-desk-with-1440.webp" alt="The same tool: a refund of $1,284.00 in large figures, one black button to approve it"></a></td></tr>
+</table>
+
+One brief, one model (Claude Sonnet 5.6), one run per side, nothing retouched. On the right the skill was called by name. [All pairs](https://behkha.github.io/handpicked-ui-design/pairs/), with their briefs and both pages.
 
 ## Install
 
@@ -46,17 +58,14 @@ Ask for a screen the way you always do. Say where it runs and how it should look
 - "A landing page for our coffee roastery, editorial."
 - "This dashboard looks generic. Make it better."
 
-Claude Code usually opens the skill by itself: with Claude Sonnet in 56 of 63 test sessions. To be sure, begin your request with `/handpicked-ui-design`. Codex shows its model only the names of skills, so there it may need a hint: type `$` and choose it.
-
 Your words and your project's own design system come first. The skill decides what they leave open.
 
-![The first view of a landing page for a lighthouse to rent, without the skill and with it](docs/without-and-with.png)
+Claude Code usually opens the skill by itself: with Claude Sonnet in 56 of 63 test sessions. To be sure, begin your request with `/handpicked-ui-design`. Codex shows its model only the names of skills, so there it may need a hint: type `$` and choose it.
 
-Same model (Claude Sonnet), same brief, both as they came out.
+<details>
+<summary><b>How it decides</b></summary>
 
-## How it decides
-
-It asks three questions and opens one file for each answer:
+It answers three questions, from your words and your project, and opens the file for each:
 
 | Question | Directions |
 |---|---|
@@ -68,7 +77,14 @@ Your answers win. What you leave open, it takes from the project, then from the 
 
 The values are in one file, [`tokens.css`](skills/handpicked-ui-design/assets/tokens.css): light, warm, cool and dark pages, photo grounds, phones, mock-ups of native apps, Persian and Arabic.
 
-## What it has learned so far
+![The same money app in five directions: soft, bold and playful on the web, a technical Mac app, a natural Apple Watch app](docs/five-directions.png)
+
+One brief, built five times. What changed is where it runs and how it should look.
+
+</details>
+
+<details>
+<summary><b>What it has learned so far</b></summary>
 
 One person picked 133 designs by 77 designers: 130 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 2.0.0, by share of the designers:
 
@@ -82,7 +98,10 @@ This is one taste, measured, and not the truth about design. When the next desig
 
 Android, macOS, Windows, watchOS, brutalist and Material had no designs in the collection. They follow the platforms' own guidance or the habits of the genre, and the agent tells you so when you use them.
 
-## Update
+</details>
+
+<details>
+<summary><b>Update</b></summary>
 
 ```bash
 claude plugin update handpicked-ui-design@handpicked-ui-design
@@ -95,6 +114,8 @@ codex plugin marketplace upgrade handpicked-ui-design
 ```bash
 npx skills update handpicked-ui-design
 ```
+
+</details>
 
 ## License
 
