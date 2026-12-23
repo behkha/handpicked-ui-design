@@ -1,6 +1,6 @@
-# One Loud Thing
+# Handpicked
 
-A UI design skill for Claude Code, Codex and other coding agents. On every screen one thing is loud, and everything around it stays quiet.
+A UI design skill for Claude Code, Codex and other coding agents. Its rules are learned from designs picked by hand, and they change when the collection does.
 
 ![The same money app in five directions: soft, bold and playful on the web, a technical Mac app, a natural Apple Watch app](docs/five-directions.png)
 
@@ -11,29 +11,29 @@ One brief, built five times. What changed is where it runs and how it should loo
 **Claude Code**
 
 ```bash
-claude plugin install one-loud-thing-ui-design --marketplace behkha/one-loud-thing-ui-design
+claude plugin install handpicked-ui-design --marketplace behkha/handpicked-ui-design
 ```
 
 **Codex**
 
 ```bash
-codex plugin marketplace add behkha/one-loud-thing-ui-design
+codex plugin marketplace add behkha/handpicked-ui-design
 ```
 
 ```bash
-codex plugin add one-loud-thing-ui-design@one-loud-thing-ui-design
+codex plugin add handpicked-ui-design@handpicked-ui-design
 ```
 
 **Cursor, GitHub Copilot, Gemini CLI, OpenCode and most others**
 
 ```bash
-npx skills add behkha/one-loud-thing-ui-design
+npx skills add behkha/handpicked-ui-design
 ```
 
 Or, with GitHub's own CLI:
 
 ```bash
-gh skill install behkha/one-loud-thing-ui-design one-loud-thing-ui-design
+gh skill install behkha/handpicked-ui-design handpicked-ui-design
 ```
 
 Start a new session afterwards.
@@ -46,7 +46,7 @@ Ask for a screen the way you always do. Say where it runs and how it should look
 - "A landing page for our coffee roastery, editorial."
 - "This dashboard looks generic. Make it better."
 
-Claude Code usually opens the skill by itself: in clean test sessions for 16 of 20 requests like these. To be sure, type `/one-loud` and choose it. Codex shows its model only the names of skills; there, type `$one-loud`.
+Claude Code usually opens the skill by itself: in clean test sessions for 56 of 63 plain requests. To be sure, type `/handpicked` and choose it. Codex shows its model only the names of skills; there, type `$handpicked`.
 
 Your words and your project's own design system come first. The skill decides what they leave open.
 
@@ -64,36 +64,36 @@ It asks three questions and opens one file for each answer:
 | Where does it run? | web, mobile web, iOS, Android, macOS, Windows, watchOS |
 | How should it look? | minimal, editorial, luxury, brutalist, playful, futuristic, corporate, experimental, glass, Material, soft, cinematic, technical, bold, natural |
 
-A few rules hold in all of them:
+Your answers win. What you leave open, it takes from the project, then from the content.
 
-- One thing leads each view: a figure, a chart, a picture or a sentence.
-- Size makes the hierarchy. Weight stays quiet.
-- On light ground the main button is near-black, so the accent colour is free to mark data, a choice or a state.
-- Blocks part by tone, not by shadows. They sit close together and are roomy inside.
-- Colour comes from the product, not from a palette.
+The values are in one file, [`tokens.css`](skills/handpicked-ui-design/assets/tokens.css): light, warm, cool and dark pages, photo grounds, phones, mock-ups of native apps, Persian and Arabic.
 
-The values are in one file, [`tokens.css`](skills/one-loud-thing-ui-design/assets/tokens.css): light, warm, cool and dark pages, photo grounds, phones, mock-ups of native apps, Persian and Arabic.
+## What it has learned so far
 
-## What it rests on
+One person picked 133 designs by 77 designers: 130 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 2.0.0, by share of the designers:
 
-One person picked 133 designs by 77 designers: 130 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. So this is one taste, measured, and not the truth about design.
+- **96 %** let one thing lead each view: a figure, a chart, a picture or a sentence.
+- **94 %** use no clear shadow. Most part blocks by a step in tone instead.
+- **89 %** give pictures and interface one palette, so the colour comes from the product.
+- **73 %** make the main button near-black on light ground. The accent stays free to mark data, a choice or a state.
+- **70 %** leave more room inside a block than between blocks.
 
-The rules carry a tag that says how firmly each is known: strong, depends on the context, an option, weak, a default, or a house rule. The counts are in [`evidence.md`](skills/one-loud-thing-ui-design/references/evidence.md).
+This is one taste, measured, and not the truth about design. When the next designs say something else, the rules follow in a new version. The rules carry a tag that says how firmly each is known, and the counts are in [`evidence.md`](skills/handpicked-ui-design/references/evidence.md).
 
 Android, macOS, Windows, watchOS, brutalist and Material had no designs in the collection. They follow the platforms' own guidance or the habits of the genre, and the agent tells you so when you use them.
 
 ## Update
 
 ```bash
-claude plugin update one-loud-thing-ui-design@one-loud-thing-ui-design
+claude plugin update handpicked-ui-design@handpicked-ui-design
 ```
 
 ```bash
-codex plugin marketplace upgrade one-loud-thing-ui-design
+codex plugin marketplace upgrade handpicked-ui-design
 ```
 
 ```bash
-npx skills update one-loud-thing-ui-design
+npx skills update handpicked-ui-design
 ```
 
 ## License

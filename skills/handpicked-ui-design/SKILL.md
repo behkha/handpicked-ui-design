@@ -1,12 +1,12 @@
 ---
-name: one-loud-thing-ui-design
-description: Load this before you write or change any user interface, however small - a web page, landing page, dashboard, settings screen, form, table, React or Vue component, HTML or CSS file, SwiftUI or Android screen, Mac or watch app - and before you review one. Use it also when the request says nothing about design, such as "build a page", "add a screen", "create a component", "make it look better" or "this looks generic". It decides what is loud on the screen and how layout, type, colour and spacing follow from that, as buildable rules learned from 130 hand-picked interfaces, with separate directions for 15 kinds of product, 7 platforms and 15 styles, and ready design tokens. Not for work without an interface. It sets the look; a process skill such as impeccable or frontend-design runs the work, so the two go together.
+name: handpicked-ui-design
+description: Open this first whenever the result is something people see on a screen - a page, dashboard, overview, settings, form, table, component or app, in HTML, CSS, React, Vue, SwiftUI, Compose or anything else - before the first line is written, however small the request. A request that lists what to show still leaves open how it looks, and this decides it - what comes first, layout, type, colour, spacing and tokens, as buildable rules learned from 130 hand-picked interfaces, with separate directions for 15 kinds of product, 7 platforms and 15 styles. Use it too for "make it look better", "this looks generic" and design reviews. Load it as well when another skill does a part of the work, such as dataviz for the charts of a dashboard or frontend-design for the process. Not for work without an interface.
 license: MIT
 metadata:
   version: "2.0.0"
 ---
 
-# One Loud Thing
+# Handpicked
 
 **Quiet surfaces, one loud thing.** The ground is off-white or near-black. Soft blocks sit close together with plenty of
 room inside them, parted by tone before lines and never by clear shadows. Black commits, and one vivid colour has a job. One
