@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ostler · Now</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#EFF1F4;--block:#fff;--inset:#E5E8ED;--soft:#F3F5F7;
+  --ink:#12151A;--ink-2:#4D545E;--ink-3:#5F6772;--hair:rgb(18 21 26/.09);--field:#838B96;
+  --accent:#2B4ACB;--accent-tint:#E6EAF9;
+  --good:#1A6B38;--good-t:#E2F2E6;--wait:#7E4B00;--wait-t:#FBEED3;--bad:#A8231B;--bad-t:#FBE6E3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 15px/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0;font-weight:500}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+svg{flex:none}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+aside{padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em;padding:2px 12px 22px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 12px;border-radius:99px;color:var(--ink-2)}
+nav a:hover{background:var(--inset)}
+nav a[aria-current]{background:var(--block);color:var(--ink);font-weight:500}
+.badge{margin-left:auto;min-width:28px;height:28px;border-radius:99px;background:var(--wait-t);color:var(--wait);display:grid;place-items:center;font-size:13px;font-weight:600}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:0 8px;font-size:13px}
+.face{width:32px;height:32px;border-radius:99px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500}
+
+main{padding:16px 24px 24px 12px;max-width:1500px;width:100%;min-width:0}
+header{display:flex;align-items:center;gap:32px;min-height:56px;margin-bottom:12px}
+h1{font-size:24px;letter-spacing:-.02em}
+.day{display:flex;gap:28px;margin-left:auto;align-items:center;color:var(--ink-3);font-size:14px}
+.day b{color:var(--ink);font-weight:500;font-size:20px;letter-spacing:-.02em;margin-right:4px}
+.day .w b{color:var(--wait)}
+.budget{display:flex;align-items:center;gap:12px}
+.meter{display:flex;gap:3px}
+.meter i{width:5px;height:20px;border-radius:9px;background:#CFD4DC}
+.meter i.on{background:var(--accent)}
+.search{display:flex;align-items:center;gap:8px;background:var(--block);border-radius:99px;height:40px;padding:0 14px;width:210px;color:var(--ink-3)}
+.search input{border:0;background:none;width:100%;min-width:0;outline:0}
+.search:focus-within{outline:2px solid var(--ink)}
+
+.work{display:grid;grid-template-columns:292px minmax(0,1fr);gap:14px;align-items:start}
+.queue h2,.recent h2{font-size:17px}
+.queue h2{padding:6px 8px 12px}
+.queue ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.q{width:100%;display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:14px;border-radius:20px;background:var(--inset)}
+.q:hover{background:#DEE2E8}
+.q[aria-pressed=true]{background:var(--block)}
+.q .who{font-size:13px;color:var(--ink-3);display:flex;justify-content:space-between;gap:8px}
+.q .who span:last-child{color:var(--wait);font-weight:500;white-space:nowrap}
+.q .what{font-weight:500;line-height:1.35}
+.mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--m,#ddd);grid-row:span 2}
+
+.card{background:var(--block);border-radius:24px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) 320px;padding:6px}
+.prop{padding:20px 26px 18px 18px;display:flex;flex-direction:column;min-width:0}
+.meta{font-size:13px;color:var(--ink-3);display:flex;align-items:center;gap:8px}
+.case h2{font-size:22px;letter-spacing:-.015em;margin-top:6px;line-height:1.25}
+.figure{font-size:60px;font-weight:450;letter-spacing:-.035em;line-height:1;margin:22px 0 6px}
+.figure small{font-size:.45em;font-weight:400;color:var(--ink-3);letter-spacing:-.01em}
+.to{color:var(--ink-2)}
+.draft{margin-top:18px;border-top:1px solid var(--hair);padding-top:14px;color:var(--ink-2);max-width:62ch}
+.draft b{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-bottom:4px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:20px;flex-wrap:wrap}
+.btn{height:44px;padding:0 20px;border-radius:99px;font-weight:500;border:1px solid var(--field);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.main:hover{background:#2A2F38}
+.btn.stop{margin-left:auto;border-color:transparent;color:var(--bad)}
+.btn.stop:hover{background:var(--bad-t)}
+.trail{background:var(--soft);border-radius:18px;padding:18px 18px 14px}
+.trail h3{font-size:13px;color:var(--ink-3);font-weight:400;margin-bottom:10px}
+.steps{list-style:none;margin:0 0 18px;padding:0}
+.steps li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;padding-bottom:12px;position:relative;font-size:14px;line-height:1.35}
+.steps li::before{content:"";width:10px;height:10px;border-radius:9px;background:var(--accent);margin:4px 2px 0}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:6px;top:17px;bottom:1px;width:2px;background:#CBD2EF}
+.steps li:last-child{font-weight:500}
+.steps li:last-child::before{background:#fff;border:3px solid var(--wait)}
+.steps time{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;font-weight:400}
+.read{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.read button{display:flex;gap:10px;align-items:center;width:100%;background:#fff;border-radius:12px;padding:7px 10px;font-size:13px;line-height:1.3}
+.read button:hover{background:var(--accent-tint)}
+.read svg{width:16px;height:16px;color:var(--ink-3)}
+.read span{min-width:0}
+.read em{display:block;font-style:normal;color:var(--ink-3);font-size:12px}
+.read button[aria-expanded=true] em{color:var(--ink)}
+.edit{margin-top:18px;display:flex;flex-direction:column;gap:12px;max-width:520px}
+.edit label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.edit input,.edit textarea{border:1px solid var(--field);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.edit textarea{min-height:96px;resize:vertical}
+.empty{padding:56px 24px;text-align:center;grid-column:1/-1;font-size:22px}
+
+.recent{margin-top:14px;padding:16px 24px 8px}
+.recent .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{font-size:14px;color:var(--accent);font-weight:500}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{font-weight:400;font-size:13px;color:var(--ink-3);text-align:left;padding:4px 0 6px}
+td{border-top:1px solid var(--hair);height:44px;padding-right:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th.n,td.n{text-align:right;padding-right:28px}
+td:last-child{padding-right:0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;background:var(--inset);color:var(--ink-2)}
+.Done{background:var(--good-t);color:var(--good)}.Waiting{background:var(--wait-t);color:var(--wait)}.Failed{background:var(--bad-t);color:var(--bad)}.Running{background:var(--accent-tint);color:var(--accent)}
+.ag{display:flex;align-items:center;gap:10px}
+.ag i{width:10px;height:10px;border-radius:4px;background:var(--m);box-shadow:inset 0 0 0 10px rgb(18 21 26/.3)}
+
+.page{padding:12px 24px}
+.row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}
+.row:first-child{border:0}
+.row .mark{grid-row:auto}
+.row small{display:block;color:var(--ink-3);font-size:13px}
+.bar{height:8px;border-radius:9px;background:var(--inset);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.switch{width:44px;height:26px;accent-color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:6px 6px 6px 20px;display:flex;align-items:center;gap:16px;white-space:nowrap;box-shadow:0 12px 32px rgb(18 21 26/.2);z-index:9;max-width:calc(100% - 24px)}
+.toast span{overflow:hidden;text-overflow:ellipsis}
+.toast button{background:#fff;color:var(--ink);border-radius:99px;height:36px;padding:0 16px;font-weight:500}
+
+@media (max-width:1180px) and (min-width:761px){
+  .case{grid-template-columns:1fr}
+  header{flex-wrap:wrap;gap:12px}.search{display:none}
+}
+@media (max-width:1100px) and (min-width:761px){
+  .app{grid-template-columns:72px minmax(0,1fr)}
+  .brand span,nav a span:not(.badge),nav .badge,.me span:last-child{display:none}
+  .work{grid-template-columns:240px minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .app{display:block}
+  aside{position:static;height:auto;padding:0;display:block}
+  .brand,.me{display:none}
+  nav{position:fixed;z-index:8;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));flex-direction:row;justify-content:space-between;background:var(--ink);border-radius:99px;padding:5px;gap:0}
+  nav a{flex-direction:column;justify-content:center;gap:1px;height:52px;flex:1;padding:0;color:#C3C8D0;font-size:12px;position:relative}
+  nav a:hover{background:none}
+  nav a[aria-current]{background:#fff}
+  .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;font-size:12px;margin:0}
+  main{padding:16px 14px 92px}
+  header{flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:0 4px}
+  .search{display:none}
+  .day{width:100%;margin:0;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+  .day b{font-size:18px}
+  .budget{width:100%;justify-content:space-between}
+  .work{grid-template-columns:minmax(0,1fr)}
+  .case{grid-template-columns:minmax(0,1fr)}
+  .prop{padding:16px 14px}
+  .figure{font-size:48px}
+  .acts{padding-top:16px;gap:8px}
+  .btn{padding:0 14px;height:48px}.btn.main{flex:1 0 100%}.btn:not(.main){flex:1}
+  .btn.stop{margin:0}
+  .recent{padding:16px 16px 6px}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--hair);padding:10px 0;gap:2px 10px}
+  td{border:0;height:auto;padding:0!important}
+  td:nth-child(1){grid-area:2/1;font-size:13px;color:var(--ink-3)}
+  td:nth-child(1) i{display:none}
+  td:nth-child(2){grid-area:1/1;font-weight:500}
+  td:nth-child(3){display:none}
+  td:nth-child(4){grid-area:2/2;font-size:13px}
+  td:nth-child(5){grid-area:1/2;text-align:right}
+  .toast{bottom:84px}
+}
+@media (prefers-reduced-motion:no-preference){.case>*{animation:in .32s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;translate:0 6px}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="now" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></symbol>
+  <symbol id="runs" viewBox="0 0 20 20"><path d="M7 5h10M7 10h10M7 15h10M3 5h.1M3 10h.1M3 15h.1"/></symbol>
+  <symbol id="agents" viewBox="0 0 20 20"><rect x="3.5" y="6" width="13" height="10" rx="4"/><path d="M10 6V3M7.5 11h.1M12.5 11h.1"/></symbol>
+  <symbol id="budgets" viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="11" rx="3"/><path d="M2.5 8.5h15M13 12.5h1.5"/></symbol>
+  <symbol id="settings" viewBox="0 0 20 20"><path d="M3 6h8M15 6h2M3 14h2M9 14h8"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></symbol>
+  <symbol id="doc" viewBox="0 0 20 20"><path d="M5 3h7l3 3v11H5zM12 3v3h3M8 10h4M8 13h4"/></symbol>
+</svg>
+
+<div class="app">
+<aside>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20C2 12 3 3 12 3s10 9 7 17" fill="none" stroke="#2B4ACB" stroke-width="4" stroke-linecap="round"/><g fill="#fff"><circle cx="5" cy="13" r="1"/><circle cx="7" cy="7" r="1"/><circle cx="17" cy="7" r="1"/><circle cx="19" cy="13" r="1"/></g></svg>
+    <span>Ostler</span>
+  </div>
+  <nav aria-label="Places" id="nav"></nav>
+  <div class="me"><span class="face">NA</span><span>Nadia Achterberg<br><span style="color:var(--ink-3)">Operations</span></span></div>
+</aside>
+
+<main>
+  <header>
+    <h1 id="title">Now</h1>
+    <div class="day" id="day"></div>
+    <label class="search"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 4 4"/></svg><input id="search" placeholder="Search runs" aria-label="Search runs"></label>
+  </header>
+  <div id="view"></div>
+</main>
+</div>
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+
+<script>
+const A={Refunds:'#F4C7B8',Dispatch:'#BFD9F2',Purchasing:'#D6CCF0','Inbox triage':'#C3E3D3',Reconciliation:'#F1DDA8','Stock watch':'#D9DEC0'};
+const glyph={Refunds:'<path d="M7 7H4V4M4.500 7A6.500 6.500 0 1 1 4 12"/>',Dispatch:'<path d="M2.500 6h9v8h-9zM11.500 9h3l3 3v2h-6"/><circle cx="6" cy="14.500" r="1.500"/><circle cx="14" cy="14.500" r="1.500"/>',Purchasing:'<path d="m10 3 7 3.500v7L10 17l-7-3.500v-7zM3 6.500 10 10l7-3.500M10 10v7"/>','Inbox triage':'<path d="M3 11 5 4h10l2 7v5H3zM3 11h4l1 2h4l1-2h4"/>',Reconciliation:'<path d="M4 7h12l-3-3M16 13H4l3 3"/>','Stock watch':'<path d="M3 16V9M8 16V5M13 16v-5M17 16H3"/>'};
+const mark=a=>`<span class="mark" style="--m:${A[a]}" aria-hidden="true"><svg class="i" viewBox="0 0 20 20">${glyph[a]}</svg></span>`;
+
+let queue=[
+ {id:4817,agent:'Refunds',title:'Refund a duplicate charge to Harbor & Finch',short:'Refund $1,284.00 to Harbor & Finch',wait:26,cost:.31,dur:'1m 48s',
+  fig:1284,to:'to Harbor & Finch Ltd · Visa ending 4402 · invoice INV-20931',label:'Message to the customer',
+  msg:'Hi Priya, we charged invoice INV-20931 twice on 19 December. We are returning $1,284.00 to your Visa ending 4402. It should arrive in 3 to 5 working days.',
+  verb:'Approve refund',unit:'Amount, USD',why:'Over the $500 limit',
+  steps:[['Opened ticket #4817','13:44'],['Found two charges, 6 s apart','13:45'],['Checked refund policy','13:45'],['Drafted refund and reply','13:46'],['Waiting for you: over $500','13:46']],
+  read:[['Ticket #4817','Priya Raman, 19 Dec','“We see this invoice on our statement twice. Can you look?”'],['Card ledger','2 charges of $1,284.00','ch_81QK at 09:14:02 and ch_81QM at 09:14:08. Same card, same invoice.'],['Invoice INV-20931','$1,284.00, one order','12 cases of glassware, one shipment, delivered 18 December.'],['Refund policy, §3','Person approves over $500','“Refunds above $500 need approval from Operations.”']]},
+ {id:4822,agent:'Dispatch',title:'Move 14 deliveries off Van 07',short:'Move 14 deliveries off Van 07',wait:11,cost:.22,dur:'52s',
+  fig:14,suffix:'deliveries',to:'from Van 07 to Vans 03 and 11 · today, latest arrival 17:40',label:'Text to 14 recipients',
+  msg:'Your delivery is still coming today, on a different van. New arrival window: between 15:00 and 17:40. Reply STOP to choose another day.',
+  verb:'Approve 14 moves',unit:'Deliveries to move',why:'Sends messages to customers',
+  steps:[['Van 07 reported a flat tyre','13:59'],['Checked capacity of 6 vans','13:59'],['Planned new routes','14:00'],['Waiting for you: texts customers','14:01']],
+  read:[['Driver message','Tomas, Van 07','“Flat on the ring road. Recovery says two hours at least.”'],['Route plan, 23 Dec','14 stops remaining','Van 07: 14 stops between Eastfield and Cole Harbour.'],['Van capacity','Vans 03 and 11 have room','Van 03 takes 8 stops, Van 11 takes 6. No driver goes past 18:00.']]},
+ {id:4825,agent:'Purchasing',title:'Order 400 shipping cartons from Northpack',short:'Order 400 cartons · $612.00',wait:4,cost:.18,dur:'38s',
+  fig:612,to:'to Northpack · 400 double-wall cartons, 40×30×20 cm · arrives 29 December',label:'Note on the order',
+  msg:'Please deliver to Dock B before 11:00. Same specification as PO-7712.',
+  verb:'Send order',unit:'Amount, USD',why:'New purchase order',
+  steps:[['Stock fell to 120 cartons','14:06'],['Compared 3 suppliers','14:07'],['Wrote purchase order','14:08'],['Waiting for you: new order','14:08']],
+  read:[['Stock count','120 cartons left','About 4 days at this week’s rate of 31 a day.'],['Northpack quote','$1.53 per carton','Valid until 31 December. Two other quotes: $1.71 and $1.80.'],['Order PO-7712','Last order, October','500 cartons at $1.49, delivered on time.']]}
+];
+let recent=[
+ ['Stock watch','Count check, aisle 4','running',.07,'Running'],
+ ['Inbox triage','Sort 18 new supplier emails','1m 12s',.24,'Done'],
+ ['Reconciliation','Match 22 December card payouts','4m 06s',1.12,'Done'],
+ ['Dispatch','Confirm tomorrow’s 61 delivery slots','2m 31s',.66,'Done'],
+ ['Refunds','Refund $38.00 to M. Okafor, damaged item','44s',.09,'Done'],
+ ['Purchasing','Request a quote for pallet wrap','3m 02s',.41,'Failed'],
+ ['Inbox triage','Answer 6 “where is my order” emails','1m 55s',.37,'Done'],
+ ['Stock watch','Flag low stock: packing tape','29s',.05,'Done'],
+ ['Reconciliation','Chase 3 unpaid invoices','5m 20s',.98,'Done']
+];
+let runs=42,spent=18.40,sel=0,editing=false,pending=null,q='';
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const place=()=>location.hash.slice(1)||'now';
+const places=[['now','Now'],['runs','Runs'],['agents','Agents'],['budgets','Budgets'],['settings','Settings']];
+
+function chrome(){
+  const p=place();
+  $('#nav').innerHTML=places.map(([k,n])=>`<a href="#${k}" ${k===p?'aria-current="page"':''}><svg class="i"><use href="#${k}"/></svg><span>${n}</span>${k==='now'&&queue.length?`<span class="badge" aria-label="${queue.length} waiting">${queue.length}</span>`:''}</a>`).join('');
+  const lit=Math.round(spent/60*20);
+  $('#day').innerHTML=`<span><b>${runs}</b> runs today</span><span class="w"><b>${queue.length}</b> waiting for approval</span><span class="budget"><span><b>${money(spent)}</b> of $60 spent</span><span class="meter" aria-hidden="true">${Array.from({length:20},(_,i)=>`<i class="${i<lit?'on':''}"></i>`).join('')}</span></span>`;
+  $('#title').textContent=places.find(x=>x[0]===p)?.[1]||'Now';
+  document.title='Ostler · '+$('#title').textContent;
+}
+
+function table(rows){
+  return `<table><colgroup><col style="width:19%"><col><col style="width:11%"><col style="width:10%"><col style="width:100px"></colgroup><thead><tr><th>Agent</th><th>Task</th><th class="n">Duration</th><th class="n">Cost</th><th>State</th></tr></thead><tbody>${rows.map(r=>`<tr><td><span class="ag" style="--m:${A[r[0]]}"><i></i>${r[0]}</span></td><td title="${esc(r[1])}">${esc(r[1])}</td><td class="n">${r[2]}</td><td class="n">${money(r[3])}</td><td><span class="pill ${r[4]}">${r[4]}</span></td></tr>`).join('')||'<tr><td colspan="5">No run matches that search.</td></tr>'}</tbody></table>`;
+}
+const match=r=>(r[0]+' '+r[1]+' '+r[4]).toLowerCase().includes(q);
+
+function caseHTML(r){
+  if(!r) return `<div class="empty">Nothing is waiting for you</div>`;
+  const fig=r.suffix?`${r.fig} <small>${r.suffix}</small>`:`$${Math.floor(r.fig).toLocaleString('en-US')}<small>.${r.fig.toFixed(2).split('.')[1]}</small>`;
+  return `<div class="prop">
+    <p class="meta">${r.agent} agent · run #${r.id} · ${r.dur} · ${money(r.cost)}</p>
+    <h2>${esc(r.title)}</h2>
+    ${editing?`<form class="edit" id="form">
+      <label>${r.unit}<input name="fig" type="number" min="${r.suffix?1:0.01}" max="${r.suffix?14:100000}" step="${r.suffix?1:0.01}" value="${r.fig}" required></label>
+      <label>${r.label}<textarea name="msg" required>${esc(r.msg)}</textarea></label>
+      <div class="acts"><button class="btn main" type="submit">Save changes</button><button class="btn" type="button" data-act="cancel">Cancel</button></div></form>`
+    :`<div class="figure">${fig}</div><p class="to">${esc(r.to)}</p>
+    <div class="draft"><b>${r.label}</b>${esc(r.msg)}</div>
+    <div class="acts"><button class="btn main" data-act="approve">${r.verb}${r.suffix?'':' · '+money(r.fig)}</button><button class="btn" data-act="change">Change</button><button class="btn stop" data-act="stop">Stop run</button></div>`}
+  </div>
+  <div class="trail">
+    <h3>Steps</h3><ol class="steps">${r.steps.map(s=>`<li><span>${s[0]}</span><time>${s[1]}</time></li>`).join('')}</ol>
+    <h3>What it read</h3><ul class="read">${r.read.map(d=>`<li><button aria-expanded="false" data-short="${esc(d[1])}" data-full="${esc(d[2])}"><svg class="i"><use href="#doc"/></svg><span>${d[0]}<em>${d[1]}</em></span></button></li>`).join('')}</ul>
+  </div>`;
+}
+
+function render(){
+  chrome();
+  const p=place(),v=$('#view');
+  if(p==='runs'){
+    const all=[...queue.map(r=>[r.agent,r.short,r.dur,r.cost,'Waiting']),...recent].filter(match);
+    v.innerHTML=`<section class="card recent" style="margin:0"><div class="top"><h2>Latest ${all.length} of ${runs}</h2></div>${table(all)}</section>`;
+  }else if(p==='agents'||p==='budgets'){
+    const d={Refunds:[9,2.10,8],Dispatch:[11,4.85,15],Purchasing:[5,3.20,10],'Inbox triage':[10,3.90,12],Reconciliation:[4,3.75,10],'Stock watch':[3,.60,5]};
+    v.innerHTML=`<section class="card page">${Object.entries(d).map(([a,[n,c,cap]])=>`<div class="row">${mark(a)}<div>${a}${p==='agents'?`<small>${n} runs today · ${queue.filter(x=>x.agent===a).length} waiting</small>`:`<div class="bar"><i style="width:${c/cap*100}%"></i></div>`}</div><div class="num">${p==='agents'?money(c):`${money(c)} <span style="color:var(--ink-3)">of $${cap}</span>`}</div></div>`).join('')}</section>`;
+  }else if(p==='settings'){
+    v.innerHTML=`<section class="card page">${[['Ask before a refund over $500',1],['Ask before messaging customers',1],['Ask before every new purchase order',1],['Stop all agents at the $60 daily budget',1],['Notify me when a run waits longer than 15 minutes',0]].map(([t,on])=>`<label class="row" style="grid-template-columns:1fr auto"><span>${t}</span><input class="switch" type="checkbox" ${on?'checked':''}></label>`).join('')}</section>`;
+  }else{
+    sel=Math.max(0,Math.min(sel,queue.length-1));
+    v.innerHTML=`<div class="work"><section class="queue" aria-label="Waiting for you"><h2>Waiting for you · ${queue.length}</h2><ul>${queue.map((r,i)=>`<li><button class="q" data-i="${i}" aria-pressed="${i===sel}">${mark(r.agent)}<span class="who"><span>${r.agent}</span><span>${r.wait} min</span></span><span class="what">${esc(r.short)}</span></button></li>`).join('')}</ul></section>
+    <article class="card case" aria-live="polite">${caseHTML(queue[sel])}</article></div>
+    <section class="card recent"><div class="top"><h2>Recent runs</h2><a class="link" href="#runs">All ${runs}</a></div>${table(recent.filter(match).slice(0,6))}</section>`;
+  }
+}
+
+/* A decision is held for 8 s so it can be undone before anything leaves. */
+function commit(){ if(!pending)return; clearTimeout(pending.t); pending=null; $('#toast').hidden=true; }
+function decide(kind){
+  commit();
+  const r=queue.splice(sel,1)[0];
+  const row=[r.agent,r.short,r.dur,r.cost,kind==='stop'?'Stopped':'Running'];
+  recent.unshift(row);
+  pending={r,row,i:sel,t:setTimeout(()=>{if(row[4]==='Running')row[4]='Done';commit();render()},8000)};
+  $('#toast span').textContent=kind==='stop'?`Stopped run #${r.id}`:`Approved · #${r.id} goes out in 8 s`;
+  $('#toast').hidden=false; sel=0; editing=false; render();
+}
+$('#toast button').onclick=()=>{
+  if(!pending)return;
+  queue.splice(pending.i,0,pending.r); recent.splice(recent.indexOf(pending.row),1); sel=pending.i; commit(); render();
+};
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.i!==undefined){sel=+b.dataset.i;editing=false;render();
+    if(innerWidth<=760)$('.case').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+  else if(b.dataset.full){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.querySelector('em').textContent=open?b.dataset.full:b.dataset.short;}
+  else if(b.dataset.act==='approve')decide('approve');
+  else if(b.dataset.act==='stop')decide('stop');
+  else if(b.dataset.act){editing=b.dataset.act==='change';render();if(editing)$('#form input').focus();}
+});
+$('#view').addEventListener('submit',e=>{
+  e.preventDefault();
+  const r=queue[sel],f=new FormData(e.target);
+  r.fig=+f.get('fig'); r.msg=f.get('msg');
+  if(r.agent==='Refunds')r.short=`Refund ${money(r.fig)} to Harbor & Finch`;
+  if(r.agent==='Purchasing')r.short=`Order 400 cartons · ${money(r.fig)}`;
+  if(r.agent==='Dispatch'){r.short=r.title=`Move ${r.fig} deliveries off Van 07`;r.verb=`Approve ${r.fig} moves`;r.label=`Text to ${r.fig} recipients`;}
+  editing=false;render();
+});
+$('#search').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&editing){editing=false;render()}});
+addEventListener('hashchange',()=>{editing=false;render();scrollTo(0,0)});
+setInterval(()=>{queue.forEach(r=>r.wait++);if(!editing&&place()==='now'&&!document.activeElement.closest('#view'))render()},60000);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lido · Book a swim</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#EFF2F2;--block:#fff;--inset:#E2E8E9;--ink:#10181B;--ink-2:#4C575B;--ink-3:#5C676B;--water:#0A6590;--water-ink:#08587E;--sun:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,system-ui,sans-serif;background:#C9CDCE;color:var(--ink);min-height:100vh;display:grid;place-items:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.app{width:402px;height:874px;background:var(--ground);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:52px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 40px;font-size:17px;font-weight:600}
+.view{flex:1;display:flex;flex-direction:column;padding:0 20px 100px;min-height:0}
+header{display:flex;justify-content:space-between;align-items:center;height:48px;flex:none}
+h1{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.weather{display:flex;gap:14px;font-size:13px;color:var(--ink-2)}
+.weather span{display:flex;align-items:center;gap:5px}
+.weather b{font-size:17px;font-weight:500;color:var(--ink)}
+svg{display:block;flex:none}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.day{height:58px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2);position:relative;line-height:1.2}
+.day b{font-size:18px;font-weight:500;color:var(--ink)}
+.day[aria-pressed=true]{background:var(--ink);color:#D5DBDD}
+.day[aria-pressed=true] b{color:#fff}
+.day.mine::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:5px;background:var(--water)}
+.day.mine[aria-pressed=true]::after{background:#7FD3F5}
+
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px;background:var(--inset);border-radius:999px;padding:4px}
+.time{height:44px;border-radius:999px;font-size:15px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.time[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgb(16 24 27/.12)}
+.time:disabled{color:var(--ink-3);font-weight:400}
+.time small{display:block;font-size:12px}
+
+.pool{margin-top:12px;flex:1;min-height:0;background:var(--water);border-radius:28px;border:5px solid #fff;color:#fff;display:flex;flex-direction:column;padding:10px 6px 8px;position:relative;overflow:hidden}
+.ripple{position:absolute;inset:0;width:100%;height:100%;opacity:.09;pointer-events:none}
+.speeds{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;font-weight:500;text-align:center;position:relative}
+.speeds span{margin:0 8px;padding-bottom:5px;border-bottom:1.5px solid rgb(255 255 255/.45)}
+.lanes{flex:1;display:grid;grid-template-columns:repeat(6,1fr);margin-top:6px;position:relative}
+.lane{color:#fff;display:flex;flex-direction:column;align-items:center;padding:8px 6px 6px;border-radius:999px;position:relative;min-width:0}
+/* lane ropes */
+.lane+.lane::before{content:"";position:absolute;left:-2px;top:22px;bottom:22px;width:4px;background:repeating-linear-gradient(#fff 0 6px,transparent 6px 8px,#F4A58A 8px 14px,transparent 14px 16px);border-radius:4px;opacity:.75}
+.lane .n{width:32px;height:32px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center;font-size:15px;font-weight:600}
+.slots{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;width:100%;padding:10px 3px}
+.slot{height:24px;border-radius:999px;background:#fff;display:grid;place-items:center}
+.slot.taken{background:rgb(0 28 44/.34)}
+.slot.taken::after{content:"";width:7px;height:7px;border-radius:50%;background:rgb(255 255 255/.6)}
+.free{font-size:24px;font-weight:500;line-height:1;letter-spacing:-.02em}
+.of{font-size:12px;margin-top:3px;height:16px}
+.lane[aria-pressed=true]{background:#fff;color:var(--ink);z-index:1}
+.lane[aria-pressed=true]::before,.lane[aria-pressed=true]+.lane::before{display:none}
+.lane[aria-pressed=true] .n{background:var(--ink);color:#fff}
+.lane[aria-pressed=true] .slot{background:var(--water)}
+.lane[aria-pressed=true] .slot.taken{background:var(--inset)}
+.lane[aria-pressed=true] .slot.taken::after{background:#8B989D}
+.lane .slot.you{background:#FFD9CB;color:#4A1D0E;font-size:12px;font-weight:600}
+.lane .slot.you::after{display:none}
+.lane:focus-visible{outline-color:#fff}
+
+.mine-row{flex:none;margin-top:10px;height:52px;background:#fff;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 14px 0 4px;text-align:left;font-size:15px;width:100%}
+.disc{width:44px;height:44px;border-radius:50%;background:#DCEFF7;color:var(--water-ink);display:grid;place-items:center}
+.mine-row b{font-weight:500}
+.mine-row .r{margin-left:auto;color:var(--ink-3)}
+.commit{flex:none;margin-top:10px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.commit:disabled{background:var(--inset);color:var(--ink-2)}
+
+nav{position:absolute;left:20px;right:20px;bottom:26px;height:64px;background:rgb(255 255 255/.92);backdrop-filter:blur(16px);border-radius:999px;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;box-shadow:0 6px 24px rgb(16 24 27/.09)}
+nav button{border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;color:var(--ink-2)}
+nav button[aria-current=page]{background:var(--inset);color:var(--ink)}
+.home{position:absolute;bottom:8px;left:134px;width:134px;height:5px;border-radius:5px;background:var(--ink)}
+
+.list{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:24px;padding:16px}
+.big{font-size:45px;font-weight:450;letter-spacing:-.03em;line-height:1.05}
+.sub{color:var(--ink-2)}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:48px;gap:12px}
+.row+.row{border-top:1px solid var(--inset)}
+.quiet{margin-top:12px;height:44px;width:100%;border-radius:999px;background:var(--inset);font-weight:500}
+h2{font-size:17px;font-weight:600;margin:12px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="status" aria-hidden="true"><span>9:41</span>
+    <svg width="70" height="13" viewBox="0 0 70 13" fill="#10181B"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M31 3c3 0 5.600 1.100 7.600 3l-1.500 1.500a9 9 0 0 0-12.200 0L23.400 6c2-1.900 4.600-3 7.600-3zm0 4.300c1.700 0 3.300.7 4.500 1.800L31 13l-4.500-3.900a6.500 6.500 0 0 1 4.500-1.800z"/><rect x="43.500" y=".5" width="23" height="12" rx="3.500" fill="none" stroke="#10181B" opacity=".4"/><rect x="45.500" y="2.500" width="19" height="8" rx="2"/><path d="M68 4.500v4c1-.3 1.600-1 1.600-2s-.6-1.700-1.600-2z"/></svg>
+  </div>
+
+  <section class="view" id="book">
+    <header>
+      <h1>Lido</h1>
+      <div class="weather">
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--water)"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 16c3-3 6 3 9 0s6 3 9 0"/></svg>Water <b id="water">19°</b></span>
+        <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/></svg>Air <b id="air">22°</b></span>
+      </div>
+    </header>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <div class="times" id="times" role="group" aria-label="Time"></div>
+    <div class="pool">
+      <svg class="ripple" aria-hidden="true"><defs><pattern id="w" width="90" height="44" patternUnits="userSpaceOnUse"><path d="M0 12q22 -14 45 0t45 0M-45 34q22 14 45 0t45 0t45 0t45 0" fill="none" stroke="#fff" stroke-width="5"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg>
+      <div class="speeds" aria-hidden="true"><span>Slow</span><span>Medium</span><span>Fast</span></div>
+      <div class="lanes" id="lanes" role="group" aria-label="Lane, free places"></div>
+    </div>
+    <button class="mine-row" id="next" data-go="swims"></button>
+    <button class="commit" id="commit" aria-live="polite"></button>
+  </section>
+
+  <section class="view" id="swims" hidden>
+    <header><h1>Swims</h1></header>
+    <div class="list" id="swimList"></div>
+  </section>
+
+  <section class="view" id="profile" hidden>
+    <header><h1>Profile</h1></header>
+    <div class="list">
+      <div class="card"><div class="big">Alex Moran</div><div class="sub">Member since May 2024</div></div>
+      <div class="card">
+        <div class="row"><span>Swims this summer</span><b>14</b></div>
+        <div class="row"><span>Usual lane</span><b>4 · medium</b></div>
+        <div class="row"><span>Payment</span><b>Apple Pay</b></div>
+      </div>
+    </div>
+  </section>
+
+  <nav aria-label="Main">
+    <button data-go="book" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.500 15.500h5"/></svg>Book</button>
+    <button data-go="swims"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="6.500" r="2"/><path d="M5 13l5-4 4 4M3 18c3-3 6 3 9 0s6 3 9 0"/></svg>Swims</button>
+    <button data-go="profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profile</button>
+  </nav>
+  <div class="home" aria-hidden="true"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const days=[['Fri',12,'Friday'],['Sat',13,'Saturday'],['Sun',14,'Sunday'],['Mon',15,'Monday'],['Tue',16,'Tuesday'],['Wed',17,'Wednesday'],['Thu',18,'Thursday']];
+const weather=[[19,22],[19,23],[20,25],[20,21],[19,18],[19,20],[20,24]];
+const times=['07:00','08:00','09:00','12:00','17:00','18:00'];
+const cap=[8,8,8,8,6,6], speed=['slow','slow','medium','medium','fast','fast'];
+const friday={'07:00':[0,0,0,0,0,0],'08:00':[5,3,2,6,1,0],'09:00':[6,5,4,3,2,1],'12:00':[2,1,3,4,0,2],'17:00':[4,2,1,2,3,1],'18:00':[7,6,5,5,4,3]};
+const swims=[{d:2,t:'09:00',l:3}];
+let day=0,time='08:00',lane=3;
+
+const free=(d,t,l)=>{
+  let f=friday[t][l];
+  if(d&&t!=='07:00') f=(f+d*(l+2))%(cap[l]+1);
+  if(d===2&&t==='09:00'&&l===3) f=Math.min(f,cap[l]-1);
+  return f - swims.filter(s=>s.fresh&&s.d===d&&s.t===t&&s.l===l).length;
+};
+const mine=()=>swims.find(s=>s.d===day&&s.t===time);
+
+function fix(){
+  if(mine()){lane=mine().l;return}
+  if(free(day,time,lane)>0)return;
+  const open=[0,1,2,3,4,5].filter(l=>free(day,time,l)>0);
+  lane=open.find(l=>speed[l]===speed[lane])??open[0];
+}
+function render(){
+  $('days').innerHTML=days.map((d,i)=>`<button class="day${swims.some(s=>s.d===i)?' mine':''}" data-d="${i}" aria-pressed="${i===day}" aria-label="${d[2]} ${d[1]} June${swims.some(s=>s.d===i)?', you have a swim':''}">${d[0]}<b>${d[1]}</b></button>`).join('');
+  $('times').innerHTML=times.map(t=>{const full=t==='07:00';return `<button class="time" data-t="${t}" aria-pressed="${t===time}" ${full?'disabled':''}>${t}${full?'<small>Full</small>':''}</button>`}).join('');
+  const m=mine();
+  $('lanes').innerHTML=cap.map((c,l)=>{
+    const f=free(day,time,l), here=m&&m.l===l;
+    let s='';
+    for(let k=0;k<c;k++){
+      const you=here&&k===c-f-1;
+      s+=`<i class="slot${k<c-f?' taken':''}${you?' you':''}">${you?'You':''}</i>`;
+    }
+    return `<button class="lane" data-l="${l}" aria-pressed="${l===lane}" ${(!f&&!here)||(m&&!here)?'disabled':''} aria-label="Lane ${l+1}, ${speed[l]}, ${f?f+' of '+c+' free':'full'}"><span class="n">${l+1}</span><span class="slots">${s}</span><span class="free">${f||'Full'}</span><span class="of">${f?'of '+c:''}</span></button>`;
+  }).join('');
+  $('water').textContent=weather[day][0]+'°';
+  $('air').textContent=weather[day][1]+'°';
+  const next=[...swims].sort((a,b)=>a.d-b.d)[0];
+  $('next').hidden=!next;
+  if(next)$('next').innerHTML=`<span class="disc"><svg class="i" viewBox="0 0 24 24"><circle cx="16" cy="6.500" r="2"/><path d="M5 13l5-4 4 4M3 18c3-3 6 3 9 0s6 3 9 0"/></svg></span><span><b>Your swim</b> · ${days[next.d][0]} ${days[next.d][1]}, ${next.t}, lane ${next.l+1}</span><svg class="i r" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>`;
+  const b=$('commit');
+  b.disabled=!!m;
+  b.textContent=m?`Booked · ${days[day][0]} ${time}, lane ${m.l+1}`:`Book ${days[day][0]} ${time}, lane ${lane+1} · €4.50`;
+  $('swimList').innerHTML=swims.length?[...swims].sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t)).map(s=>`<div class="card"><div class="big">${s.t}</div><div>${days[s.d][2]} ${days[s.d][1]} June</div><div class="sub">Lane ${s.l+1} · ${speed[s.l]} · €4.50</div><button class="quiet" data-cancel="${swims.indexOf(s)}">Cancel swim</button></div>`).join(''):'<div class="card">No swims booked</div><button class="quiet" data-go="book">Book a swim</button>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.go){
+    for(const v of ['book','swims','profile'])$(v).hidden=v!==d.go;
+    document.querySelectorAll('nav button').forEach(n=>n.dataset.go===d.go?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
+    return;
+  }
+  let again;
+  if(d.d){day=+d.d;again=`[data-d="${d.d}"]`;fix()}
+  else if(d.t){time=d.t;again=`[data-t="${d.t}"]`;fix()}
+  else if(d.l){lane=+d.l;again=`[data-l="${d.l}"]`}
+  else if(d.cancel){swims.splice(+d.cancel,1)}
+  else if(b.id==='commit')swims.push({d:day,t:time,l:lane,fresh:true});
+  render();
+  if(again)document.querySelector(again).focus({preventScroll:true});
+});
+render();
+</script>
+</body>
+</html>

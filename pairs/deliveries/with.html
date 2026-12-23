@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Wainwright</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;450;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ground:#F2F1EE;--block:#fff;--inset:#EAE8E4;
+  --ink:#171513;--ink-2:#55514C;--ink-3:#6A6660;--hair:rgb(23 21 19/.09);--field:#88847D;
+  --kraft:#B98149;--kraft-pale:#E3C9A8;--last:#D9D6D0;
+  --bad:#A8231B;--bad-tint:#FBE6E3;--good:#1A6B38;--good-tint:#E2F2E6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:224px minmax(0,1fr);max-width:1640px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;padding:24px 12px 20px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.02em;padding-left:10px}
+nav{display:flex;flex-direction:column;gap:4px;flex:1}
+nav a{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-radius:999px;color:var(--ink-2);text-decoration:none}
+nav a:hover{background:var(--inset)}
+nav a[aria-current]{background:var(--block);color:var(--ink);font-weight:500}
+nav a:last-child{margin-top:auto}
+.me{display:flex;gap:10px;align-items:center;padding-left:10px;font-size:13px;line-height:1.3;color:var(--ink-3)}
+.me b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--inset);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink-2);flex:none}
+main{padding:18px 24px 32px 12px;min-width:0}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:44px}
+h1{font-size:24px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.date{color:var(--ink-3);margin-right:auto;white-space:nowrap;padding-top:4px}
+.search{display:flex;align-items:center;gap:8px;background:var(--block);border-radius:999px;height:44px;padding:0 16px;width:320px;color:var(--ink-3)}
+.search:focus-within{outline:2px solid var(--ink)}
+.search input{border:0;outline:0;background:none;width:100%;color:var(--ink)}
+.btn{height:44px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:500;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.line{background:var(--block);color:var(--ink);box-shadow:inset 0 0 0 1px rgb(23 21 19/.22)}
+.btn.sm{height:32px;padding:0 14px;font-size:13px}
+.text{background:none;border:0;padding:0;height:32px;color:var(--ink-2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;gap:14px;align-items:start}
+.block{background:var(--block);border-radius:24px;padding:20px 24px;min-width:0}
+h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+#today{grid-column:1;grid-row:1}
+#late{grid-column:2;grid-row:1/3;padding-bottom:8px}
+#runs{grid-column:1;grid-row:2;padding-bottom:10px}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start}
+.figure{font-size:56px;line-height:1;font-weight:450;letter-spacing:-.035em}
+.figure small{font-size:18px;letter-spacing:0;color:var(--ink-3);font-weight:400;margin-left:8px}
+.prog{display:flex;gap:3px;height:12px;margin-top:14px}
+.prog i{border-radius:4px;background:var(--inset)}
+.keys{display:flex;column-gap:18px;margin-top:8px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.vans p{font-size:28px;line-height:1.1;letter-spacing:-.02em}
+.vans p small{font-size:14px;color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.fleet{display:grid;grid-template-columns:repeat(9,24px);gap:6px 5px;margin-top:10px}
+.fleet svg{width:24px;height:16px}
+.charthead{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--hair);gap:8px 12px;flex-wrap:wrap}
+.charthead .keys{margin:0}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:4px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bars{height:138px;display:flex;align-items:flex-end;gap:5px}
+.col{width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.col em{font-style:normal;font-size:12px;color:var(--ink-3);margin-bottom:3px;line-height:1.2}
+.col.now em{color:var(--ink);font-weight:600}
+.last{width:100%;background:var(--last);border-radius:4px}
+/* a stack of cartons: one carton is 25 parcels, tape down the middle */
+.stack{width:100%;display:flex;flex-direction:column-reverse;gap:2px}
+.box{width:100%;background:var(--kraft-pale);border-radius:3px;position:relative;flex:none}
+.box:before{content:"";position:absolute;left:calc(50% - 4px);width:8px;top:0;height:min(5px,100%);background:rgb(255 255 255/.55)}
+.now .box{background:var(--kraft)}
+.plan{width:100%;border-radius:4px;background:repeating-linear-gradient(135deg,#cfc9c0 0 2px,transparent 2px 6px);margin-bottom:2px}
+.day>span{font-size:13px;color:var(--ink-3);padding:0 10px;white-space:nowrap}
+.day.today>span{background:var(--ink);color:#fff;border-radius:999px}
+
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+#late h2{font-size:24px;letter-spacing:-.02em}
+#late h2 b{font-weight:600;color:var(--bad)}
+ul{list-style:none;margin:0;padding:0}
+.item{padding:11px 0 10px;border-top:1px solid var(--hair)}
+.item:first-child{border-top:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item h3{font-size:15px;font-weight:600;min-width:0}
+.min{color:var(--bad);font-weight:600;white-space:nowrap}
+.min small{font-weight:400;font-size:12px;margin-left:3px}
+.meta{font-size:13px;color:var(--ink-3)}
+.why{font-size:14px;margin-top:1px}
+.acts{display:flex;gap:14px;margin-top:8px;align-items:center}
+.ok{color:var(--good);font-size:13px;font-weight:500}
+.more{width:100%;height:44px;border:0;border-top:1px solid var(--hair);background:none;font-weight:500}
+
+.th{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:12px;flex-wrap:wrap}
+.tabs{display:flex;background:var(--inset);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;border-radius:999px;height:30px;padding:0 14px;font-size:13px;color:var(--ink-2)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:500;color:var(--ink-3);text-align:left;padding:4px 8px 6px 0}
+td{border-top:1px solid var(--hair);height:52px;padding:6px 8px 6px 0;line-height:1.3}
+td:last-child,th:last-child{padding-right:0;text-align:right}
+.drv{display:flex;align-items:center;gap:8px}
+.drv .av{width:28px;height:28px;font-size:11px}
+.stops{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stops span:first-child{min-width:48px}
+.bar{width:40px;height:6px;border-radius:9px;background:var(--inset);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--kraft)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--inset)}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.Late{background:var(--bad-tint);color:var(--bad)}
+.pill.On{background:var(--good-tint);color:var(--good)}
+.empty{padding:24px 0;color:var(--ink-3)}
+dialog{border:0;border-radius:24px;padding:24px;width:min(420px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:rgb(23 21 19/.35)}
+dialog h2{font-size:20px;margin-bottom:16px}
+label.f{display:block;font-size:13px;color:var(--ink-2);margin-bottom:12px}
+label.f input,label.f select{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--field);border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);font-size:16px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+@media (max-width:1220px){
+  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  #today,#late,#runs{grid-column:1;grid-row:auto}
+}
+@media (max-width:760px){
+  .app{display:block}
+  aside{position:static;height:auto;padding:14px 16px 0;gap:8px}
+  .me{display:none}
+  .brand{padding:0}
+  nav{flex-direction:row;overflow-x:auto;gap:0;margin:0 -16px;padding:3px 8px;scrollbar-width:none}
+  nav a{padding:0 11px;height:44px;flex:none}
+  nav a svg{display:none}
+  nav a:last-child{margin:0}
+  main{padding:10px 16px 32px}
+  header{flex-wrap:wrap;gap:10px}
+  .date{font-size:13px}
+  header .btn{margin-left:auto;padding:0 16px}
+  .search{order:2;width:100%}
+  .search input{font-size:16px}
+  .grid{gap:12px}
+  .block{padding:18px 16px}
+  #late{order:-1;padding-bottom:6px}
+  .btn.sm,.text{height:44px}
+  .btn.sm{padding:0 18px;font-size:14px}
+  .top{grid-template-columns:minmax(0,1fr);gap:18px}
+  .figure small{display:block;margin:6px 0 0}
+  .vans{border-top:1px solid var(--hair);padding-top:14px}
+  .fleet{grid-template-columns:repeat(9,26px)}
+  .col{width:21px}.bars{gap:3px}
+  .col.prev em{visibility:hidden}
+  .day>span{padding:0 7px}
+  .tabs button{height:36px}
+  #runs thead{display:none}
+  #runs table,#runs tbody{display:block}
+  #runs tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--hair);align-items:center}
+  #runs td{display:block;border:0;height:auto;padding:0;text-align:left}
+  #runs td:nth-child(1){grid-area:1/1;font-weight:600}
+  #runs td:nth-child(6){grid-area:1/2;text-align:right}
+  #runs td:nth-child(2){grid-area:2/1}
+  #runs td:nth-child(3){grid-area:2/2;text-align:right;color:var(--ink-3);font-size:13px}
+  #runs td:nth-child(5){grid-area:3/1;font-size:13px;color:var(--ink-2)}
+  #runs td:nth-child(4){grid-area:3/2;font-size:13px}
+  #runs td:nth-child(5):before{content:"Next: ";color:var(--ink-3)}
+  #runs td.empty{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<svg hidden>
+  <symbol id="home" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.500 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.500"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/></symbol>
+  <symbol id="van" viewBox="0 0 24 24"><path d="M3 17V7a1 1 0 0 1 1-1h10v11M14 9h4l3 4v4h-2M9 17h5M3 17h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="shop" viewBox="0 0 24 24"><path d="M4 9l1.500-5h13L20 9M4 9h16M5.500 9v11h13V9M10 20v-6h4v6"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="vg" viewBox="0 0 24 16"><path d="M1 3a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v11H1zM16 4h3.500L23 8.500V13h-7z" fill="currentColor"/><circle cx="6" cy="13" r="2.500" fill="currentColor" stroke="#fff"/><circle cx="18.500" cy="13" r="2.500" fill="currentColor" stroke="#fff"/></symbol>
+</svg>
+<div class="app">
+<aside>
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke-width="2.500"/><path d="M14 3v22M3 14h22M6.200 6.200l15.600 15.600M21.800 6.200L6.200 21.800" stroke-width="1.500"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg>Wainwright</div>
+  <nav aria-label="Main"></nav>
+  <div class="me"><span class="av">RM</span><span><b>Rosa Mehta</b>Dispatch · Leeds depot</span></div>
+</aside>
+<main>
+  <header>
+    <h1>Overview</h1>
+    <span class="date">Wed 23 Dec · 14:20</span>
+    <label class="search"><svg class="i"><use href="#find"/></svg><input id="q" type="search" placeholder="Search runs, drivers, customers" aria-label="Search"></label>
+    <button class="btn" id="new"><svg class="i"><use href="#plus"/></svg>New run</button>
+  </header>
+  <div class="grid">
+    <section class="block" id="today" aria-label="Today">
+      <div class="top">
+        <div>
+          <p class="figure">121<small>of 184 delivered today</small></p>
+          <div class="prog" role="img" aria-label="121 delivered, 9 late, 54 more to go"><i style="flex:121;background:var(--kraft)"></i><i style="flex:9;background:#C9382F"></i><i style="flex:54"></i></div>
+          <div class="keys"><span><i class="sw" style="background:var(--kraft)"></i>121 done</span><span><i class="sw" style="background:#C9382F"></i>9 late</span><span><i class="sw" style="background:var(--inset)"></i>54 more to go</span></div>
+        </div>
+        <div class="vans"><p>14<small>of 17 vans on the road</small></p><div class="fleet" id="fleet" role="img" aria-label="14 vans out. Van 05 and Van 16 at the depot, Van 11 in the workshop."></div></div>
+      </div>
+      <div class="charthead"><h2>Parcels delivered per day</h2><div class="keys"><span><i class="sw" style="background:var(--last)"></i>Last week</span><span><i class="sw" style="background:var(--kraft)"></i>This week</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,#a39c92 0 2px,#eee 2px 4px)"></i>Planned</span></div></div>
+      <div class="chart" id="chart"></div>
+    </section>
+    <section class="block" id="late" aria-labelledby="lt">
+      <div class="lh"><h2 id="lt"></h2></div>
+      <ul id="lates"></ul>
+      <button class="more" id="more"></button>
+    </section>
+    <section class="block" id="runs" aria-labelledby="rt">
+      <div class="th"><h2 id="rt">Current runs</h2><div class="tabs" role="group" aria-label="Filter runs"></div></div>
+      <table><thead><tr><th>Run</th><th>Driver</th><th>Area</th><th>Stops</th><th>Next stop</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    </section>
+    <section class="block" id="page" hidden style="grid-column:1/-1;grid-row:1"></section>
+  </div>
+</main>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+// run, van, driver, area, done, total, next stop, status
+const runs=[
+['R-104','07','Joel Okafor','Headingley',8,16,'Arndale Pharmacy','Late'],
+['R-109','10','Ben Whitaker','Otley',8,14,'Boroughgate Wines','Late'],
+['R-105','04','Marek Nowak','Pudsey',7,14,'Lowtown Vets','Late'],
+['R-107','08','Danny Cole','Garforth',6,12,'Main Street Dental','Late'],
+['R-113','15','Imran Qureshi','Beeston',7,12,'Cross Flatts Print','Late'],
+['R-101','01','Priya Nair','City Centre',12,15,'Kirkgate Books','On time'],
+['R-102','02','Tom Hartley','Morley',9,13,'14 Queen Street','On time'],
+['R-103','03','Aisha Bello','Horsforth',11,12,'Town Street Deli','On time'],
+['R-106','06','Sian Rees','Roundhay',10,13,'Oakwood Florist','On time'],
+['R-108','09','Fatima Sheikh','Chapel Allerton',9,12,'Regent Street Café','On time'],
+['R-110','12','Grace Adeyemi','Rothwell',10,14,'Marsh Street Surgery','On time'],
+['R-111','13','Luca Ferri','Seacroft',9,12,'York Road Tyres','On time'],
+['R-112','14','Hannah Booth','Guiseley',8,13,'Otley Road Opticians','At stop'],
+['R-114','17','Owen Price','Wetherby',7,12,'Horsefair Kitchens','At stop']];
+// customer, run index, minutes, reason, suggested fix
+const lates=[
+['Calder Medical Supplies',0,47,'Road closed on Otley Road','Move to Van 03'],
+['Brightwell Bakery',1,38,'Flat tyre, now changed','Send new time 15:05'],
+['Moorside Primary School',2,31,'School closes at 15:00','Move to Van 01'],
+['Ashgrove Dental',3,26,'Nobody in at first attempt','Retry at 16:00'],
+['Larkfield Garden Centre',4,22,'Queue at depot loading bay','Send new time 14:55'],
+['Holt & Sons Joinery',0,19,'Road closed on Otley Road','Move to Van 03'],
+['Priory Lane Surgery',2,16,'Traffic on the Ring Road','Send new time 14:50'],
+['Nook Coffee Roasters',1,12,'Earlier stop ran over','Send new time 14:45'],
+['Ellis Hardware',4,8,'Traffic on the M621','Send new time 14:40']].map(a=>({c:a[0],r:a[1],m:a[2],why:a[3],fix:a[4],done:''}));
+let filter='All', showAll=false, view='Overview';
+const q=()=>$('#q').value.trim().toLowerCase();
+const hit=a=>a.join(' ').toLowerCase().includes(q());
+
+function drawRuns(){
+  const list=runs.filter(r=>(filter=='All'||r[7]==filter)&&hit([...r,'Van '+r[1]]));
+  $('.tabs').innerHTML=['All','Late','At stop'].map(f=>`<button aria-pressed="${f==filter}" data-f="${f}">${f} ${runs.filter(r=>f=='All'||r[7]==f).length}</button>`).join('');
+  $('#rows').innerHTML=list.map(r=>`<tr><td>${r[0]}</td><td><span class="drv"><span class="av" aria-hidden="true">${esc(ini(r[2]))}</span>${esc(r[2])}</span></td><td>${esc(r[3])}</td><td><span class="stops"><span>${r[4]} of ${r[5]}</span><span class="bar"><i style="width:${r[4]/r[5]*100}%"></i></span></span></td><td>${esc(r[6])}</td><td><span class="pill ${r[7].split(' ')[0]}">${r[7]}</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No runs match your search.</td></tr>';
+}
+function drawLates(){
+  $('#lt').innerHTML=`<b>${lates.filter(l=>!l.done).length} late</b> to decide`;
+  const found=lates.filter(l=>{const r=runs[l.r];return hit([l.c,l.why,r[0],r[2],'Van '+r[1]])});
+  const shown=showAll||q()?found:found.slice(0,5);
+  $('#lates').innerHTML=shown.map(l=>{const r=runs[l.r],i=lates.indexOf(l);return `<li class="item"><div class="row"><h3>${l.c}</h3><span class="min">${l.m}<small>min late</small></span></div><p class="meta">Van ${r[1]} · ${r[2]} · ${r[0]}</p>${l.done?`<div class="acts"><span class="ok">✓ ${l.done}</span><button class="text" data-undo="${i}">Undo</button></div>`:`<p class="why">${l.why}</p><div class="acts"><button class="btn line sm" data-fix="${i}">${l.fix}</button><button class="text" data-other="${i}" aria-label="Other options for ${l.c}">Other</button></div>`}</li>`}).join('')||'<li class="empty">No late deliveries match.</li>';
+  $('#more').hidden=!!q();
+  $('#more').textContent=showAll?'Show fewer':`Show ${lates.length-5} more`;
+}
+const vanState=n=>n==11?'In workshop':(n==5||n==16)?'At depot':'On the road';
+$('#fleet').innerHTML=Array.from({length:17},(_,i)=>`<svg viewBox="0 0 24 16" style="color:${vanState(i+1)=='On the road'?'var(--ink)':'#CFCBC4'}"><title>Van ${i+1}: ${vanState(i+1)}</title><use href="#vg"/></svg>`).join('');
+
+// day, last week, delivered this week, planned and still open
+const week=[['Mon',171,196,0],['Tue',183,208,0],['Wed',176,121,63],['Thu',190,0,162],['Fri',214,0,0],['Sat',88,0,64]];
+const K=.54;
+const stack=v=>{let h='';for(let n=v;n>0;n-=25)h+=`<i class="box" style="height:${Math.max(2,Math.min(n,25)*K-2)}px"></i>`;return `<div class="stack">${h}</div>`};
+$('#chart').innerHTML=week.map(([d,last,now,plan],i)=>`<div class="day ${i==2?'today':''}"><div class="bars" role="img" aria-label="${d}: last week ${last}, ${now?'this week '+now:i==4?'closed':'planned '+plan}"><div class="col prev"><em>${last}</em><div class="last" style="height:${last*K}px"></div></div><div class="col ${i==2?'now':''}"><em>${now||(i==4?'Shut':plan)}</em>${plan?`<div class="plan" style="height:${plan*K}px"></div>`:''}${stack(now)}</div></div><span>${d}</span></div>`).join('');
+
+const places=[['Overview','home'],['Runs','route'],['Drivers','user'],['Vans','van'],['Customers','shop'],['Settings','cog']];
+function table(h,rows){const f=rows.filter(hit);return `<div style="overflow-x:auto"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${f.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td class="empty" colspan="${h.length}">Nothing matches your search.</td></tr>`}</tbody></table></div>`}
+function route(){
+  view=places.map(p=>p[0]).find(p=>'#'+p.toLowerCase()==location.hash)||'Overview';
+  $('nav').innerHTML=places.map(([n,i])=>`<a href="#${n.toLowerCase()}" ${n==view?'aria-current="page"':''}><svg class="i"><use href="#${i}"/></svg>${n}</a>`).join('');
+  $('h1').textContent=view;document.title=view+' · Wainwright';
+  const over=view=='Overview';
+  $('#today').hidden=$('#late').hidden=!over;
+  $('#runs').hidden=!(over||view=='Runs');
+  $('#runs').style.gridArea=over?'':'1 / 1 / auto / -1';
+  const p=$('#page');p.hidden=over||view=='Runs';
+  if(view=='Drivers')p.innerHTML=table(['Driver','Run','Van','Area'],runs.map(r=>[r[2],r[0],'Van '+r[1],r[3]]));
+  if(view=='Vans')p.innerHTML=table(['Van','State','Driver'],Array.from({length:17},(_,i)=>{const n=String(i+1).padStart(2,'0'),r=runs.find(r=>r[1]==n);return ['Van '+n,vanState(i+1),r?r[2]:'–']}));
+  if(view=='Customers')p.innerHTML=table(['Customer','Run today','Delay'],lates.map(l=>[l.c,runs[l.r][0],l.m+' min late']));
+  if(view=='Settings')p.innerHTML=table(['Setting','Value'],[['Depot','Leeds, Cross Green'],['Count a delivery as late after','5 minutes'],['Text customers about delays','On'],['Working day','07:00 to 18:30']]);
+  drawRuns();drawLates();
+}
+addEventListener('hashchange',route);
+$('#q').addEventListener('input',route);
+
+const dlg=$('#dlg');
+function ask(title,body,label,done){
+  dlg.innerHTML=`<form method="dialog"><h2>${title}</h2>${body}<div class="foot"><button type="button" class="btn line" data-close>Cancel</button><button class="btn" value="yes">${label}</button></div></form>`;
+  dlg.returnValue='';dlg.onclose=()=>dlg.returnValue=='yes'&&done(new FormData(dlg.querySelector('form')));
+  dlg.showModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('close' in d)dlg.close();
+  if(d.f){filter=d.f;drawRuns()}
+  if(d.fix){lates[d.fix].done=lates[d.fix].fix;drawLates()}
+  if(d.undo){lates[d.undo].done='';drawLates()}
+  if(d.other){const l=lates[d.other];ask(l.c,'<label class="f">What should happen<select name="a"><option>Rebooked for tomorrow</option><option>Returned to depot</option><option>Customer will collect</option><option>Kept on run</option></select></label>','Save decision',f=>{l.done=f.get('a');drawLates()})}
+  if(b.id=='more'){showAll=!showAll;drawLates()}
+  if(b.id=='new'){const n='R-'+(101+runs.length);ask('New run '+n,'<label class="f">Driver<input name="d" required></label><label class="f">Van<select name="v"><option>05</option><option>16</option></select></label><label class="f">Area<input name="a" required></label><label class="f">Stops<input name="s" type="number" min="1" max="60" value="12" required></label><label class="f">First stop<input name="x" required></label>','Create run',f=>{runs.unshift([n,f.get('v'),f.get('d'),f.get('a'),0,+f.get('s'),f.get('x'),'Loading']);lates.forEach(l=>l.r++);filter='All';route()})}
+});
+route();
+</script>
+</body>
+</html>

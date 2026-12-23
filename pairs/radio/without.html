@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longwave — volunteer radio from the old signal tower</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0d1b2a;--deep:#081320;--line:#2a3d52;--paper:#efe7d6;--ink:#14202e;--lamp:#ffb545;--red:#e8573f;--mute:#9fb0c2;
+--serif:'Fraunces',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font:400 17px/1.55 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px}
+.logo{font:600 30px var(--serif);text-decoration:none;display:flex;align-items:center;gap:12px;letter-spacing:-.01em}
+nav{display:flex;gap:36px}
+nav a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--lamp)}
+
+.air{position:relative;overflow:hidden;background:linear-gradient(#081320,#132b45 72%,#24405c)}
+.air>svg{position:absolute;right:max(0px,calc(50% - 720px));bottom:0;width:760px;height:100%}
+.air .wrap{position:relative;padding-top:64px;padding-bottom:64px;min-height:640px}
+.col{max-width:700px}
+.live{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--lamp)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--red);animation:p 2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(232,87,63,.15)}}
+h1{font:600 clamp(58px,9vw,128px)/.95 var(--serif);letter-spacing:-.03em;margin:20px 0 12px}
+.host{font:italic 400 30px var(--serif)}
+.host span{font:400 17px var(--sans);color:var(--mute);margin-left:14px;white-space:nowrap}
+.player{margin-top:44px;background:var(--paper);color:var(--ink);border-radius:8px;padding:26px 28px;display:grid;grid-template-columns:auto 1fr;gap:20px 26px;align-items:center}
+.play{width:88px;height:88px;border-radius:50%;border:0;background:var(--lamp);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.play:hover{background:#ffc56c}
+.play svg{width:34px;height:34px;fill:currentColor}
+.now small{display:block;font-size:14px;color:#54616f}
+.now strong{display:block;font:600 32px/1.2 var(--serif)}
+.foot{grid-column:1/-1;border-top:1px solid #cfc4ac;padding-top:18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;font-size:15px}
+.vol{display:flex;align-items:center;gap:12px;font-weight:500}
+input[type=range]{accent-color:var(--ink);width:180px;height:28px}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px;margin-right:10px}
+.eq i{width:3px;height:5px;background:var(--red)}
+.playing .eq i{animation:e .9s infinite alternate ease-in-out}
+.eq i:nth-child(2){animation-delay:-.4s!important}.eq i:nth-child(3){animation-delay:-.7s!important}.eq i:nth-child(4){animation-delay:-.2s!important}
+@keyframes e{to{height:16px}}
+
+section{padding:88px 0}
+h2{font:600 46px/1.1 var(--serif);letter-spacing:-.02em}
+.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-bottom:36px}
+.head p{color:var(--mute)}
+.night{list-style:none;border-top:1px solid var(--line)}
+.night li{display:grid;grid-template-columns:220px 1fr 1fr;gap:8px 24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.night time{font:400 44px/1 var(--serif);color:var(--lamp);font-variant-numeric:tabular-nums}
+.night h3{font:600 30px/1.2 var(--serif)}
+.night p{color:var(--mute)}
+
+.again{background:var(--paper);color:var(--ink)}
+.again .head p{color:#54616f}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.art{display:block;width:100%;aspect-ratio:4/3;border-radius:6px}
+.cards h3{font:600 30px/1.2 var(--serif);margin-top:18px}
+.meta{color:#54616f;margin-bottom:14px}
+.btn{font:600 16px var(--sans);border:2px solid currentColor;background:none;color:inherit;border-radius:99px;padding:10px 22px;cursor:pointer}
+.btn:hover,.btn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.join{background:var(--lamp);color:var(--ink)}
+.join .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.join h2{font-size:clamp(40px,5vw,68px)}
+.join p{margin-top:18px;max-width:52ch}
+.price{justify-self:end;text-align:right}
+.price b{display:block;font:600 clamp(72px,9vw,128px)/1 var(--serif)}
+.price span{display:block;margin-bottom:22px;font-weight:500}
+.price a{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:16px 34px;border-radius:99px}
+.price a:hover{background:#233a55}
+
+footer{background:var(--deep);padding:56px 0 40px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px}
+footer .logo{color:var(--paper);margin-bottom:10px}
+footer nav{flex-wrap:wrap;gap:24px;align-items:flex-start}
+
+@media(max-width:860px){
+.wrap{padding:0 20px}
+header .wrap{flex-direction:column;align-items:flex-start;padding-top:18px;padding-bottom:10px;gap:8px}
+nav{width:100%;justify-content:space-between;gap:12px}
+.air{display:flex;flex-direction:column}
+.air>svg{position:static;order:1;width:100%;height:auto;margin-top:8px}
+.air .wrap{width:100%;padding-top:32px;padding-bottom:0;min-height:0}
+.host{font-size:25px}
+.host span{display:block;margin:4px 0 0}
+.player{padding:20px;gap:18px;margin-top:30px}
+.play{width:68px;height:68px}
+.now strong{font-size:25px}
+.vol{width:100%}.vol input{flex:1}
+section{padding:56px 0}
+h2{font-size:36px}
+.night li{grid-template-columns:96px 1fr;gap:2px 16px;padding:20px 0}
+.night time{font-size:28px;grid-row:span 2}
+.night h3{font-size:23px}
+.cards{grid-template-columns:1fr;gap:44px}
+.join .wrap{grid-template-columns:1fr}
+.price{justify-self:start;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="#listen"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#ffb545" stroke-width="2.4" stroke-linecap="round"><path d="M2 19q4-9 8.500 0t9 0t8.500 0"/><path d="M9 9q6-6 12 0"/></svg>Longwave</a>
+<nav aria-label="Main"><a href="#listen" aria-current="page">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a></nav>
+</div>
+</header>
+
+<main>
+<div class="air" id="listen">
+<svg viewBox="0 0 760 640" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffb545" stop-opacity=".55"/><stop offset="1" stop-color="#ffb545" stop-opacity="0"/></linearGradient></defs>
+<g fill="#efe7d6"><circle cx="90" cy="70" r="1.5"/><circle cx="210" cy="140" r="1"/><circle cx="330" cy="50" r="1.8"/><circle cx="420" cy="180" r="1"/><circle cx="690" cy="70" r="1.5"/><circle cx="730" cy="240" r="1"/><circle cx="260" cy="260" r="1.2"/><circle cx="620" cy="30" r="1"/></g>
+<path d="M530 172L0 90V290Z" fill="url(#beam)"/>
+<g fill="none" stroke="#ffb545" stroke-width="1.5">
+<circle cx="544" cy="104" r="30" opacity=".6"/><circle cx="544" cy="104" r="58" opacity=".35"/><circle cx="544" cy="104" r="90" opacity=".18"/></g>
+<path d="M544 104v36" stroke="#efe7d6" stroke-width="3"/><circle cx="544" cy="104" r="5" fill="#e8573f"/>
+<path d="M506 156l38-22 38 22z" fill="#06101b"/>
+<rect x="514" y="156" width="60" height="36" fill="#ffb545"/>
+<path d="M529 156v36M544 156v36M559 156v36" stroke="#06101b" stroke-width="3"/>
+<rect x="498" y="192" width="92" height="10" fill="#06101b"/>
+<path d="M512 202h64l26 368H486z" fill="#06101b"/>
+<g fill="#ffb545"><rect x="536" y="252" width="16" height="24" rx="8"/><rect x="536" y="352" width="16" height="24" rx="8" opacity=".25"/><rect x="536" y="452" width="16" height="24" rx="8" opacity=".8"/></g>
+<path d="M300 640q90-90 200-86t150 20q60 12 110-4v70z" fill="#06101b"/>
+<path d="M0 600h300M90 620h200M180 582h150" stroke="#6b8aa8" stroke-width="1.5" opacity=".5"/>
+</svg>
+<div class="wrap">
+<div class="col">
+<p class="live"><span class="dot" aria-hidden="true"></span>On air now from the signal tower</p>
+<h1>Night Ferry</h1>
+<p class="host">with Ilse Brandt <span>22:00 to 00:00</span></p>
+<div class="player" id="player">
+<button class="play" id="play" aria-label="Play live stream">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4l14 8-14 8z"/></svg>
+</button>
+<div class="now">
+<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Now playing</small>
+<strong>Harbour Bell</strong>
+The Low Tide Trio
+</div>
+<div class="foot">
+<span><b>2,318</b> people listening</span>
+<label class="vol">Volume <input type="range" id="vol" min="0" max="100" value="70"> <output id="out" for="vol">70</output></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="schedule">
+<div class="wrap">
+<div class="head"><h2>The rest of the night</h2><p>Four volunteers, one transmitter, until morning.</p></div>
+<ol class="night">
+<li><time datetime="00:00">00:00</time><h3>Numbers Station</h3><p>with Oskar Lind</p></li>
+<li><time datetime="02:00">02:00</time><h3>Slow Weather</h3><p>with Maud Kiers</p></li>
+<li><time datetime="06:00">06:00</time><h3>First Kettle</h3><p>with Tomasz Bilski</p></li>
+</ol>
+</div>
+</section>
+
+<section class="again" id="archive">
+<div class="wrap">
+<div class="head"><h2>Hear it again</h2><p>Recent shows from the archive.</p></div>
+<div class="cards">
+<article>
+<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#132b45"/><circle cx="290" cy="84" r="38" fill="#efe7d6"/><circle cx="306" cy="74" r="34" fill="#132b45"/><path d="M70 188h210l-30 34H96z" fill="#e8573f"/><path d="M120 188v-34h110v34" fill="#efe7d6"/><path d="M135 166h14v12h-14zm28 0h14v12h-14zm28 0h14v12h-14z" fill="#ffb545"/><path d="M165 154v-28h22v28" fill="#ffb545"/><g stroke="#6b8aa8" stroke-width="4" fill="none"><path d="M0 232q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/><path d="M0 260q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></g></svg>
+<h3>Night Ferry</h3><p class="meta">16 December · 118 min</p>
+<button class="btn" aria-pressed="false" aria-label="Play Night Ferry, 16 December">Play show</button>
+</article>
+<article>
+<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#8fa6b8"/><g fill="#efe7d6"><circle cx="130" cy="120" r="46"/><circle cx="185" cy="102" r="60"/><circle cx="244" cy="126" r="44"/><rect x="84" y="120" width="204" height="50" rx="25"/></g><g stroke="#14202e" stroke-width="5" stroke-linecap="round"><path d="M120 196l-12 30M170 196l-12 30M220 196l-12 30M270 196l-12 30M145 238l-12 30M195 238l-12 30M245 238l-12 30"/></g></svg>
+<h3>Slow Weather</h3><p class="meta">20 December · 236 min</p>
+<button class="btn" aria-pressed="false" aria-label="Play Slow Weather, 20 December">Play show</button>
+</article>
+<article>
+<svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#e8573f"/><rect x="70" y="64" width="260" height="172" rx="14" fill="#14202e"/><rect x="92" y="84" width="216" height="102" rx="6" fill="#efe7d6"/><path d="M108 104h184" stroke="#14202e" stroke-width="3"/><rect x="128" y="122" width="144" height="46" rx="23" fill="#14202e"/><g fill="#efe7d6" stroke="#ffb545" stroke-width="7" stroke-dasharray="6 6"><circle cx="153" cy="145" r="13"/><circle cx="247" cy="145" r="13"/></g><path d="M122 236l18-32h120l18 32z" fill="#ffb545"/></svg>
+<h3>Tape Club</h3><p class="meta">21 December · 57 min</p>
+<button class="btn" aria-pressed="false" aria-label="Play Tape Club, 21 December">Play show</button>
+</article>
+</div>
+</div>
+</section>
+
+<section class="join" id="members">
+<div class="wrap">
+<div>
+<h2>Keep the lamp lit</h2>
+<p>Longwave is run by volunteers. Members help pay for the transmitter, the streaming bill and the heating at the top of a very draughty tower.</p>
+</div>
+<div class="price">
+<b>€4</b><span>a month, or more if you like</span>
+<a href="mailto:members@longwave.example?subject=Membership">Become a member</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div><a class="logo" href="#listen">Longwave</a><p>Volunteer radio, broadcast from a former signal tower.</p></div>
+<nav aria-label="Footer"><a href="#listen">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a></nav>
+</div>
+</footer>
+
+<script>
+// Front end only: no stream URL yet, so these toggle the interface state.
+const play=document.getElementById('play'),player=document.getElementById('player'),icon=document.getElementById('icon');
+const shows=document.querySelectorAll('.btn');
+function live(on){
+  player.classList.toggle('playing',on);
+  play.setAttribute('aria-label',on?'Pause live stream':'Play live stream');
+  icon.setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l14 8-14 8z');
+}
+function show(btn){
+  shows.forEach(b=>{const on=b===btn;b.setAttribute('aria-pressed',on);b.textContent=on?'Pause':'Play show'});
+}
+play.onclick=()=>{const on=!player.classList.contains('playing');live(on);if(on)show(null)};
+shows.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';show(on?b:null);if(on)live(false)});
+document.getElementById('vol').oninput=e=>document.getElementById('out').value=e.target.value;
+</script>
+</body>
+</html>

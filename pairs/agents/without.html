@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostler · Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#eef0ec;--surface:#fff;--sunk:#f6f7f4;--line:#dde1da;--ink:#17211d;--soft:#5d6963;
+  --green:#1f5c46;--green-bg:#e3efe8;--amber:#8a5300;--amber-bg:#fcefd3;--amber-mark:#d98e04;
+  --red:#a3321f;--red-bg:#fae7e3;--blue:#245a8d;--blue-bg:#e4eef8;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h2{font-size:14px;font-weight:700}
+.app{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:100vh}
+
+nav{background:#163a2e;color:#cfe0d7;padding:18px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;font-size:18px;font-weight:700;padding:0 8px 20px}
+nav button{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 10px;border-radius:7px;text-align:left;font-weight:500}
+nav button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:#ffffff12}
+nav button[aria-current]{background:#ffffff1f;color:#fff}
+nav .count{margin-left:auto;background:#f2b441;color:#2b1d00;border-radius:9px;padding:0 6px;font-size:12px;font-weight:700}
+.who{margin-top:auto;display:flex;gap:9px;align-items:center;padding:0 8px;font-size:12px}
+.av{width:28px;height:28px;border-radius:50%;background:#cfe0d7;color:#163a2e;display:grid;place-items:center;font-weight:700}
+
+main{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.today{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.today h1{font-size:22px;letter-spacing:-.01em;margin-right:auto}
+.today h1 small{display:block;font-size:12px;font-weight:500;color:var(--soft);letter-spacing:0}
+.stat b{display:block;font-size:22px;line-height:1.15;font-weight:600}
+.stat span{font-size:12px;color:var(--soft)}
+.stat.wait b{color:var(--amber)}
+.budget{width:290px}
+.budget b span{font-size:14px;font-weight:500}
+.meter{height:6px;border-radius:3px;background:#d8ddd5;position:relative;margin:3px 0}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--green)}
+.meter u{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink);left:59%}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.head span{font-size:12px;color:var(--soft)}
+.work{display:grid;grid-template-columns:312px minmax(0,1fr);gap:14px;align-items:stretch}
+
+.q{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;box-shadow:inset 3px 0 0 transparent}
+.q:last-child{border-bottom:0}
+.q:hover{background:var(--sunk)}
+.q[aria-pressed=true]{background:#fdf8ec;box-shadow:inset 3px 0 0 var(--amber-mark)}
+.q .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--soft)}
+.q .top em{font-style:normal;font-weight:700;color:var(--amber);white-space:nowrap}
+.q p{font-weight:600;margin-top:3px}
+.q small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.empty{padding:22px 14px;color:var(--soft)}
+
+.fhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fhead h2{font-size:18px;letter-spacing:-.01em}
+.meta{font-size:12px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.acts{display:flex;gap:8px}
+.btn{border:1px solid #c5ccc3;background:var(--surface);border-radius:7px;padding:7px 15px;font-weight:600}
+.btn:hover{background:var(--sunk)}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.go:hover{background:#174735}
+.btn.stop{color:var(--red)}
+.fbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.fbody>div{padding:12px 16px 14px}
+.fbody>div+div{border-left:1px solid var(--line)}
+h3{font-size:12px;color:var(--soft);font-weight:600;margin-bottom:8px}
+ol,ul{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 11px 24px;display:flex;justify-content:space-between;gap:8px}
+.steps li::before{content:"";position:absolute;left:3px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--green)}
+.steps li::after{content:"";position:absolute;left:8px;top:17px;bottom:1px;width:1px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}.steps li:last-child::after{display:none}
+.steps li.wait::before{background:var(--surface);border:3px solid var(--amber-mark)}
+.steps li.run::before{background:var(--surface);border:3px solid var(--blue)}
+.steps li.off::before{background:var(--surface);border:2px solid #b9c1b7}
+.steps li.off{color:var(--soft)}
+.steps time{font:11px var(--mono);color:var(--soft);padding-top:2px}
+.proposal{border:1px solid #ead9ae;background:#fdf8ec;border-radius:8px;padding:11px 13px;margin-bottom:14px}
+.proposal h3{color:var(--amber);margin-bottom:4px}
+.proposal .what{font-weight:600}
+.proposal blockquote{margin:7px 0 0;white-space:pre-line;font-size:13px}
+.proposal textarea{width:100%;margin-top:7px;min-height:88px;border:1px solid #c5ccc3;border-radius:6px;padding:8px;background:#fff;font-size:13px;resize:vertical}
+.reads li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 0;border-top:1px solid var(--line)}
+.reads b{font:500 12px var(--mono);overflow-wrap:anywhere}
+.reads span{grid-column:1/-1;font-size:12px;color:var(--soft)}
+.reads i{font-style:normal;font-size:12px;color:var(--soft)}
+
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--soft);text-align:left;padding:6px 14px;background:var(--sunk)}
+td{padding:6px 14px;border-top:1px solid var(--line);white-space:nowrap}
+td.task{white-space:normal;width:50%}
+.num{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:var(--sunk)}
+td button{background:none;border:0;padding:0;text-align:left}
+.pill{display:inline-block;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:600;white-space:nowrap}
+.Waiting{background:var(--amber-bg);color:var(--amber)}
+.Done,.Approved{background:var(--green-bg);color:var(--green)}
+.Running{background:var(--blue-bg);color:var(--blue)}
+.Failed{background:var(--red-bg);color:var(--red)}
+.Stopped{background:#e9ebe7;color:#4c5751}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 14px;display:flex;gap:14px;align-items:center;z-index:5;box-shadow:0 8px 24px #0003}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:#f2c566;font-weight:700}
+.other{padding:18px}.other li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 0}.other h2{margin-bottom:10px;font-size:18px}
+[hidden]{display:none!important}
+
+@media (max-width:1100px){
+  .work{grid-template-columns:1fr}
+  .budget{width:100%}
+}
+@media (max-width:700px){
+  .app{display:block}
+  nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:5px 4px calc(5px + env(safe-area-inset-bottom));z-index:4}
+  .brand,.who{display:none}
+  nav button{flex:1;flex-direction:column;gap:2px;padding:5px 0;font-size:11px;align-items:center;position:relative}
+  nav .count{position:absolute;top:0;left:calc(50% + 5px);font-size:10px}
+  main{padding:14px 12px 84px;gap:12px}
+  .today{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+  .today h1,.budget{grid-column:1/-1}
+  .fbody{grid-template-columns:1fr}
+  .fbody>div+div{border-left:0;border-top:1px solid var(--line);order:-1}
+  .acts{width:100%}.acts .btn{flex:1;padding:10px 6px}
+  thead{display:none}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:auto auto 1fr auto;gap:2px 12px;padding:10px 14px;border-top:1px solid var(--line)}
+  td{display:block;border:0;padding:0}
+  td.task{grid-column:1/-1;grid-row:1;width:auto;font-weight:600}
+  td.agent{grid-column:1/-1;grid-row:2;font-size:12px;color:var(--soft)}
+  td.num{font-size:12px;text-align:left;grid-row:3}
+  td.state{grid-row:3;grid-column:4}
+  .toast{left:12px;right:12px;bottom:72px;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Places" id="nav">
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f2b441" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 21C4 17 3 14 3 11a9 9 0 0 1 18 0c0 3-1 6-4 10"/></svg>Ostler</div>
+  <button aria-current="page" data-p="Now"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Now<span class="count" id="navcount">3</span></button>
+  <button data-p="Runs"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3.5 6h1M3.5 12h1M3.5 18h1"/></svg>Runs</button>
+  <button data-p="Agents"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/></svg>Agents</button>
+  <button data-p="Budgets"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Budgets</button>
+  <button data-p="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
+  <div class="who"><span class="av">RN</span><span>Rosa Nandakumar<br>Operations</span></div>
+</nav>
+
+<main>
+  <header class="today">
+    <h1 id="title">Now<small>Wednesday 23 December · 14:12</small></h1>
+    <div class="stat"><b>42</b><span>runs today</span></div>
+    <div class="stat wait"><b id="waitn">3</b><span>waiting for approval</span></div>
+    <div class="stat budget">
+      <b>$18.40 <span>of $60 daily budget</span></b>
+      <div class="meter" role="img" aria-label="31% of budget spent, 59% of the day gone"><i style="width:30.7%"></i><u></u></div>
+      <span>$41.60 left · 31% spent, 59% of the day gone</span>
+    </div>
+  </header>
+
+  <div id="now" style="display:contents">
+    <div class="work">
+      <section class="card" aria-label="Runs waiting for a person">
+        <div class="head"><h2>Waiting for you</h2><span>Longest first</span></div>
+        <div id="queue"></div>
+      </section>
+      <section class="card" id="focus" aria-label="Run in focus"></section>
+    </div>
+  </div>
+
+  <section class="card" id="recent">
+    <div class="head"><h2>Recent runs</h2><span>Latest 7 of 42</span></div>
+    <table>
+      <thead><tr><th>Agent</th><th>Task</th><th class="num">Duration</th><th class="num">Cost</th><th>State</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <section class="card other" id="other" hidden></section>
+</main>
+</div>
+<div class="toast" id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script>
+const R = (id,agent,task,dur,cost,state,o={}) => ({id,agent,task,dur,cost,state,...o});
+const runs = [
+ R(4182,"Billing","Refund a duplicate charge to Marlow & Finch","1m 48s",.31,"Waiting",{wait:26,why:"$240.00 refund · over the $100 limit",
+  propose:"Refund $240.00 to the card ending 4417",draft:"Reason: duplicate charge on invoice INV-20931.\nThen email Dana Marlow to say the money arrives in 5–10 working days.",
+  steps:[["Picked up ticket from Dana Marlow","13:44"],["Found two charges of $240.00","13:45"],["Checked no refund was already issued","13:45"],["Drafted refund and customer email","13:46"],["Waiting for approval to refund","13:46"]],
+  reads:[["ticket #7712","“We've been billed twice for December.”","Support"],["ch_8Qf2 · ch_8Qf9","Same amount and invoice, 40 seconds apart","Payments"],["refund-policy.md","Refunds over $100 need a person","Docs"]]}),
+ R(4186,"Support triage","Tell 14 customers their shipment is delayed","3m 05s",.62,"Waiting",{wait:11,why:"Sends email to 14 people",
+  propose:"Send this email to 14 customers",draft:"Subject: Your order will arrive by 30 December\nThe courier missed Tuesday's collection, so your parcel is running late. We've refunded your shipping fee. Sorry for the wait.",
+  steps:[["Spotted a missed courier collection","13:57"],["Matched 14 affected orders","13:58"],["Confirmed new date with courier feed","13:59"],["Drafted the email","14:01"],["Waiting for approval to send","14:01"]],
+  reads:[["courier feed · run 22 Dec","Collection marked missed, rebooked for 28 Dec","Courier"],["orders: delayed_batch","14 orders, 3 of them marked as gifts","Orders"],["tone-guide.md","Say what happened, then what we did","Docs"]]}),
+ R(4189,"Infra","Add workers to clear the export queue","52s",.12,"Waiting",{wait:4,why:"Raises hosting cost by $1.90 an hour",
+  propose:"Scale export workers from 4 to 8",draft:"Scale back to 4 once the queue is under 50 jobs, or after 2 hours.",
+  steps:[["Alert: export queue over 500 jobs","14:07"],["Checked workers are healthy","14:07"],["Estimated 3h to drain at 4 workers","14:08"],["Waiting for approval to scale","14:08"]],
+  reads:[["queue.exports","612 jobs, oldest 38 minutes","Metrics"],["workers/export logs","No errors, just slow year-end reports","Logs"],["runbook: queues","Scaling past 6 workers needs a person","Docs"]]}),
+ R(4191,"Reporting","Build the weekly churn summary","2m 10s",.44,"Running",{steps:[["Pulled cancellations since 16 Dec","14:10"],["Grouping by reason","14:11","run"],["Write the summary","—","off"]],reads:[["subscriptions table","31 cancellations this week","Database"]],out:"A one-page summary posted to #ops."}),
+ R(4190,"Support triage","Label and route 9 new tickets","1m 02s",.18,"Done",{out:"9 tickets labelled and routed: 5 shipping, 3 billing, 1 account."}),
+ R(4188,"Onboarding","Set up a workspace for Kestrel Labs","4m 37s",.91,"Done",{out:"Workspace created and 6 invitations sent."}),
+ R(4187,"Billing","Chase overdue invoice INV-20877","0m 41s",.09,"Failed",{out:"The mail server rejected the address accounts@pellow.co. Nothing was sent."}),
+ R(4185,"Infra","Rotate the staging database password","1m 15s",.14,"Done",{out:"Password rotated and both staging services restarted."}),
+ R(4184,"Reporting","Refresh the finance dashboard","2m 48s",.53,"Done",{out:"Dashboard refreshed with figures to 22 December."}),
+ R(4183,"Onboarding","Import contacts for Bramble Co","0m 22s",.04,"Stopped",{out:"Stopped by Theo Park: the file had duplicate rows."})
+];
+let focus = 4182, editing = false, undo = null, timer;
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const waiting = () => runs.filter(r=>r.state==="Waiting").sort((a,b)=>b.wait-a.wait);
+const pill = s => `<span class="pill ${s}">${s}</span>`;
+
+function render(){
+  const w = waiting(), r = runs.find(x=>x.id===focus);
+  $("#waitn").textContent = $("#navcount").textContent = w.length;
+  $("#navcount").hidden = !w.length;
+  $("#queue").innerHTML = w.map(x=>`<button class="q" data-id="${x.id}" aria-pressed="${x.id===focus}">
+    <span class="top"><span>${x.agent}</span><em>waiting ${x.wait} min</em></span><p>${esc(x.task)}</p><small>${x.why}</small></button>`).join("")
+    || `<p class="empty">Nothing is waiting. New requests show up here.</p>`;
+
+  const isW = r.state==="Waiting";
+  const steps = r.steps || [["Started","—"],[r.state==="Done"?"Finished":r.state,"—"]];
+  const acts = isW ? (editing
+      ? `<button class="btn go" data-a="approve">Approve with changes</button><button class="btn" data-a="cancel">Cancel</button>`
+      : `<button class="btn go" data-a="approve">Approve</button><button class="btn" data-a="change">Change</button><button class="btn stop" data-a="stop">Stop run</button>`)
+    : r.state==="Running" ? `<button class="btn stop" data-a="stop">Stop run</button>` : "";
+  $("#focus").innerHTML = `<div class="fhead"><div><h2>${esc(r.task)}</h2>
+      <div class="meta">${pill(r.state)}<span>${r.agent} agent</span><span>Run ${r.id}</span><span>${r.dur}</span><span>$${r.cost.toFixed(2)}</span></div></div>
+      <div class="acts">${acts}</div></div>
+    <div class="fbody"><div><h3>Steps</h3><ol class="steps">${steps.map((s,i)=>{
+        const last = i===steps.length-1;
+        let cls = s[2]||"", text = s[0];
+        if(last && isW) cls="wait";
+        if(last && r.propose && !isW){cls = r.state==="Stopped"?"off":""; text = r.state==="Stopped"?"Stopped by you, nothing was done":"Approved by you";}
+        return `<li class="${cls}"><span>${text}</span><time>${s[1]}</time></li>`}).join("")}</ol></div>
+      <div>${r.propose ? `<div class="proposal"><h3>${isW?"Proposes":r.state==="Stopped"?"Had proposed":"Approved action"}</h3><p class="what">${r.propose}</p>
+          ${editing?`<textarea id="draft" aria-label="Edit the proposal">${esc(r.draft)}</textarea>`:`<blockquote>${esc(r.draft)}</blockquote>`}</div>`
+        : `<h3>${r.state==="Running"?"Will produce":"Outcome"}</h3><p style="margin-bottom:14px">${r.out}</p>`}
+        ${r.reads?`<h3>Read</h3><ul class="reads">${r.reads.map(x=>`<li><b>${x[0]}</b><i>${x[2]}</i><span>${x[1]}</span></li>`).join("")}</ul>`:""}</div></div>`;
+
+  const list = document.body.dataset.all ? runs : runs.slice().sort((a,b)=>b.id-a.id).slice(0,7);
+  $("#rows").innerHTML = list.slice().sort((a,b)=>b.id-a.id).map(x=>`<tr data-id="${x.id}" class="${x.id===focus?"on":""}">
+    <td class="agent">${x.agent}</td><td class="task"><button>${esc(x.task)}</button></td><td class="num">${x.dur}</td><td class="num">$${x.cost.toFixed(2)}</td><td class="state">${pill(x.state)}</td></tr>`).join("");
+  $("#recent .head span").textContent = `Latest ${list.length} of 42`;
+}
+
+function open(id){
+  focus = id; editing = false;
+  if(current!=="Now") go("Now"); else render();
+  if(innerWidth<=1100) $("#focus").scrollIntoView({behavior:"smooth"});
+}
+function toast(msg){
+  $("#toast span").textContent = msg; $("#toast").hidden = false;
+  clearTimeout(timer); timer = setTimeout(()=>$("#toast").hidden=true,6000);
+}
+$("#queue").onclick = e => {const b=e.target.closest("[data-id]"); if(b) open(+b.dataset.id)};
+$("#rows").onclick = e => {const b=e.target.closest("[data-id]"); if(b) open(+b.dataset.id)};
+$("#focus").onclick = e => {
+  const a = e.target.closest("[data-a]")?.dataset.a; if(!a) return;
+  const r = runs.find(x=>x.id===focus);
+  if(a==="change"){editing=true; render(); $("#draft").focus(); return}
+  if(a==="cancel"){editing=false; render(); return}
+  undo = {r, state:r.state, draft:r.draft};
+  if(editing) r.draft = $("#draft").value;
+  r.state = a==="approve" ? "Approved" : "Stopped";
+  editing = false; render();
+  toast(`Run ${r.id} ${r.state.toLowerCase()}`);
+};
+$("#toast button").onclick = () => {
+  Object.assign(undo.r,{state:undo.state,draft:undo.draft}); $("#toast").hidden=true; open(undo.r.id);
+};
+
+const pages = {
+  Agents:[["Billing","Refunds up to $100 without asking"],["Support triage","Asks before emailing more than 5 people"],["Infra","Asks before scaling past 6 workers"],["Reporting","Read-only"],["Onboarding","Creates workspaces and invitations"]],
+  Budgets:[["Daily limit","$60.00"],["Spent today","$18.40"],["Left today","$41.60"],["Resets","00:00"]],
+  Settings:[["Notify me when a run waits","After 5 minutes"],["Refunds that need approval","Over $100"],["Approvers","Operations team"]]
+};
+let current = "Now";
+function go(p){
+  current = p;
+  document.querySelectorAll("#nav button").forEach(b=>b.dataset.p===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  $("#title").firstChild.textContent = p; document.title = "Ostler · "+p;
+  $("#now").style.display = p==="Now"?"contents":"none";
+  $("#recent").hidden = !(p==="Now"||p==="Runs");
+  $("#recent h2").textContent = p==="Runs"?"Today's runs":"Recent runs";
+  document.body.dataset.all = p==="Runs"?"1":"";
+  $("#other").hidden = !pages[p];
+  if(pages[p]) $("#other").innerHTML = `<h2>${p}</h2><ul>${pages[p].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul>`;
+  render();
+}
+$("#nav").onclick = e => {const b=e.target.closest("[data-p]"); if(b){go(b.dataset.p); scrollTo(0,0)}};
+render();
+</script>
+</body>
+</html>

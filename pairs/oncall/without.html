@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightjar — wakes only the engineer who can fix it</title>
+<meta name="description" content="Nightjar watches your servers, works out who can fix what broke, and wakes only that person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0e1326;--night-2:#171e38;--night-line:#2b3458;--moon:#f4f1e8;--mist:#a7aecb;
+  --paper:#f5f3ec;--ink:#151a2e;--ink-2:#555c75;--line:#dcd8cb;
+  --lamp:#ffb547;--alarm:#ff6b57;--ok:#5fd0a0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.55 var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,54px)}
+h3{font-size:24px;letter-spacing:-.01em;line-height:1.15}
+.wrap{width:min(1200px,100% - 80px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--body);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-lamp{background:var(--lamp);color:#1d1404}
+.btn-lamp:hover{background:#ffc36b}
+.btn-ghost{border-color:currentColor;background:transparent}
+
+/* header */
+.dark{background:var(--night);color:var(--moon)}
+header{position:sticky;top:0;z-index:10;background:rgba(14,19,38,.94);color:var(--moon);border-bottom:1px solid var(--night-line)}
+.nav{display:flex;align-items:center;gap:36px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 23px var(--display);text-decoration:none;letter-spacing:-.02em}
+.nav ul{display:flex;gap:30px;list-style:none;margin-right:auto;font-size:15.5px}
+.nav ul a,.signin{text-decoration:none;color:var(--mist)}
+.nav ul a:hover,.signin:hover{color:var(--moon)}
+.signin{font-size:15.5px}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* hero */
+.hero{overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:76px 0 88px}
+.hero h1{font-size:clamp(44px,5.6vw,80px);line-height:.99}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.lede{font-size:20px;color:var(--mist);margin:26px 0 34px;max-width:33em}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.fine{margin-top:18px;font-size:14.5px;color:var(--mist)}
+
+/* rota board */
+.board{background:var(--night-2);border:1px solid var(--night-line);border-radius:18px;padding:22px 22px 18px}
+.board-top{display:flex;justify-content:space-between;gap:12px;font:500 13px var(--mono);color:var(--mist);padding-bottom:16px;border-bottom:1px solid var(--night-line)}
+.alert{margin:16px 0;padding:14px 16px;border-radius:10px;background:rgba(255,107,87,.11);border:1px solid rgba(255,107,87,.4)}
+.alert b{display:block;font:500 15px var(--mono);color:#ff9284}
+.alert span{font-size:14.5px;color:var(--mist)}
+.team{list-style:none}
+.team li{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;padding:11px 10px;border-radius:10px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--body);background:#29335a;color:#cdd3ee}
+.who{line-height:1.3;font-size:15.5px}
+.who small{display:block;color:var(--mist);font-size:13px}
+.state{font:400 13px var(--mono);color:var(--mist)}
+.team li.woken{background:var(--lamp);color:#1d1404;margin:4px 0}
+.woken .who small,.woken .state{color:#4c3510}
+.woken .state{font-weight:500}
+.woken .av{background:#1d1404;color:var(--lamp);animation:ring 2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(29,20,4,.55)}70%,100%{box-shadow:0 0 0 11px rgba(29,20,4,0)}}
+.board-foot{margin-top:12px;padding-top:14px;border-top:1px solid var(--night-line);font-size:14px;color:var(--mist);display:flex;gap:8px;align-items:center}
+
+section{scroll-margin-top:72px}
+.pad{padding:112px 0}
+.sub{color:var(--ink-2);font-size:19px;margin-top:18px;max-width:34em}
+.dark .sub{color:var(--mist)}
+
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:2px solid var(--ink)}
+.steps li{padding:26px 34px 0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.steps li:first-child{padding-left:0;border-left:0}
+.steps li:last-child{padding-right:0}
+.time{font:500 14px var(--mono);color:#96600a;margin-bottom:14px}
+.steps p{color:var(--ink-2);margin:12px 0 26px}
+.ex{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:400 13px/1.9 var(--mono);min-height:168px}
+.ex div{display:flex;justify-content:space-between;gap:12px}
+.ex .bad{color:#b83220;font-weight:500}
+.ex .mut{color:#6d7389}
+.ex .pick{background:#ffe6bd;margin:0 -8px;padding:0 8px;border-radius:5px;font-weight:500}
+svg.spark{display:block;width:100%;height:62px;margin-bottom:8px}
+
+/* phone */
+.phone-grid{display:grid;grid-template-columns:1fr 380px 1fr;gap:56px;align-items:center;margin-top:64px}
+.note{margin-bottom:48px}
+.note:last-child{margin-bottom:0}
+.note h3{font-size:21px;margin-bottom:8px}
+.note p{color:var(--mist);font-size:16px}
+.phone{width:100%;max-width:380px;margin-inline:auto;background:#000;border:2px solid #444d75;border-radius:54px;padding:11px}
+.screen{background:linear-gradient(#1b2342,#0b0f1f);border-radius:43px;padding:14px 18px 20px;min-height:700px;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--body);padding:0 8px}
+.island{width:96px;height:27px;background:#000;border-radius:20px}
+.bat{width:24px;height:12px;border:1.5px solid var(--moon);border-radius:4px;padding:1.5px}
+.bat i{display:block;height:100%;width:70%;background:var(--moon);border-radius:1px}
+.clock{text-align:center;font:500 62px/1 var(--display);margin:28px 0 4px}
+.date{text-align:center;color:var(--mist);font-size:14px;margin-bottom:22px}
+.card{background:var(--moon);color:var(--ink);border-radius:22px;padding:18px}
+.card .app{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--ink-2)}
+.card h4{font:700 23px/1.15 var(--display);letter-spacing:-.01em;margin:12px 0 6px}
+.card p{font-size:14.5px;line-height:1.45}
+.facts{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.facts span{color:var(--ink-2)}
+.facts b{font:500 12.5px var(--mono);text-align:right}
+.phone-actions{margin-top:auto;padding-top:20px;display:grid;gap:10px}
+.phone-actions button{min-height:52px;border-radius:16px;border:0;font:600 16px var(--body);cursor:pointer;background:#2a3358;color:var(--moon)}
+.phone-actions .ack{background:var(--lamp);color:#1d1404}
+.phone-actions button:disabled{cursor:default}
+.phone-actions button.done{background:var(--ok);color:#06251a}
+.reply{text-align:center;font-size:13px;color:var(--mist);min-height:40px;margin-top:12px}
+
+/* proof */
+.proof{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:center}
+.stat{padding:26px 0;border-top:2px solid var(--ink)}
+.stat b{display:block;font:700 clamp(64px,7vw,104px)/.95 var(--display);letter-spacing:-.04em}
+.stat span{color:var(--ink-2)}
+blockquote{font:500 clamp(28px,3vw,40px)/1.22 var(--display);letter-spacing:-.015em}
+figcaption{display:flex;gap:14px;align-items:center;margin-top:32px;line-height:1.35}
+figcaption .av{width:52px;height:52px;background:var(--night);font-size:15px}
+figcaption small{display:block;color:var(--ink-2);font-size:15px}
+
+/* pricing */
+.pricing{border-top:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+.plan.main{background:var(--night);color:var(--moon);border-color:var(--night)}
+.price{font:700 56px/1 var(--display);letter-spacing:-.03em;margin:22px 0 8px}
+.plan .per{color:var(--ink-2);font-size:15px;min-height:48px}
+.main .per{color:var(--mist)}
+.plan ul{list-style:none;margin:18px 0 30px;border-top:1px solid var(--line)}
+.main ul{border-color:var(--night-line)}
+.plan li{padding:12px 0 0 24px;position:relative;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:2px;top:18px;width:10px;height:5px;border:solid #b5770f;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.main li::before{border-color:var(--lamp)}
+.plan .btn{margin-top:auto}
+
+/* closing + footer */
+.closing{text-align:center;padding:120px 0}
+.closing h2{font-size:clamp(40px,5.4vw,72px);max-width:13em;margin-inline:auto}
+.closing .sub{margin:22px auto 34px}
+.closing .actions{justify-content:center}
+footer{border-top:1px solid var(--night-line);padding:56px 0 36px;font-size:15px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.foot p{color:var(--mist);margin-top:12px;max-width:22em}
+.foot strong{display:block;margin-bottom:12px;font-weight:600}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot ul a{color:var(--mist);text-decoration:none}
+.foot ul a:hover{color:var(--moon)}
+.legal{margin-top:48px;color:var(--mist);font-size:13.5px}
+
+@media (max-width:1000px){
+  .nav ul{display:none}
+  .logo{margin-right:auto}
+  .hero .wrap,.proof{grid-template-columns:1fr;gap:52px}
+  .steps,.plans{grid-template-columns:1fr}
+  .steps{border-top:0;margin-top:44px;gap:44px}
+  .steps li{padding:22px 0 0;border-left:0;border-top:2px solid var(--ink)}
+  .ex{min-height:0}
+  .phone-grid{grid-template-columns:1fr;gap:48px;margin-top:44px}
+  .phone-grid .phone{order:-1}
+  .foot{grid-template-columns:1fr 1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 40px)}
+  .nav{gap:14px;height:64px}
+  .signin{display:none}
+  .hero .wrap{padding:44px 0 56px;gap:40px}
+  .lede{font-size:18px}
+  .actions .btn{width:100%}
+  .board{padding:16px 14px}
+  .board-top{font-size:12px}
+  .pad{padding:72px 0}
+  .screen{min-height:660px;padding-inline:14px}
+  .closing{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bird" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ffb547"/><path d="M4 13c5 0 9 2 12 6 3-4 7-6 12-6-4 2-6 5-7 8l-3 2-2 4-2-4-3-2c-1-3-3-6-7-8z" fill="#0e1326"/></symbol>
+</svg>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#bird"/></svg>Nightjar</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#phone">On the phone</a></li>
+      <li><a href="#customers">Customers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="signin" href="#signin">Sign in</a>
+    <a class="btn btn-lamp" href="#trial">Start free trial</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero dark">
+  <div class="wrap">
+    <div>
+      <h1>Something broke.<br>Wake <em>one person.</em></h1>
+      <p class="lede">Nightjar watches your servers, works out which engineer can fix what just failed, and rings that phone. Everyone else sleeps through it.</p>
+      <div class="actions">
+        <a class="btn btn-lamp" href="#trial">Start free trial</a>
+        <a class="btn btn-ghost" href="#how">See how it decides</a>
+      </div>
+      <p class="fine">Free for teams of 3. Team plan is $19 per person per month.</p>
+    </div>
+
+    <div class="board" role="img" aria-label="Example: at 03:12 the checkout database runs out of connections. Nightjar wakes Priya Raman and lets four others sleep.">
+      <div class="board-top"><span>Tonight's on-call</span><span>Wed 03:12</span></div>
+      <div class="alert"><b>checkout-db: connections exhausted</b><span>Payments failing for 8% of requests since 03:11</span></div>
+      <ul class="team">
+        <li><span class="av">MO</span><span class="who">Marek Olsen<small>Web frontend</small></span><span class="state">asleep</span></li>
+        <li><span class="av">AD</span><span class="who">Amara Diallo<small>Search</small></span><span class="state">asleep</span></li>
+        <li class="woken"><span class="av">PR</span><span class="who">Priya Raman<small>Changed the connection pool yesterday</small></span><span class="state">ringing</span></li>
+        <li><span class="av">JW</span><span class="who">Jonah Weiss<small>Infrastructure</small></span><span class="state">asleep</span></li>
+        <li><span class="av">LC</span><span class="who">Lucía Cabrera<small>Mobile</small></span><span class="state">asleep</span></li>
+      </ul>
+      <div class="board-foot">1 woken, 4 left alone. If Priya doesn't answer in 5 minutes, Jonah is next.</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <h2>What happens when something breaks</h2>
+    <p class="sub">The same night as above, from first symptom to the phone ringing: under a minute.</p>
+    <ol class="steps">
+      <li>
+        <span class="time">03:11:20</span>
+        <h3>It notices</h3>
+        <p>Nightjar reads your metrics, logs and health checks, and learns what a normal Tuesday night looks like. A blip stays a blip. Failing payments don't.</p>
+        <div class="ex" aria-label="Chart: database connections climb to the limit">
+          <svg class="spark" viewBox="0 0 300 62" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 8H300" stroke="#b83220" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+            <path d="M0 50L30 47 60 51 90 46 120 49 150 45 180 48 205 42 225 30 245 16 262 8H300" stroke="#151a2e" stroke-width="2" fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div><span class="mut">db connections</span><span class="bad">500 / 500</span></div>
+          <div><span class="mut">checkout errors</span><span class="bad">8.1%</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="time">03:11:49</span>
+        <h3>It finds the one person who can fix it</h3>
+        <p>It looks at who shipped the last change, who owns the service, who solved this before, and who is on call and reachable tonight.</p>
+        <div class="ex">
+          <div class="pick"><span>Priya Raman</span><span>best match</span></div>
+          <div class="mut"><span>merged pool change</span><span>Tue 16:40</span></div>
+          <div class="mut"><span>fixed this before</span><span>twice</span></div>
+          <div class="mut"><span>on call</span><span>yes</span></div>
+          <div><span>Jonah Weiss</span><span class="mut">backup</span></div>
+        </div>
+      </li>
+      <li>
+        <span class="time">03:12:00</span>
+        <h3>It wakes only them</h3>
+        <p>Priya's phone rings through Do Not Disturb. The rest of the team gets a written summary in the morning. If there's no answer, the backup is called.</p>
+        <div class="ex">
+          <div class="pick"><span>Call Priya</span><span>03:12</span></div>
+          <div><span>Priya acknowledged</span><span class="mut">03:13</span></div>
+          <div><span>Errors back to 0.0%</span><span class="mut">03:24</span></div>
+          <div class="mut"><span>Call Jonah</span><span>not needed</span></div>
+          <div class="mut"><span>Team summary</span><span>08:30</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad dark" id="phone">
+  <div class="wrap">
+    <h2>What the engineer sees at 3 a.m.</h2>
+    <p class="sub">Enough to decide what to do before getting out of bed. No dashboard hunting with one eye open.</p>
+    <div class="phone-grid">
+      <div>
+        <div class="note"><h3>What is broken, in words</h3><p>The first line says who is affected and how badly, so the engineer knows whether this is a fire.</p></div>
+        <div class="note"><h3>Why it was you</h3><p>Every call explains itself. If Nightjar picked wrong, one tap hands it on and it learns from that.</p></div>
+      </div>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="status" aria-hidden="true"><span>03:12</span><span class="island"></span><span class="bat"><i></i></span></div>
+          <div class="clock" aria-hidden="true">03:12</div>
+          <div class="date">Wednesday, 23 December</div>
+          <div class="card">
+            <div class="app"><span>NIGHTJAR</span><span>now</span></div>
+            <h4>Checkout is failing for 8% of customers</h4>
+            <p>You're being called because you changed the connection pool yesterday.</p>
+            <ul class="facts">
+              <li><span>Service</span><b>checkout-db</b></li>
+              <li><span>Suspect change</span><b>pool size 800 → 500</b></li>
+              <li><span>Last time</span><b>rollback, 9 min</b></li>
+            </ul>
+          </div>
+          <div class="phone-actions">
+            <button class="ack" id="ack" type="button">I've got it</button>
+            <button id="pass" type="button">Pass to Jonah</button>
+          </div>
+          <p class="reply" id="reply" aria-live="polite">Jonah is called at 03:17 if you don't answer.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="note"><h3>The likely cause</h3><p>The recent change and what fixed it last time sit right under the headline, ready to act on.</p></div>
+        <div class="note"><h3>Two buttons</h3><p>Take it or pass it. Both are big enough to hit half asleep. Try them on this phone.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="customers">
+  <div class="wrap proof">
+    <div>
+      <div class="stat"><b>71%</b><span>fewer people woken at night</span></div>
+      <div class="stat"><b>1,100</b><span>teams with Nightjar on watch</span></div>
+    </div>
+    <figure>
+      <blockquote>“We used to page a whole channel and hope. Now one person gets the call, and it's the right one. My team has stopped dreading their on-call week.”</blockquote>
+      <figcaption><span class="av" aria-hidden="true">IB</span><span><strong>Idris Bello</strong><small>Head of Platform, Northgate Rail</small></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pad pricing" id="pricing">
+  <div class="wrap">
+    <h2>Pricing you can do in your head</h2>
+    <p class="sub">Count the people who can be woken. That's the bill.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <p class="per">For up to 3 people.</p>
+        <ul><li>Server monitoring and alerts</li><li>Calls to the person on call</li><li>A simple weekly rota</li></ul>
+        <a class="btn btn-ghost" href="#trial">Start for free</a>
+      </div>
+      <div class="plan main">
+        <h3>Team</h3>
+        <div class="price">$19</div>
+        <p class="per">Per person per month.</p>
+        <ul><li>Everything in Free</li><li>Picks who can fix it, not just who is on the rota</li><li>Backup calls when there's no answer</li><li>Morning summaries for everyone else</li></ul>
+        <a class="btn btn-lamp" href="#trial">Start free trial</a>
+      </div>
+      <div class="plan">
+        <h3>Company</h3>
+        <div class="price">On request</div>
+        <p class="per">For larger organisations with their own requirements.</p>
+        <ul><li>Everything in Team</li><li>Single sign-on and audit log</li><li>Help moving from your current pager</li></ul>
+        <a class="btn btn-ghost" href="mailto:sales@nightjar.example">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing dark" id="trial">
+  <div class="wrap">
+    <h2>Let most of your team sleep tonight</h2>
+    <p class="sub">Start a free trial, connect your monitoring, and see who Nightjar would have called.</p>
+    <div class="actions"><a class="btn btn-lamp" href="#signup">Start free trial</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#bird"/></svg>Nightjar</a>
+        <p>Watches your servers at night so your engineers don't have to.</p>
+      </div>
+      <div><strong>Product</strong><ul><li><a href="#how">How it works</a></li><li><a href="#phone">On the phone</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><strong>Company</strong><ul><li><a href="#customers">Customers</a></li><li><a href="#about">About</a></li><li><a href="mailto:hello@nightjar.example">Contact</a></li></ul></div>
+      <div><strong>Trust</strong><ul><li><a href="#status">Status</a></li><li><a href="#security">Security</a></li><li><a href="#privacy">Privacy</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 Nightjar</p>
+  </div>
+</footer>
+
+<script>
+const ack = document.getElementById('ack'), pass = document.getElementById('pass'), reply = document.getElementById('reply');
+const initial = reply.textContent;
+let timer;
+function answer(button, label, message){
+  button.textContent = label;
+  button.classList.add('done');
+  ack.disabled = pass.disabled = true;
+  reply.textContent = message;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    ack.textContent = "I've got it"; pass.textContent = 'Pass to Jonah';
+    button.classList.remove('done');
+    ack.disabled = pass.disabled = false;
+    reply.textContent = initial;
+  }, 4000);
+}
+ack.addEventListener('click', () => answer(ack, "It's yours", 'Backup call cancelled. Nobody else is woken.'));
+pass.addEventListener('click', () => answer(pass, 'Passed to Jonah', 'Calling Jonah now. You can go back to sleep.'));
+</script>
+</body>
+</html>

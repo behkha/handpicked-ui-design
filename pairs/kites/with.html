@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upwind · Kite festival Westkapelle · 23–25 April 2027</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#63BDF2; --paper:#F4F3EE; --white:#FFFFFF; --ink:#0E1A24; --ink-2:#44525D; --night:#0B1522;
+  --red:#FF5A2B; --sand:#EBD9AE; --line:rgb(14 26 36/.14); --m:56px; --sec:128px;
+  --font:"Bricolage Grotesque",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--font);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+svg{display:block;max-width:100%}
+section{scroll-margin-top:16px}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--m)}
+.sec{padding-block:var(--sec)}
+.big{font-weight:800;font-stretch:80%;letter-spacing:-.025em;line-height:.92}
+h2{font-size:clamp(44px,6.2vw,88px)}
+h3{font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:600}
+.btn:hover{background:#263b4d}
+.btn.line{background:transparent;color:var(--ink);height:44px;padding:0 22px}
+.btn.line:hover{background:rgb(255 255 255/.45)}
+
+/* header + hero */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;height:88px;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:-.02em}
+nav{display:flex;gap:32px;font-size:16px;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#menu{display:none}
+.stage{height:clamp(700px,calc(100svh - 88px),820px);position:relative}
+.word{position:absolute;left:0;right:0;top:-6px;text-align:center;font-size:min(29.5vw,424px);font-stretch:75%;font-weight:800;line-height:.86;letter-spacing:-.02em;color:#fff;text-transform:uppercase;white-space:nowrap}
+.whale{position:absolute;z-index:2;width:min(62vw,880px);right:max(8px,calc(50% - 664px));top:214px;overflow:visible;animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-6px) rotate(-.6deg)}to{transform:translateY(10px) rotate(.8deg)}}
+.shore{position:absolute;left:0;bottom:0;width:100%;height:170px;z-index:1}
+.claim{position:absolute;left:max(var(--m),calc(50% - 664px));bottom:52px;z-index:3;width:470px}
+.claim h1{font-size:54px;margin-bottom:14px}
+.claim p{font-weight:600;font-size:18px;margin-bottom:24px}
+
+/* what flies */
+.facts{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end;margin-bottom:56px}
+.facts p{font-size:20px;max-width:42ch}
+.sky{background:var(--sky);border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:40px 16px 28px}
+.kite{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 8px}
+.kite svg{height:230px;width:100%}
+.kite:nth-child(even) svg{transform:translateY(-16px)}
+.kite h3{font-size:22px}
+.kite span{font-size:15px}
+.scale{margin-top:14px;background:var(--white);border-radius:28px;padding:40px 40px 24px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:end}
+.scale .big{font-size:150px}
+.scale .big small{font-size:.45em}
+.scale p{font-weight:600}
+
+/* night */
+.night{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.night .wrap{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:32px;min-height:640px;padding-block:80px}
+.night .time{font-size:clamp(120px,15vw,220px);color:#FFE36E}
+.night h2{margin-bottom:20px}
+.night p{color:#C5D0DC;max-width:38ch;margin-top:24px}
+
+/* programme */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.day h3{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.day h3 span{font-size:16px;font-weight:500;color:var(--ink-2)}
+.day ol{list-style:none;margin:0;padding:0}
+.day li{display:grid;grid-template-columns:58px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.day time{font-weight:700;font-variant-numeric:tabular-nums}
+.day li.hi{background:var(--night);color:#fff;margin:0 -14px;padding-inline:14px;border-radius:12px;border:0}
+
+/* build */
+.build{background:var(--red)}
+.build .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.build h2{margin-bottom:24px}
+.build p{font-size:19px;max-width:40ch;font-weight:500}
+.price{display:flex;align-items:baseline;gap:14px;margin:32px 0 0}
+.price b{font-size:120px}
+.steps{display:grid;grid-template-columns:8fr 12fr 14fr 6fr;gap:4px;margin:44px 0 0;padding:0;list-style:none}
+.steps li{border-top:10px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.3;font-weight:500}
+.steps b{display:block;font-size:22px}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.tickets h2{margin-bottom:20px}
+.free{font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.1;letter-spacing:-.02em;max-width:13ch;margin-top:40px}
+.shop{background:var(--white);border-radius:28px;padding:24px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:14px;color:var(--ink-2);margin-bottom:8px;padding:0}
+.opt{display:flex;justify-content:space-between;align-items:center;position:relative;border-radius:16px;padding:18px 20px;background:#ECEBE5;margin-bottom:4px;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt strong{font-size:21px}
+.opt em{font-style:normal;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.opt:has(input:checked){background:var(--red)}
+.opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ECEBE5;padding:4px;border-radius:99px}
+.seg label{position:relative;text-align:center;border-radius:99px;padding:9px 0;cursor:pointer;font-weight:600}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--ink);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--ink)}
+.count{display:flex;align-items:center;justify-content:space-between;margin:20px 4px}
+.count div{display:flex;align-items:center;gap:8px}
+.count button{width:44px;height:44px;border-radius:50%;border:0;background:#ECEBE5;font-size:22px}
+.count button:disabled{opacity:.35;cursor:default}
+.count output{min-width:36px;text-align:center;font-size:24px;font-weight:700}
+.shop .btn{width:100%;height:58px;font-size:19px}
+#msg{font-size:15px;margin-top:12px;text-align:center}
+
+/* travel */
+.route{display:grid;grid-template-columns:1fr 1.6fr auto;margin-top:64px}
+.leg{position:relative;padding:44px 24px 0 0}
+.leg::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;background:var(--ink)}
+.leg::after{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--paper);border:7px solid var(--ink)}
+.leg:nth-child(2)::before{background:var(--red)}
+.leg:last-child::before{display:none}
+.leg:last-child::after{background:var(--red)}
+.leg h3{margin-bottom:8px}
+.leg p{color:var(--ink-2)}
+
+/* calm */
+.calm{background:var(--sand)}
+.calm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.calm h2{margin-bottom:28px}
+.calm dl{margin:0}
+.calm dl div{padding:18px 0;border-top:1.5px solid rgb(14 26 36/.25)}
+.calm dt{font-weight:700;font-size:21px}
+.calm dd{margin:4px 0 0}
+
+/* end + footer */
+.end{background:var(--sky);text-align:center;padding-top:var(--sec);position:relative;overflow:hidden}
+.end h2{font-size:clamp(68px,12vw,176px);color:#fff;margin-bottom:36px}
+.end .shore{position:relative;display:block;margin-top:40px}
+footer{background:var(--sand);padding-block:8px 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
+footer .logo{font-size:22px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.stick{display:none}
+
+@media (max-width:1100px){
+  .days,.tickets,.build .wrap,.calm .wrap,.facts,.night .wrap{grid-template-columns:1fr}
+  .sky{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .scale{grid-template-columns:1fr}
+  header nav{display:none}
+  #menu{display:block}
+  header .btn{display:none}
+  header nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:80px;margin:0 12px;background:#fff;border-radius:24px;padding:12px 24px;font-size:28px;font-weight:700}
+  header nav.open a{padding:10px 0}
+  #menu{height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--ink);background:transparent;font-weight:600}
+}
+@media (max-width:760px){
+  :root{--m:20px;--sec:80px}
+  header{height:76px}
+  .tether{display:none}
+  .stage{height:auto;display:flex;flex-direction:column}
+  .word{position:static;font-size:34vw;margin-top:4px}
+  .whale{position:relative;width:126%;top:0;right:auto;margin:-9vw 0 0 -4%}
+  .claim{position:static;width:auto;padding:20px var(--m) 8px}
+  .claim h1{font-size:46px}
+  .claim p{font-size:16px}
+  .claim .btn{width:100%;height:56px}
+  .shore{position:relative;height:110px}
+  .facts{gap:24px;margin-bottom:32px}
+  .sky{padding:32px 4px 20px;border-radius:22px}
+  .kite svg{height:160px}
+  .scale{padding:24px 16px 16px;gap:12px}
+  .scale .big{font-size:112px}
+  .night .wrap{padding-block:64px;min-height:0}
+  .days{gap:48px;margin-top:40px}
+  .price b{font-size:96px}
+  .steps{grid-template-columns:1fr 1fr;gap:16px 8px}
+  .shop{padding:12px;margin-inline:-4px}
+  .route{grid-template-columns:1fr;margin-top:40px}
+  .leg{padding:0 0 36px 48px}
+  .leg::before{left:9px;top:0;bottom:0;right:auto;width:8px;height:auto}
+  .stick{display:flex;position:fixed;z-index:20;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));transition:transform .3s,visibility .3s}
+  .stick.off{transform:translateY(120px);visibility:hidden}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.whale{animation:none}.stick{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M19 2 30 13 12 27 4 9z" fill="#FF5A2B"/><path d="M19 2 12 27M4 9l26 4M12 27q-2 5-9 3" stroke="#0E1A24" stroke-width="2" fill="none"/></symbol>
+  <symbol id="whale" viewBox="0 0 930 420" overflow="visible">
+    <g stroke="#0E1A24" stroke-width="1.6" fill="none" opacity=".75">
+      <path d="M190 285 420 420M300 300 420 420M455 300 420 420M575 262 420 420"/>
+    </g>
+    <path d="M22 196C30 96 150 46 290 58c150 12 250 78 390 112 40 8 74-4 98-34 20-30 44-70 100-86 6 40-8 72-42 90 36 4 64 24 74 62-48 4-88-6-116-34-30 34-74 50-126 62-112 56-250 90-390 74C130 288 26 262 22 196z" fill="#FF5A2B"/>
+    <path d="M24 208c70 22 170 18 260 6 120-16 250-10 384 18-112 56-250 90-390 74C134 290 40 262 24 208z" fill="#FFF3DC"/>
+    <g stroke="#FF5A2B" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M46 228c90 20 210 8 330-4M70 250c100 18 220 6 390-4M110 270c90 14 220 2 400-14M180 290c80 8 180-2 290-20"/>
+    </g>
+    <path d="M24 204c70 22 170 18 260 6" stroke="#0E1A24" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M300 232c20 62 70 116 164 130-6-58-40-108-92-138z" fill="#C93A14"/>
+    <path d="M290 58c150 12 250 78 390 112-130-6-250-78-470-93 24-14 50-20 80-19z" fill="#FF8257"/>
+    <circle cx="140" cy="170" r="17" fill="#FFF3DC"/><circle cx="136" cy="170" r="9" fill="#0E1A24"/>
+    <g stroke="#0E1A24" stroke-opacity=".22" stroke-width="2" fill="none"><path d="M290 58c-40 60-40 180-14 246M460 92c-30 50-34 140-12 208M600 146c-18 30-20 70-10 112"/></g>
+  </symbol>
+  <symbol id="shore" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 74q120-10 240 0t240 0 240 0 240 0 240 0 240 0v96H0z" fill="#1C6E9E"/>
+    <path d="M0 140C260 112 520 128 760 112s480-28 680-6v64H0z" fill="#EBD9AE"/>
+    <!-- Westkapelle's iron lighthouse on the dike -->
+    <path d="M1290 108l10-86h20l10 86z" fill="#C93A14"/><path d="M1296 58h28l2 18h-32z" fill="#fff"/><path d="M1297 22h26v-6h-26zM1302 16v-10h16v10z" fill="#0E1A24"/>
+    <g fill="#0E1A24">
+      <g transform="translate(760 108)"><circle cy="-30" r="6"/><path d="M-6-22h12l3 20h-4v18h-4V0h-2v16h-4V-2h-4z"/></g>
+      <g transform="translate(792 118)"><circle cy="-18" r="5"/><path d="M-4-12h8l2 14h-3v10h-2V4h-2v8h-2V2h-3z"/></g>
+      <g transform="translate(1100 112)"><circle cy="-28" r="6"/><path d="M-6-20h12l3 20h-4v16h-4V2h-2v14h-4V0h-4z"/></g>
+    </g>
+  </symbol>
+</svg>
+
+<div class="hero">
+  <header class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg>Upwind</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#flies">What flies</a><a href="#programme">Programme</a><a href="#build">Build a kite</a><a href="#tickets">Tickets</a><a href="#travel">Getting there</a>
+    </nav>
+    <a class="btn line" href="#tickets">Buy tickets</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </header>
+  <div class="stage" id="top">
+    <div class="word" aria-hidden="true">Upwind</div>
+    <svg class="whale" viewBox="0 0 930 420" role="img" aria-label="A giant orange whale kite in flight"><use href="#whale" width="930" height="420"/><g class="tether"><path d="M420 420 424 570" stroke="#0E1A24" stroke-width="1.6" opacity=".75"/><circle cx="424" cy="573" r="7" fill="#0E1A24"/></g></svg>
+    <div class="claim" id="claim">
+      <h1 class="big">A 32-metre whale over the beach</h1>
+      <p>Kite festival · Westkapelle · 23–25 April 2027</p>
+      <a class="btn" id="firstbuy" href="#tickets">Buy tickets · from €18</a>
+    </div>
+    <svg class="shore" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#shore"/></svg>
+  </div>
+</div>
+
+<main>
+<section class="wrap sec" id="flies">
+  <div class="facts">
+    <h2 class="big">140 kites from 19&nbsp;countries</h2>
+    <p>Fighters from Japan, trains of a hundred sails, box kites you could sit inside, and one whale that needs a team of people and a sand anchor to hold it.</p>
+  </div>
+  <div class="sky">
+    <div class="kite">
+      <svg viewBox="0 0 200 230" aria-hidden="true"><path d="M100 160q-20 30 0 70" stroke="#0E1A24" fill="none"/><path d="M55 20h90l20 40-25 95H60L35 60z" fill="#fff"/><circle cx="100" cy="82" r="34" fill="#FF5A2B"/><path d="M55 20 60 155M145 20l-5 135M35 60h130" stroke="#0E1A24" stroke-width="2.5" fill="none"/></svg>
+      <h3>Rokkaku</h3><span>Six-sided fighter from Japan</span>
+    </div>
+    <div class="kite">
+      <svg viewBox="0 0 200 230" aria-hidden="true"><path d="M100 150q20 40-6 80" stroke="#0E1A24" fill="none"/><path d="M100 25 195 140q-50-22-95 10z" fill="#FFE36E"/><path d="M100 25 5 140q50-22 95 10z" fill="#FF5A2B"/><path d="M100 25v125M52 83l48 67 48-67" stroke="#0E1A24" stroke-width="2.5" fill="none"/></svg>
+      <h3>Stunt delta</h3><span>Two lines, loops and dives</span>
+    </div>
+    <div class="kite">
+      <svg viewBox="0 0 200 230" aria-hidden="true"><path d="M100 200v30" stroke="#0E1A24"/><g stroke="#0E1A24" stroke-width="2.5"><path d="M50 40l55-22 45 22-55 22z" fill="#FFE36E"/><path d="M50 40v45l45 22V62z" fill="#fff"/><path d="M95 62v45l55-22V40z" fill="#FF5A2B"/><path d="M50 135l45 22v45l-45-22z" fill="#fff"/><path d="M95 157l55-22v45l-55 22z" fill="#FF5A2B"/><path d="M50 85v50M95 107v50M150 85v50" fill="none"/></g></svg>
+      <h3>Box kite</h3><span>Flies best when it blows hard</span>
+    </div>
+    <div class="kite">
+      <svg viewBox="0 0 200 230" aria-hidden="true"><path d="M180 12 14 224" stroke="#0E1A24" fill="none"/><g stroke="#0E1A24" stroke-width="2"><path d="M165 2l28 28-32 20-18-20z" fill="#FF5A2B"/><path d="M132 44l28 28-32 20-18-20z" fill="#fff"/><path d="M99 86l28 28-32 20-18-20z" fill="#FFE36E"/><path d="M66 128l28 28-32 20-18-20z" fill="#FF5A2B"/><path d="M33 170l28 28-32 20-18-20z" fill="#fff"/></g></svg>
+      <h3>Kite train</h3><span>Dozens of sails on one line</span>
+    </div>
+  </div>
+  <div class="scale">
+    <div><div class="big">32<small> m</small></div><p>The whale, nose to tail</p></div>
+    <svg viewBox="0 0 800 230" role="img" aria-label="To scale: the whale is about as long as two and a half city buses">
+      <svg x="0" y="0" width="780" height="174" viewBox="20 40 870 275" preserveAspectRatio="none"><path d="M22 196C30 96 150 46 290 58c150 12 250 78 390 112 40 8 74-4 98-34 20-30 44-70 100-86 6 40-8 72-42 90 36 4 64 24 74 62-48 4-88-6-116-34-30 34-74 50-126 62-112 56-250 90-390 74C130 288 26 262 22 196z" fill="#FF5A2B"/><circle cx="140" cy="170" r="11" fill="#0E1A24"/></svg>
+      <!-- 780 units = 32 m -->
+      <g fill="#0E1A24"><rect x="0" y="182" width="293" height="34" rx="9"/><circle cx="50" cy="218" r="10"/><circle cx="244" cy="218" r="10"/><circle cx="330" cy="189" r="7"/><path d="M323 198h14v30h-5v-12h-4v12h-5z"/></g>
+      <g fill="#fff"><path d="M12 190h42v14H12zM62 190h42v14H62zM112 190h42v14h-42zM162 190h42v14h-42zM212 190h42v14h-42zM262 190h20v20h-20z"/></g>
+      <text x="356" y="222" font-size="17" fill="#44525D">a 12 m city bus and a grown-up, same scale</text>
+    </svg>
+  </div>
+</section>
+
+<section class="night" aria-labelledby="nighth">
+  <div class="wrap">
+    <div>
+      <h2 class="big" id="nighth">Night flight, Saturday</h2>
+      <div class="big time">21:30</div>
+      <p>Kites lit from inside go up over the dark sea. Bring a warm coat and a blanket for the dike. Your Saturday ticket or three-day ticket covers it.</p>
+    </div>
+    <svg viewBox="0 0 700 500" aria-hidden="true">
+      <defs><radialGradient id="g"><stop offset="0" stop-color="#FFE36E" stop-opacity=".45"/><stop offset="1" stop-color="#FFE36E" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="360" cy="190" r="230" fill="url(#g)"/>
+      <g stroke="#6F8299" fill="none"><path d="M360 270 300 500M170 190l110 310M560 140 340 500M620 330 420 500"/></g>
+      <path d="M360 60 480 190 360 280 240 190z" fill="#FFE36E"/><path d="M360 60v220M240 190h240" stroke="#0B1522" stroke-width="3"/>
+      <path d="M170 90l90 100q-50-16-90 6-40-22-90-6z" fill="#FF5A2B"/>
+      <path d="M525 80h70l16 30-18 70h-66l-18-70z" fill="#63BDF2"/><path d="M620 270l55 60-55 30-55-30z" fill="#fff"/>
+      <g fill="#fff"><circle cx="40" cy="60" r="2"/><circle cx="300" cy="20" r="2"/><circle cx="660" cy="40" r="2.5"/><circle cx="90" cy="300" r="1.5"/><circle cx="500" cy="290" r="1.5"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap sec" id="programme">
+  <h2 class="big">Three days on the sand</h2>
+  <div class="days">
+    <div class="day"><h3>Friday <span>23 April</span></h3><ol>
+      <li><time>10:00</time><span>Gates open, first launches</span></li>
+      <li><time>11:00</time><span>First build-your-own-kite session</span></li>
+      <li><time>13:00</time><span>Stunt teams fly to music</span></li>
+      <li><time>15:00</time><span>The whale goes up</span></li>
+      <li><time>18:00</time><span>Last lines down</span></li>
+    </ol></div>
+    <div class="day"><h3>Saturday <span>24 April</span></h3><ol>
+      <li><time>10:00</time><span>Mass launch with all 19 countries</span></li>
+      <li><time>12:00</time><span>Rokkaku battle, last kite flying wins</span></li>
+      <li><time>14:00</time><span>Meet the makers at their tents</span></li>
+      <li><time>16:00</time><span>Candy drop for children from a kite line</span></li>
+      <li class="hi"><time>21:30</time><span>Night flight with lit kites</span></li>
+    </ol></div>
+    <div class="day"><h3>Sunday <span>25 April</span></h3><ol>
+      <li><time>10:00</time><span>Gates open, free flying zone</span></li>
+      <li><time>11:00</time><span>Home-built kite contest</span></li>
+      <li><time>13:00</time><span>Stunt teams and kite trains</span></li>
+      <li><time>15:00</time><span>Prizes for home builders</span></li>
+      <li><time>17:00</time><span>The whale comes down</span></li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="build sec" id="build">
+  <div class="wrap">
+    <div>
+      <h2 class="big">Build your own kite in 40 minutes</h2>
+      <p>A new session starts every hour during the day. You cut, tape, tie the bridle and fly it straight off the beach. Then it goes home with you.</p>
+      <div class="price"><b class="big">€6</b><span>per kite, on top of your entry ticket</span></div>
+      <ol class="steps">
+        <li><b>8 min</b>Cut the sail</li><li><b>12 min</b>Fit the spars</li><li><b>14 min</b>Tie bridle and tail</li><li><b>6 min</b>Test flight</li>
+      </ol>
+    </div>
+    <svg viewBox="0 0 500 600" role="img" aria-label="A hand-built diamond kite with two spars and a ribbon tail">
+      <path d="M250 30 440 220 250 430z" fill="#FFF3DC"/><path d="M250 30 60 220 250 430z" fill="#fff"/>
+      <path d="M250 30v400M60 220h380" stroke="#8A5A2B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M250 30 440 220 250 430 60 220z" fill="none" stroke="#0E1A24" stroke-width="3"/>
+      <circle cx="250" cy="220" r="13" fill="#0E1A24"/>
+      <path d="M250 430c60 50-60 80 0 130 20 18 50 20 90 6" fill="none" stroke="#0E1A24" stroke-width="3"/>
+      <g fill="#63BDF2" stroke="#0E1A24" stroke-width="2"><path d="M278 468l-28-14v32zM278 468l28-14v32z"/><path d="M232 530l-28-14v32zM232 530l28-14v32z"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="wrap sec" id="tickets">
+  <div class="tickets">
+    <div>
+      <h2 class="big">Get your tickets</h2>
+      <p class="free">Children under 12 get in free.</p>
+      <svg viewBox="0 0 560 250" style="margin-top:32px" aria-hidden="true">
+        <path d="M0 230q280-50 560 0v20H0z" fill="#EBD9AE"/>
+        <path d="M400 20 455 75 400 130 345 75z" fill="#FF5A2B"/><path d="M400 20v110M345 75h110M400 130Q300 180 196 176" stroke="#0E1A24" stroke-width="2" fill="none"/>
+        <g fill="#0E1A24"><circle cx="160" cy="138" r="14"/><path d="M146 156h28l6 38h-10v34h-8v-30h-4v30h-8v-34h-10z"/><circle cx="200" cy="164" r="11"/><path d="M190 176h20l3 26h-7v24h-5v-20h-2v20h-5v-24h-7z"/></g>
+      </svg>
+    </div>
+    <form class="shop" id="shop">
+      <fieldset>
+        <legend>Ticket</legend>
+        <label class="opt"><input type="radio" name="t" value="18"><strong>One day</strong><em>€18</em></label>
+        <label class="opt"><input type="radio" name="t" value="42" checked><strong>Three days</strong><em>€42</em></label>
+      </fieldset>
+      <fieldset id="dayset" hidden style="margin-top:16px">
+        <legend>Day</legend>
+        <div class="seg">
+          <label><input type="radio" name="d" value="Fri 23">Fri 23</label>
+          <label><input type="radio" name="d" value="Sat 24" checked>Sat 24</label>
+          <label><input type="radio" name="d" value="Sun 25">Sun 25</label>
+        </div>
+      </fieldset>
+      <div class="count">
+        <span>Visitors 12 and older</span>
+        <div><button type="button" id="minus" aria-label="One ticket fewer">−</button><output id="n" aria-live="polite">2</output><button type="button" id="plus" aria-label="One ticket more">+</button></div>
+      </div>
+      <button class="btn" id="pay">Buy 2 tickets · €84</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="wrap" id="travel" style="padding-bottom:var(--sec)">
+  <h2 class="big">By train and bus</h2>
+  <div class="route">
+    <div class="leg"><h3>Train to Middelburg</h3><p>Direct intercity services run from Rotterdam and Amsterdam towards Vlissingen.</p></div>
+    <div class="leg"><h3>Bus 52, 35 minutes</h3><p>Board at Middelburg station and ride to Westkapelle. Check the return time before the night flight on Saturday.</p></div>
+    <div class="leg"><h3>Westkapelle beach</h3><p>Over the dike and you see the kites.</p></div>
+  </div>
+</section>
+
+<section class="calm sec" id="calm">
+  <div class="wrap">
+    <div>
+      <h2 class="big">And if there is no wind?</h2>
+      <dl>
+        <div><dt>The festival stays open</dt><dd>Kite building runs every hour, and makers show their kites up close on the sand.</dd></div>
+        <div><dt>Light-wind kites still fly</dt><dd>Some sails need only a breath of air, or a flyer walking backwards.</dd></div>
+        <div><dt>The big ones wait</dt><dd>The whale and the night flight go up only when pilots call it safe. Sea wind often picks up in the afternoon.</dd></div>
+      </dl>
+    </div>
+    <svg viewBox="0 0 560 320" role="img" aria-label="The whale resting on the sand, waiting for wind">
+      <ellipse cx="280" cy="262" rx="260" ry="16" fill="#D3BC86"/>
+      <svg x="0" y="80" width="560" height="190" viewBox="0 30 900 290" preserveAspectRatio="none"><path d="M22 250C40 180 150 140 290 150c150 10 250 70 390 80 50 2 90-60 178-50 6 40-20 70-70 76l80 40c-60 14-110 6-150-20-90 30-300 44-480 34C110 304 26 290 22 250z" fill="#FF5A2B"/><path d="M26 258c90 24 300 12 620 16-90 28-280 40-420 34C110 302 40 290 26 258z" fill="#FFF3DC"/><path d="M116 218q18 14 36 0" stroke="#0E1A24" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+    </svg>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="big">Look up in April</h2>
+    <a class="btn" href="#tickets">Buy tickets · from €18</a>
+  </div>
+  <svg class="shore" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#shore"/></svg>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="26" height="26" aria-hidden="true"><use href="#mark"/></svg>Upwind</a>
+    <span>Westkapelle beach, Zeeland · 23–25 April 2027</span>
+    <nav aria-label="Footer"><a href="#programme">Programme</a><a href="#tickets">Tickets</a><a href="#travel">Getting there</a><a href="#calm">No wind</a></nav>
+  </div>
+</footer>
+
+<a class="btn stick off" id="stick" href="#tickets">Buy tickets · from €18</a>
+
+<script>
+const $=id=>document.getElementById(id);
+const menu=$('menu'),nav=$('nav');
+function setMenu(o){nav.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'}
+menu.onclick=()=>setMenu(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+
+let n=2;const f=$('shop');
+function draw(){
+  const price=+f.t.value;
+  $('dayset').hidden=price!==18;
+  $('n').textContent=n;$('minus').disabled=n<=1;$('plus').disabled=n>=10;
+  $('pay').textContent=`Buy ${n} ticket${n>1?'s':''} · €${n*price}`;
+  $('msg').textContent='';
+}
+$('minus').onclick=()=>{n--;draw()};$('plus').onclick=()=>{n++;draw()};
+f.onchange=draw;
+f.onsubmit=e=>{e.preventDefault();$('msg').textContent='Online checkout is not open in this preview. Nothing has been charged.'};
+draw();
+
+// phone: the buy pill appears once the first button and the ticket form are out of view
+const seen=new Map();
+const io=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting||(e.target.id==='firstbuy'&&e.boundingClientRect.top>0)));$('stick').classList.toggle('off',[...seen.values()].some(Boolean))});
+io.observe($('firstbuy'));io.observe($('shop'));
+</script>
+</body>
+</html>

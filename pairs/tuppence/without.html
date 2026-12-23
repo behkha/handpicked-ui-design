@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuppence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#17261f;--mute:#667069;--line:#ebe6dc;--green:#14513c;--lime:#cdeb7a;
+--c1:#14513c;--c2:#e07a3f;--c3:#4f7fc4;--c4:#b25c93;--c5:#c3bcae}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:#d9d9d6;font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e07a3f;outline-offset:2px}
+.app{width:402px;height:874px;position:relative;overflow:hidden;background:var(--bg)}
+.disp{font-family:'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.02em}
+.status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 40px;font-weight:700;font-size:16px}
+.view{position:absolute;inset:54px 0 84px;padding:0 20px;overflow-y:auto;scrollbar-width:none}
+header{display:flex;justify-content:space-between;align-items:center;height:48px}
+header h1{font-size:22px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--lime);font-weight:700;font-size:14px}
+.balance{padding:8px 0 14px}
+.label{font-size:13px;color:var(--mute);font-weight:500}
+.balance .num{font-size:46px;font-weight:700;line-height:1.1;margin-top:2px}
+.num small{font-size:28px;color:var(--mute)}
+.budget{background:var(--green);color:#fff;border-radius:22px;padding:16px 18px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.budget .label{color:#c4d8cd}
+.budget b{font-size:28px}
+.bar{height:10px;border-radius:9px;background:#ffffff2b;margin:10px 0 9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .4s}
+.budget .row{font-size:13px}
+h2{font-size:17px;margin:18px 0 9px}
+.card{background:var(--card);border-radius:20px}
+.cats{padding:14px 16px}
+.stack{display:flex;gap:2px;height:12px;border-radius:8px;overflow:hidden;margin-bottom:12px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;font-size:13px}
+.legend div{display:flex;align-items:center;gap:7px}
+.legend i{width:9px;height:9px;border-radius:3px}
+.legend b{margin-left:auto;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.link{color:var(--green);font-weight:600;font-size:13px}
+ul{list-style:none;padding:2px 14px}
+li{display:flex;align-items:center;gap:12px;height:56px;border-top:1px solid var(--line)}
+li:first-child{border:0}
+.ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--k);background:color-mix(in srgb,var(--k) 14%,#fff)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.who{flex:1;min-width:0;font-weight:600;font-size:14.5px}
+.who div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.amt{font-weight:600;font-size:14.5px}
+.in{color:#1d7a4f}
+nav{position:absolute;inset:auto 0 0;height:84px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px 0;align-items:start}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);height:48px;justify-content:center}
+nav button[aria-current]{color:var(--green)}
+nav .add{width:56px;height:56px;border-radius:20px;background:var(--green);color:var(--lime);justify-self:center;margin-top:-2px}
+.add svg{width:28px;height:28px;stroke-width:2.4}
+.home-ind{position:absolute;bottom:8px;left:134px;width:134px;height:5px;border-radius:4px;background:var(--ink);pointer-events:none;z-index:3}
+.scrim{position:absolute;inset:0;background:#10201899;display:flex;align-items:flex-end;z-index:2}
+.scrim[hidden]{display:none}
+form{width:100%;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px 40px;display:grid;gap:12px}
+form h2{margin:0;font-size:20px}
+form label{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
+input,select{font:500 16px Figtree,sans-serif;color:var(--ink);height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:#fff;width:100%}
+.save{height:52px;border-radius:16px;background:var(--green);color:#fff;font-weight:700}
+.sub{display:grid;gap:10px;margin-top:10px}
+.panel{padding:16px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pay{height:180px;border-radius:20px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;font-weight:600}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="status"><span>9:41</span>
+    <svg viewBox="0 0 68 14" style="width:68px;height:14px;fill:currentColor;stroke:none" aria-hidden="true"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3zM31 13l-3-3.500a4.500 4.500 0 016 0zM25 6.500a9 9 0 0112 0l-1.700 2a6.500 6.500 0 00-8.600 0z"/><rect x="43" y="1.500" width="21" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="45" y="3.500" width="15" height="7" rx="1.500"/><path d="M65.500 5h1.500v4h-1.500z"/></svg>
+  </div>
+
+  <section class="view" id="home">
+    <header><h1 class="disp">Tuppence</h1><button class="avatar" data-go="profile" aria-label="Profile">MR</button></header>
+    <div class="balance"><div class="label">Total balance</div><div class="num disp" id="bal"></div></div>
+    <div class="budget">
+      <div class="row"><span class="label">Spent in December</span><span class="label">9 days to go</span></div>
+      <div class="row" style="justify-content:flex-start;margin-top:4px"><b class="disp" id="spent"></b><span class="label">of $2,600</span></div>
+      <div class="bar" role="progressbar" aria-label="Budget used" id="prog"><i id="fill"></i></div>
+      <div class="row"><span id="left"></span><span id="perday" class="label"></span></div>
+    </div>
+    <h2 class="disp">By category</h2>
+    <div class="card cats"><div class="stack" id="stack"></div><div class="legend" id="legend"></div></div>
+    <div class="head"><h2 class="disp">Latest</h2><button class="link" id="all">See all</button></div>
+    <ul class="card" id="list"></ul>
+  </section>
+
+  <section class="view" id="insights" hidden>
+    <header><h1 class="disp">Insights</h1></header>
+    <div class="sub" id="ins"></div>
+  </section>
+  <section class="view" id="cards" hidden>
+    <header><h1 class="disp">Cards</h1></header>
+    <div class="sub">
+      <div class="pay" style="background:linear-gradient(135deg,#14513c,#2b7a5a)"><span>Everyday debit</span><span class="disp" style="font-size:22px">•••• 4821</span><span>Maya Reyes · 08/28</span></div>
+      <div class="pay" style="background:linear-gradient(135deg,#2c3548,#56648a)"><span>Travel credit</span><span class="disp" style="font-size:22px">•••• 0937</span><span>Maya Reyes · 03/29</span></div>
+    </div>
+  </section>
+  <section class="view" id="profile" hidden>
+    <header><h1 class="disp">Profile</h1></header>
+    <div class="sub">
+      <div class="card panel"><span>Name</span><b>Maya Reyes</b></div>
+      <div class="card panel"><span>Monthly budget</span><b>$2,600</b></div>
+      <div class="card panel"><span>Currency</span><b>US dollar</b></div>
+      <div class="card panel"><span>Payday</span><b>1st of the month</b></div>
+    </div>
+  </section>
+
+  <nav id="nav"></nav>
+  <div class="home-ind"></div>
+
+  <div class="scrim" id="sheet" hidden>
+    <form id="form" aria-label="Add expense">
+      <div class="head"><h2 class="disp">Add expense</h2><button type="button" class="link" id="cancel">Cancel</button></div>
+      <label>Amount ($)<input id="f-amt" type="number" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required></label>
+      <label>Where<input id="f-who" maxlength="40" placeholder="Corner Bakery" required></label>
+      <label>Category<select id="f-cat"></select></label>
+      <button class="save">Save expense</button>
+    </form>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={
+ Home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+ Groceries:'<path d="M5 9h14l-1.500 11h-11zM9 9a3 4 0 016 0"/>',
+ 'Eating out':'<path d="M7 3v18M4 3v5a3 3 0 006 0V3M18 21V3c-3 2-4 6-3 11h3"/>',
+ Transport:'<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 17v3M16 17v3"/>',
+ Other:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+ Income:'<path d="M12 4v15M6 13l6 6 6-6"/>',
+ Insights:'<path d="M5 20v-8M12 20V4M19 20v-11"/>',
+ Cards:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',
+ Profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>'
+};
+// cents
+const cats=[['Home','var(--c1)',89000],['Groceries','var(--c2)',41235],['Eating out','var(--c3)',26480],['Transport','var(--c4)',15850],['Other','var(--c5)',20075]];
+const col=n=>n==='Income'?'#1d7a4f':n==='Other'?'#7d7566':cats.find(c=>c[0]===n)[1];
+let balance=1248035,all=false;
+const tx=[
+ ['Trader Joe’s','Groceries','Today',-6418],
+ ['Blue Bottle Coffee','Eating out','Today',-675],
+ ['Metro card top-up','Transport','Yesterday',-3000],
+ ['Payroll, Northwind Studio','Income','Dec 19',321000],
+ ['Pho Saigon','Eating out','Dec 18',-2850],
+ ['City Power & Light','Home','Dec 17',-8640]];
+const money=c=>'$'+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function render(){
+  const spent=cats.reduce((s,c)=>s+c[2],0),left=260000-spent,pct=Math.round(spent/2600);
+  const [d,c]=money(balance).split('.');
+  $('bal').innerHTML=`${balance<0?'−':''}${d}<small>.${c}</small>`;
+  $('spent').textContent=money(spent);
+  $('fill').style.width=Math.min(pct,100)+'%';
+  $('prog').setAttribute('aria-valuenow',pct);
+  $('left').textContent=money(left)+(left<0?' over budget':' left');
+  $('perday').textContent=left>0?`about ${money(left/9)} a day`:'';
+  $('stack').innerHTML=cats.map(c=>`<i style="flex:${c[2]};background:${c[1]}"></i>`).join('');
+  $('legend').innerHTML=cats.map(c=>`<div><i style="background:${c[1]}"></i>${c[0]}<b>$${Math.round(c[2]/100).toLocaleString('en-US')}</b></div>`).join('');
+  const list=$('list');list.textContent='';
+  (all?tx:tx.slice(0,4)).forEach(([who,cat,day,v])=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="ic" style="--k:${col(cat)}">${icon(I[cat])}</span><div class="who"><div></div><span>${cat} · ${day}</span></div><span class="amt ${v>0?'in':''}">${v>0?'+':'−'}${money(v)}</span>`;
+    li.querySelector('.who div').textContent=who;
+    list.append(li);
+  });
+  $('all').textContent=all?'Show less':'See all';
+  $('ins').innerHTML=cats.map(c=>`<div class="card panel"><span>${c[0]}</span><b>${money(c[2])} · ${Math.round(c[2]/spent*100)}%</b></div>`).join('');
+}
+
+$('nav').innerHTML=['home','insights','add','cards','profile'].map(k=>{
+  if(k==='add')return `<button class="add" id="add" aria-label="Add expense">${icon('<path d="M12 5v14M5 12h14"/>')}</button>`;
+  const n=k[0].toUpperCase()+k.slice(1);
+  return `<button data-go="${k}">${icon(I[n])}${n}</button>`;
+}).join('');
+function go(k){
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==k);
+  document.querySelectorAll('nav [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('all').onclick=()=>{all=!all;render()};
+
+$('f-cat').innerHTML=cats.map(c=>`<option>${c[0]}</option>`).join('');
+$('f-cat').value='Groceries';
+const close=()=>{$('sheet').hidden=true;$('form').reset();$('f-cat').value='Groceries';$('add').focus()};
+$('add').onclick=()=>{$('sheet').hidden=false;$('f-amt').focus({preventScroll:true})};
+$('cancel').onclick=close;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=Math.round(+$('f-amt').value*100),cat=$('f-cat').value,who=$('f-who').value.trim();
+  if(!(v>0)||!who)return;
+  tx.unshift([who,cat,'Today',-v]);
+  cats.find(c=>c[0]===cat)[2]+=v;
+  balance-=v;
+  close();go('home');$('home').scrollTop=0;render();
+};
+render();go('home');
+</script>
+</body>
+</html>
