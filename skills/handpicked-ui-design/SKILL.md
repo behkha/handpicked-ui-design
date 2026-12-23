@@ -128,7 +128,7 @@ Each rule carries a tag that says how firmly it is known, so you know what you m
 | **O** | option: recurs often enough to be liked, not expected | use it when it serves the screen |
 | **W** | weak: seen a few times, by few designers | use it only when the product itself asks for it |
 | **D** | recommended default: the references show little or nothing | replace it if the project knows better |
-| **B** | house rule: set by hand, not counted | never break it for looks; the user and the project still outrank it |
+| **B** | house rule: set by hand, not counted | never break it for looks. The user outranks it; the project's design system does too, except on accessibility |
 
 A percentage is the share of designers, one vote each. A tag can hold in one place only: "O on landing pages".
 

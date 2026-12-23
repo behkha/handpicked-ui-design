@@ -46,7 +46,7 @@ Ask for a screen the way you always do. Say where it runs and how it should look
 - "A landing page for our coffee roastery, editorial."
 - "This dashboard looks generic. Make it better."
 
-Claude Code usually opens the skill by itself: in clean test sessions for 56 of 63 plain requests. To be sure, type `/handpicked` and choose it. Codex shows its model only the names of skills; there, type `$handpicked`.
+Claude Code usually opens the skill by itself: with Claude Sonnet in 56 of 63 test sessions. To be sure, begin your request with `/handpicked-ui-design`. Codex shows its model only the names of skills, so there it may need a hint: type `$` and choose it.
 
 Your words and your project's own design system come first. The skill decides what they leave open.
 
@@ -72,10 +72,10 @@ The values are in one file, [`tokens.css`](skills/handpicked-ui-design/assets/to
 
 One person picked 133 designs by 77 designers: 130 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 2.0.0, by share of the designers:
 
-- **96 %** let one thing lead each view: a figure, a chart, a picture or a sentence.
+- **96 %** let one thing lead each view: a figure, a chart, a picture or a sentence. Probably a little less, because the coding had no way to say "not visible" here.
 - **94 %** use no clear shadow. Most part blocks by a step in tone instead.
 - **89 %** give pictures and interface one palette, so the colour comes from the product.
-- **73 %** make the main button near-black on light ground. The accent stays free to mark data, a choice or a state.
+- **73 %** keep the main button neutral on light ground, so the accent stays free to mark data, a choice or a state. The skill makes it near-black.
 - **70 %** leave more room inside a block than between blocks.
 
 This is one taste, measured, and not the truth about design. When the next designs say something else, the rules follow in a new version. The rules carry a tag that says how firmly each is known, and the counts are in [`evidence.md`](skills/handpicked-ui-design/references/evidence.md).
