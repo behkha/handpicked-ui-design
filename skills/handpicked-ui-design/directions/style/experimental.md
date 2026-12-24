@@ -1,7 +1,7 @@
 # Experimental
 
-It breaks a convention of interfaces on purpose. Known from 4 references by 3 designers: three scroll-driven pages and a
-music player. The core holds; what follows is a way to work (D). Kinds seen in it: landing_page (2), content_editorial (1), web_app (1).
+It breaks a convention of interfaces on purpose. Known from 6 references by 5 designers: five scroll-driven pages and a
+music player. The core holds; what follows is a way to work (D). Kinds seen in it: landing_page (4), brand (2), content_editorial (1), web_app (1).
 
 ## Break one thing, keep the others
 
@@ -10,20 +10,23 @@ music player. The core holds; what follows is a way to work (D). Kinds seen in i
    turns around) or **time** (the scene moves with the scroll).
 3. Keep everything else more conventional than usual: quiet type, one accent
    (100 %), low density (100 %), a plain button
-   in near-black or white (100 %).
+   in near-black or white (80 %).
 
 ## It has to work anyway
 
 - What to do shows itself within three seconds: the thing moves a little, or a part of it is cut off.
 - Everything can be reached by keyboard, by scrolling and by a plain list of links.
 - The page answers scrolling, it never takes it over. People can stop in the middle of a scene and still read.
+- What moves never covers the one sentence that says what this is, at any width.
 - With reduced motion, and on a weak phone, it is a sequence of good stills.
 - Under 2 seconds to the first text, whatever the scene needs to load.
 
 ## Seen
 
 One white receipt tape through six scenes; a jet that plays another part in each section; a low-poly cabin that turns, opens
-and sinks into its lake; round dials for genre and mood around a white disc.
+and sinks into its lake; round dials for genre and mood around a white disc; a portrait whose light and weather the visitor
+sets; a headline printed on a floor that dents under weights people throw, with a switch for gravity that also changes ground
+and type.
 
 ## Not for
 

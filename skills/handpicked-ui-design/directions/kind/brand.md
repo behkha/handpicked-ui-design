@@ -1,7 +1,7 @@
 # Brand and portfolio
 
-Someone shows who they are. Known from 6 references by 5 designers, half of them identity boards. The core holds with one change:
-here the voice itself is the product. Styles seen with it, most often first: editorial (3), bold_graphic (2), technical (2), cinematic (1).
+Someone shows who they are. Known from 8 references by 7 designers, three of them identity boards. The core holds with one change:
+here the voice itself is the product. Styles seen with it, most often first: editorial (4), bold_graphic (3), cinematic (2), experimental (2).
 **Default style:** none, the voice of the brand decides.
 
 ## Build (D, from single references)
@@ -9,7 +9,7 @@ here the voice itself is the product. Styles seen with it, most often first: edi
 - **One statement, one piece of work.** The first view says who in one line, or shows one project so large that it needs no
   line.
 - **The work has the colour, the site has none.** Captions like in a catalogue: name, year, what was done, in small quiet
-  type, tied to a hairline or a corner mark.
+  type, tied to a hairline or a corner mark. Or each work owns a full view in a colour of its own, button included (seen once).
 - **The name is a picture:** a wordmark across the page, cut, half covered or standing on a line.
 - **Projects are unequal:** one across the page, two below, never a grid of equal thumbnails. Each opens on its strongest
   picture.

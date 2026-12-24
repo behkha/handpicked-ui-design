@@ -52,7 +52,7 @@
   --accent-ink: #4A6A00;       /* the accent as text, dot or thin line on light */
   --accent-tint: color-mix(in oklab, var(--accent) 16%, var(--block));   /* a pale field; ink text on it */
 
-  /* Space. Outside is tight, inside is roomy: --pad stays at least 1.25 x --seam (obs median 1.45) */
+  /* Space. Outside is tight, inside is roomy: --pad stays at least 1.25 x --seam (obs median 1.5) */
   --joint: 4px;                /* between parts that read as one object (obs) */
 
   /* Radius falls with size; an inner shape takes outer radius minus the rim */
@@ -71,7 +71,7 @@
   --text-label: .8125rem;      /* 13 (obs 13) */
   --text-min: .75rem;          /* 12: nothing smaller (obs 11, too small) */
   --weight-loud: 450;          /* the loud figure or line; bold and graphic: 700 to 900 */
-  --track-large: -.03em;       /* (def value; 85 % set large text tight) */
+  --track-large: -.03em;       /* (def value; 83 % set large text tight) */
   --lead-large: 1.05;
   --lead-body: 1.45;           /* (def) */
 
@@ -106,10 +106,10 @@
     --pad: 24px;               /* (obs 24) */
     --margin: 24px;            /* (obs 24) */
     --group: 32px;             /* (obs 32) */
-    --section: 132px;          /* (obs 132) */
+    --section: 132px;          /* (obs 140, middle half 115 to 175) */
     --h-commit: 44px;          /* (obs 40, raised for touch laptops) */
     --h-field: 44px;           /* (def) */
-    --h-control: 40px;         /* (obs 42) */
+    --h-control: 40px;         /* (obs 44) */
     --icon: 20px;              /* (obs 19) */
     --text-figure: 3.25rem;    /* 52 (obs 50), up to 60 when it stands alone */
     --text-body: .9375rem;     /* 15 (obs 15.5) */

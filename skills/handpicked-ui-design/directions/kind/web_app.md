@@ -11,10 +11,10 @@ Compared with websites and shops: nearly every work tool on a wide screen in the
 - **A sidebar workspace** (61 % against 0 %): places at the left, the work in the middle,
   details or the assistant at the right. The sidebar has written names in half of them
   (47 % against 0 %), the others use a rail or a top pill.
-- **Search** (69 % against 20 %) and **one switch** for the view
-  (72 % against 12 %) in the title row.
-- **Medium density** (72 % against 17 %), and faces of the people who share the work
-  (92 % against 43 %).
+- **Search** (69 % against 17 %) and **one switch** for the view
+  (72 % against 16 %) in the title row.
+- **Medium density** (72 % against 13 %), and faces of the people who share the work
+  (92 % against 37 %).
 
 ## Build
 

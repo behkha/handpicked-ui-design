@@ -4,7 +4,7 @@ Use this for reviews and whenever a screen looks like anyone's. Each entry has i
 where it comes from:
 
 - **T** seen in test builds of four screens made without this skill
-- **R** rare or absent in the 130 interfaces of the collection
+- **R** rare or absent in the 137 interfaces of the collection
 - **F** present in the references, but flagged as a weakness there; do not copy it
 - **B** a house rule
 
@@ -51,7 +51,7 @@ where it comes from:
 |---|---|---|
 | Brand colour on every button on a light screen | Near-black commits; the accent marks choice, data or status | T R |
 | One accent for gain, link, selection, AI and action | Two or three jobs; the rest is ink | F |
-| Pale grey text because it looks refined | `--ink-3` at the least: it is quiet and passes | F (117 references have a contrast weakness) |
+| Pale grey text because it looks refined | `--ink-3` at the least: it is quiet and passes | F (124 references have a contrast weakness) |
 | White text on orange or lime | Near-black text | F |
 | White cards on a white page, held together by a grey outline alone | Off-white ground and white blocks. A faint edge may join the tone step, it does not replace it | T R (2 references) |
 | Meaning carried by colour alone | Add a word, a shape or a position | F (33) |
@@ -62,7 +62,7 @@ where it comes from:
 
 | You see | Do instead | From |
 |---|---|---|
-| Outline, shadow and tint on one card | The tone step, on desktop with a faint edge | T R (94 % show no clear shadow) |
+| Outline, shadow and tint on one card | The tone step, on desktop with a faint edge | T R (93 % show no clear shadow) |
 | Gaps of 24 around cards padded with 16 | Gap 14, padding 24 | T |
 | The same radius on card, tile and button | Radius falls with size; inner radius = outer − gap | T |
 | A card in a card in a card | Two levels, then hairlines or space | R |
@@ -74,12 +74,12 @@ where it comes from:
 
 | You see | Do instead | From |
 |---|---|---|
-| Text at 9 to 11 px in tables, charts, tab bars | 12 at the least; leave something out | F (38) |
-| Capitals with wide spacing as a style | Sentence case. Capitals only for tiny machine facts | T R |
+| Text at 9 to 11 px in tables, charts, tab bars | 12 at the least; leave something out | F (40) |
+| Capitals with wide spacing as a style | Sentence case. Capitals only for tiny machine facts, or for the one loud line of a landing page | T R |
 | Cents and units as loud as the figure | Half size, or `--ink-3` | R |
 | "Submit", "Learn more", "Get started" on every button | Verb plus object or amount | R |
 | Lorem ipsum, "John Doe", round numbers | The product's real words; numbers that add up | B |
-| Sample data that contradicts itself | Check names, sums, dates and shares across the whole screen | F (68) |
+| Sample data that contradicts itself | Check names, sums, dates and shares across the whole screen | F (73) |
 
 ## Data
 
@@ -95,11 +95,11 @@ where it comes from:
 
 | You see | Do instead | From |
 |---|---|---|
-| Tab bars and rails with icons only | Name the active place at least; name all when unsure; spoken names always | F (36) |
-| Controls that look like decoration, or the reverse | Everything that can be pressed is a pill, a disc or a row with a chevron; nothing else has those shapes | F (56) |
-| Targets under 44 on phones | Enlarge the target even when the drawing stays small | F (25) |
+| Tab bars and rails with icons only | Name the active place at least; name all when unsure; spoken names always | F (38) |
+| Controls that look like decoration, or the reverse | Everything that can be pressed is a pill, a disc or a row with a chevron; nothing else has those shapes | F (59) |
+| Targets under 44 on phones | Enlarge the target even when the drawing stays small | F (26) |
 | Focus outline removed | 2 px ink outline with an offset of 2 | B |
-| No empty, loading or error state | Build them with the screen, see `components.md` | F (36) |
+| No empty, loading or error state | Build them with the screen, see `components.md` | F (38) |
 | Entrance animation on every visit to a tool | Once, under a second, off with reduced motion | F |
 | Desktop squeezed into 390 px | Decide the loud thing again and rebuild the order | B |
 

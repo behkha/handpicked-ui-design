@@ -6,11 +6,11 @@ Tomorrow's machine. Known from 8 references by 7 designers. Kinds seen in it: da
 
 ## What makes it
 
-- **Near-black with something that glows** (dark: 88 % against 15 %). The ground is `#0B0B0C`
+- **Near-black with something that glows** (dark: 88 % against 13 %). The ground is `#0B0B0C`
   (62 % against 7 %) or carries a trace of the accent's hue; hardly ever light
-  (12 % against 70 %).
+  (12 % against 68 %).
 - **The accent is light, not paint** (88 % against 16 %): it leaves the lead block, an edge or a
-  corner (75 % against 20 %) and fades within one block's width.
+  corner (75 % against 19 %) and fades within one block's width.
 - **Cards almost vanish:** one small step lighter, a hairline at 8 to 14 % white, brighter on the side of the light.
 - **The accent commits** (75 %), with near-black text.
 - **White figures,** light to regular (86 %), grey units, no colour in the text.

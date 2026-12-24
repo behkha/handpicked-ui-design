@@ -13,19 +13,19 @@ One sans, quiet weights, one very large thing. Tags S, C, O, D, B: see `SKILL.md
 
 ## Voice
 
-- **The sans is geometric or a neutral grotesque** (geometric 40 %, neo-grotesque 31 % of display type, both
+- **The sans is geometric or a neutral grotesque** (geometric 39 %, neo-grotesque 29 % of display type, both
   about 45 % of running text). Round, open, even. Not humanist, not quirky, not a default system look by
   accident.
-- **One family on work screens** (C: desktop 81 %, phone 74 %). Levels come from size and grey.
-- **A second voice belongs on landing pages and in shops** (59 % and 75 % have one) or to a style that brings
+- **One family on work screens** (C: desktop 77 %, phone 74 %). Levels come from size and grey.
+- **A second voice belongs on landing pages and in shops** (62 % and 75 % have one) or to a style that brings
   one (editorial, technical), and it has one job:
 
 | Second voice | Its one job | Seen |
 |---|---|---|
-| Serif, often italic | one phrase of the headline that carries the promise, or all headlines of a calm, human product | 19 references, 18 designers |
-| Monospace | what a machine recorded: codes, IDs, times, amounts in a ledger | 10 references (W) |
-| Condensed or wide display | the poster line or the giant figure of a sport or tech product | 14 references as display type |
-| Script | the brand's own hand, once | 2 references (W) |
+| Serif, often italic | one phrase of the headline that carries the promise, or all headlines of a calm, human product | 20 references, 18 designers |
+| Monospace | what a machine recorded: codes, IDs, times, amounts in a ledger | 12 references (W) |
+| Condensed or wide display | the poster line or the giant figure of a sport or tech product | 17 references as display type |
+| Script | the brand's own hand, once | 3 references (W) |
 
 Two voices are the maximum. A serif for "warmth" on a dashboard is not a voice, it is a costume.
 
@@ -58,7 +58,7 @@ may have a single weight), and the languages of the product.
 | Label, secondary | 13 | 13 | 14 | 14 | 400–500 |
 | Smallest | 12 | 12 | 12 | 12 | 500 |
 
-- **The jump matters more than the sizes.** Loud to body: about 2.8 : 1 on phones, 3.2 : 1 on desktop, 5.7 : 1 on
+- **The jump matters more than the sizes.** Loud to body: about 2.8 : 1 on phones, 3.3 : 1 on desktop, 5.9 : 1 on
   landing pages (medians). Leave the space between them empty: no 28, 32 and 36 on one work screen.
 - **Four sizes plus the loud one** per screen at most: title, block title, body, label. 12 is for the rare case below
   them.
@@ -66,7 +66,7 @@ may have a single weight), and the languages of the product.
 
 ## Figures
 
-A large figure stands on about seven of ten work screens (desktop 71 %, phones 66 %). It is the loudest thing on fewer:
+A large figure stands on about seven of ten work screens (desktop 68 %, phones 66 %). It is the loudest thing on fewer:
 two of ten desktop and four of ten phone screens. Where a chart, a picture or the case leads, set the figure at title
 size or a little above.
 
@@ -82,22 +82,23 @@ size or a little above.
 
 ## Headlines
 
-- Sentence case or title case, one to three lines, line height 0.95 to 1.05, tracking about −0.03 em (D; tight
-  spacing is S 85 %).
+- Sentence case or title case (capitals: last point here), one to three lines, line height 0.95 to 1.05, tracking about −0.03 em (D; tight
+  spacing is S 83 %).
 - Work screens: no device. A name, or a sentence that states the situation: "9 deliveries are late".
 - Landing pages: one device out of these (nine of ten use one). A full stop may join another one; more than that
   is noise:
 
 | Device | How | On landing pages |
 |---|---|---|
-| Full stop | a short claim closed with a point: "Paper in. Data out." | O, 39 % |
-| Two tones | the second half in `--ink-3` or the accent ink, same size and weight | O, 33 % |
-| Object in the line | a picture or a control at cap height, in the place of a word | O, 27 % |
-| One serif italic phrase (in the editorial style the whole line may be serif) | the word that turns the meaning | W, 12 % |
-| Split around the object | first half top left, second half bottom right | W, 5 references in all |
+| Full stop | a short claim closed with a point: "Paper in. Data out." | O, 45 % |
+| Two tones | the second half in `--ink-3` or the accent ink, same size and weight | O, 37 % |
+| Object in the line | a picture or a control at cap height, in the place of a word | O, 35 % |
+| One serif italic phrase (in the editorial style the whole line may be serif) | the word that turns the meaning | W, 10 % |
+| Split around the object | first half top left, second half bottom right | W, 8 references in all |
 
-- Bold, heavy or condensed capitals belong to sport, food, youth and poster pages. Then set them really large
-  and keep every other text regular.
+- Capitals are an option for the loud line of a landing page (O there, 28 %; elsewhere W): one word or a
+  short line, mostly bold or heavy, for a product with a poster voice: sport, food, learning, a gadget, a studio. Then set them really large and keep every other text
+  regular.
 - Break lines by meaning. Never let one word hang alone.
 
 ## Body, labels, facts

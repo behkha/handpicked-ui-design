@@ -41,7 +41,7 @@ Ask what the person came to do. The answer picks the structure; the product cate
 
 ## Maps and models (Canvas)
 
-Evidence: 7 references by 6 designers: travel, cycling, a clinic, a shop, a music player.
+Evidence: 8 references by 7 designers: travel, cycling, a clinic, a shop, a music player, a browser game.
 
 - The map or model fills the view, reduced to two or three pale tones, so that pins, route and photos carry the colour.
 - Controls float over it in solid black or white, or in glass: search as a pill at the top, one row of filter chips below
@@ -87,7 +87,7 @@ Built from the few fields the references show (D).
 
 ## More than one platform
 
-Only six references show the same product twice, so this is a default (D). The rule behind it is a house rule: do not scale
+Only ten references show the same product twice, so this is a default (D). The rule behind it is a house rule: do not scale
 one design to another size (B). **For each platform ask again what the loud thing is.**
 
 What stays the same everywhere: the loud thing's meaning, ground, accent and its jobs, type family, names, the shape of the

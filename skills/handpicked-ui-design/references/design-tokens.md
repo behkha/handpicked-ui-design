@@ -59,7 +59,7 @@ add a hairline or make the shape larger.
 - Dark is not a style upgrade. None of the travel, insurance, HR, logistics or education references is dark. Take it
   only for a reason from the table, or for code watched for hours. Being open all day is not a reason: a tool for
   operations or office work stays light (D).
-- **A dark brand hue instead of black** (W, 15 references; three of nine shops): forest, plum, navy, burgundy or olive
+- **A dark brand hue instead of black** (W, 16 references; four of ten shops): forest, plum, navy, burgundy or olive
   may take every place `--ink` has, including the button. Use it for products with one strong brand hue, and then use
   no black at all. It must still read as dark: 12 : 1 or more on the ground.
 - For both themes, keep the same anatomy and swap roles. Do not design the dark one separately.
@@ -81,7 +81,7 @@ add a hairline or make the shape larger.
 ## Choosing the accent
 
 1. **From the product:** the drink, the bike, the packaging, the photo's light, the brand mark. This is
-   what nine of ten references with pictures do (S 89 %).
+   what nine of ten references with pictures do (S 90 %).
    A thing the name means counts too, when it is drawn on the screen (D).
 2. **From the brand guide.** A brand colour stays, even near a status colour; then show the status by a word or a shape.
 3. **From the subject,** only if 1 and 2 give nothing. What led in the references, by number of products:
@@ -94,7 +94,7 @@ The table counts what the references did. It is a record, not a menu.
 | Health, wellness | green 6, orange 5 | yellow, teal, blue |
 | AI tools | orange 5 | lime 2, pink 2 |
 | Food | green 4, orange 2 | |
-| Shopping | none 4, orange 4 | green 2 |
+| Shopping | none 5, orange 5 | green 2 |
 | Mobility, logistics | orange 4 | yellow 2, lime 1 |
 | Productivity, HR, SaaS | green or lime 5 | orange 2, violet 2 |
 
@@ -156,7 +156,7 @@ yes, tools rarely).
 | `--group` | 28 | 32 | between groups on a work screen |
 | `--section` | 88 | 132 | between sections of a landing page |
 
-Other steps: 8, 20, 40, 56, 72, 96. The proof is the ratio, not the numbers: padding ÷ gap is 1.45 in the
+Other steps: 8, 20, 40, 56, 72, 96. The proof is the ratio, not the numbers: padding ÷ gap is 1.5 in the
 median reference and at least 1.2 in three of four. A set of tiles may close up to 4 (a joint) while its
 padding stays at 20 or more; it then reads as one instrument (O).
 
@@ -184,14 +184,14 @@ Desktop does not get looser by growing the gaps. It gets wider blocks and more p
 
 ## Depth
 
-No clear shadows (S 94 %). Half of the references have none at all, the other half a barely visible one on a chosen
+No clear shadows (S 93 %). Half of the references have none at all, the other half a barely visible one on a chosen
 segment, a control or a floating bar; something like `0 1px 2px rgb(20 20 19 / .07)` is enough there (D). `--float`
 belongs to parts that lie over moving content: dock, sheet, dialog, menu. If a block seems to need a shadow, the tone
 step is too small or the ground too white.
 
 ## Motion
 
-Seen in 28 references. The order and the feel are observed, the milliseconds are defaults (D).
+Seen in 34 references. The order and the feel are observed, the milliseconds are defaults (D).
 
 - **Order:** the subject first, then its sentence or figure, then the evidence, controls last. A page builds
   itself in reading order, once.
@@ -211,14 +211,14 @@ Seen in 28 references. The order and the feel are observed, the milliseconds are
 | Value | Observed median (middle half), designers | Chosen |
 |---|---|---|
 | Phone margin / padding / gap | 19 (16–22), 41 / 16 (16–18), 31 / 11 (9–14), 37 | 20 / 16 / 12 |
-| Desktop margin / padding / gap | 24 (18–35), 17 / 24 (20–28), 17 / 15 (12–19), 18 | 24 / 24 / 14 |
-| Landing margin / section gap | 59 (40–80), 19 / 132 (52–143), 8 | 56–64 / 132 |
-| Block radius: phone, desktop, landing, shop | 24, 23, 20, 11 | 24, 24, 20–28, 0–12 or 28 |
+| Desktop margin / padding / gap | 25 (19–34), 18 / 24 (20–27), 18 / 15 (12–19), 18 | 24 / 24 / 14 |
+| Landing margin / section gap | 59 (38–77), 23 / 140 (115–175), 13 | 56–64 / 132 |
+| Block radius: phone, desktop, landing, shop | 24, 23, 16, 11 (landing pages without the square ones: 22) | 24, 24, 20–28 or 0, 0–12 or 28 |
 | Main button height: phone, desktop | 56 (50–63), 45 references / 40 (32–47), 16 references | 56 / 44 |
-| Icon disc: phone, desktop | 49 (45–56), 40 / 43 (39–57), 16 | 48 / 40 |
+| Icon disc: phone, desktop | 49 (45–56), 40 / 44 (40–59), 17 | 48 / 40 |
 | Floating dock | 66 (60–70), 30 references | 66 |
 | Ink on light | cluster `#000000`–`#1F1F1F` | `#141413` |
-| Secondary grey | median about `#707070`; 52 of 119 fail 4.5 : 1 | `#555553`, `#686865` |
+| Secondary grey | median about `#707070`; 52 of 124 fail 4.5 : 1 | `#555553`, `#686865` |
 | Dark ground / block | clusters `#050505`–`#14171C` / `#13151B`–`#202020` | `#0B0B0C` / `#17181A` |
 | Lime | hue 67–86°, for example `#C8F542`, `#D3F36B` | `#C8F24A` |
 | Orange | hue 10–25°, for example `#FF5A1F`, `#FF7022` | `#FF6A1F` |

@@ -1,13 +1,13 @@
 # Desktop web
 
-A browser on a computer: pointer, keyboard, a window of any width. Known from 65 references by 40 designers: product screens,
-landing pages and shops. Styles seen on it: soft (20), bold_graphic (11), technical (11), editorial (10).
+A browser on a computer: pointer, keyboard, a window of any width. Known from 72 references by 45 designers: product screens,
+landing pages and shops. Styles seen on it: soft (22), bold_graphic (15), playful (14), editorial (12).
 
 ## What sets it apart
 
-- **Buttons are as wide as their label** (92 % against 20 %). A button across the whole width
+- **Buttons are as wide as their label** (94 % against 19 %). A button across the whole width
   belongs only at the foot of a narrow panel.
-- **Navigation is written out** (names in 90 %) and stays in view: a sidebar on work
+- **Navigation is written out** (names in 91 %) and stays in view: a sidebar on work
   screens (42 % against 0 %), a top pill or plain links elsewhere. Never a floating phone dock
   (0 % against 66 %).
 
@@ -15,11 +15,11 @@ landing pages and shops. Styles seen on it: soft (20), bold_graphic (11), techni
 
 | | Work screens | Landing pages | Shops |
 |---|---|---|---|
-| Median figure or headline | 48 | 89 | 102.5 |
-| Title / body | 22 / 15.5 | 43.5 / 17 | 33 / 16.25 |
-| Page margin | 24 | 59 | 48 |
-| Padding / gap | 24 / 15 | 25 / 13.5 | – / 14 |
-| Block radius | 23 | 20 | 11 |
+| Median figure or headline | 49 | 99 | 102.5 |
+| Title / body | 22 / 15.5 | 49 / 16.5 | 37.25 / 16.25 |
+| Page margin | 24.5 | 59 | 48 |
+| Padding / gap | 24 / 15 | 25 / 16 | – / 14 |
+| Block radius | 23 | 16 | 11 |
 
 These are what the references measure; build with the tokens, which round them.
 

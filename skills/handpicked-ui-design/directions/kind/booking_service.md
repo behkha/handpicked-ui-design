@@ -1,13 +1,13 @@
 # Booking, travel and delivery
 
-People find a service, book it and follow it. Known from 11 references by 7 designers: flights, maps, treks, couriers,
+People find a service, book it and follow it. Known from 12 references by 8 designers: flights, maps, treks, couriers,
 parcels, workers, a restaurant, a clinic. They are too different to share a look, so the core holds. Styles seen with it,
-most often first: bold_graphic (2), cinematic (2), playful (2), soft (2).
+most often first: bold_graphic (3), playful (3), cinematic (2), soft (2).
 **Default style:** [soft](../style/soft.md) (no style leads here, so the one of the whole collection).
 
 ## Leads, not proven
 
-- The button spans the column in 76 %: each screen asks one question.
+- The button spans the column in 67 %: each screen asks one question.
 - States are tinted pills in 67 %.
 
 ## Build: three moments, three screens (D)
@@ -30,3 +30,4 @@ most often first: bold_graphic (2), cinematic (2), playful (2), soft (2).
 - The day stated as one sentence on a dark green card.
 - A smoked glass card over the sky the flight is in.
 - Pixel drawings of the parcel's stations in an otherwise serious app.
+- One question per screen, with the count of steps and a bar along the bottom edge that fills up.

@@ -1,9 +1,9 @@
 ---
 name: handpicked-ui-design
-description: Open this first whenever the result is something people see on a screen - a page, dashboard, overview, settings, form, table, component or app, in HTML, CSS, React, Vue, SwiftUI, Compose or anything else - before the first line is written, however small the request. A request that lists what to show still leaves open how it looks, and this decides it - what comes first, layout, type, colour, spacing and tokens, as buildable rules learned from 130 hand-picked interfaces, with separate directions for 15 kinds of product, 7 platforms and 15 styles. Use it too for "make it look better", "this looks generic" and design reviews. Load it as well when another skill does a part of the work, such as dataviz for the charts of a dashboard or frontend-design for the process. Not for work without an interface.
+description: Open this first whenever the result is something people see on a screen - a page, dashboard, overview, settings, form, table, component or app, in HTML, CSS, React, Vue, SwiftUI, Compose or anything else - before the first line is written, however small the request. A request that lists what to show still leaves open how it looks, and this decides it - what comes first, layout, type, colour, spacing and tokens, as buildable rules learned from 137 hand-picked interfaces, with separate directions for 15 kinds of product, 7 platforms and 15 styles. Use it too for "make it look better", "this looks generic" and design reviews. Load it as well when another skill does a part of the work, such as dataviz for the charts of a dashboard or frontend-design for the process. Not for work without an interface.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Handpicked
@@ -70,27 +70,27 @@ find the object or the product first and take the style that carries it.
 | Value | It is | References by designers |
 |---|---|---|
 | [dashboard](directions/kind/dashboard.md) | People see how things stand at a glance. | **38** by 31 |
-| [landing_page](directions/kind/landing_page.md) | Visitors understand an offer and start. | **38** by 24 |
+| [landing_page](directions/kind/landing_page.md) | Visitors understand an offer and start. | **43** by 28 |
 | [admin_panel](directions/kind/admin_panel.md) | Staff run an operation: they manage records of many people, orders, goods or rights. | **8** by 7 |
 | [social_community](directions/kind/social_community.md) | People meet people. | 3 by 2, thin |
 | [web_app](directions/kind/web_app.md) | People work for a while inside one tool in the browser: a SaaS workspace, an editor, a board, a player. | **21** by 18 |
-| [ecommerce](directions/kind/ecommerce.md) | People choose and buy goods, food included. | **22** by 16 |
+| [ecommerce](directions/kind/ecommerce.md) | People choose and buy goods, food included. | **24** by 17 |
 | [data_app](directions/kind/data_app.md) | People explore or watch data; the chart, table or map is the work itself. | **7** by 7 |
 | [content_editorial](directions/kind/content_editorial.md) | People read, watch, listen or learn. | **6** by 6 |
 | [finance](directions/kind/finance.md) | People hold, move, grow or insure their own money and things. | **27** by 20 |
 | [tracker](directions/kind/tracker.md) | People log and follow themselves: body, food, mood, sport, habits. | **9** by 8 |
-| [booking_service](directions/kind/booking_service.md) | People find a service, book it and follow it. | 11 by 7, thin |
+| [booking_service](directions/kind/booking_service.md) | People find a service, book it and follow it. | 12 by 8, thin |
 | [productivity](directions/kind/productivity.md) | People plan and do: tasks, calendar, notes, focus, meetings, documents. | 9 by 8, thin |
 | [ai_assistant](directions/kind/ai_assistant.md) | People ask, and get an answer or finished work back. | **10** by 9 |
 | [device_utility](directions/kind/device_utility.md) | People control or check one thing: a connection, a device, a sensor, a scan. | 3 by 3, thin |
-| [brand](directions/kind/brand.md) | Someone shows who they are. | 6 by 5, thin |
+| [brand](directions/kind/brand.md) | Someone shows who they are. | 8 by 7, thin |
 
 ### Platforms
 
 | Value | It is | References by designers |
 |---|---|---|
-| [desktop_web](directions/platform/desktop_web.md) | A browser on a computer. | **65** by 40 |
-| [mobile_web](directions/platform/mobile_web.md) | A browser on a phone. | 5 by 4, thin |
+| [desktop_web](directions/platform/desktop_web.md) | A browser on a computer. | **72** by 45 |
+| [mobile_web](directions/platform/mobile_web.md) | A browser on a phone. | 9 by 8, thin |
 | [ios](directions/platform/ios.md) | An iPhone app. | **66** by 41 |
 | [android](directions/platform/android.md) | An Android phone app. | nothing, conventions only |
 | [macos](directions/platform/macos.md) | A native Mac app. | nothing, conventions only |
@@ -102,19 +102,19 @@ find the object or the product first and take the style that carries it.
 | Value | It is | References by designers |
 |---|---|---|
 | [minimal](directions/style/minimal.md) | As little as the job allows; space and type do the work. | 8 by 8, thin |
-| [editorial](directions/style/editorial.md) | It looks typeset, like a magazine or a book. | **13** by 11 |
-| [luxury](directions/style/luxury.md) | Restraint that signals price. | 9 by 4, thin |
+| [editorial](directions/style/editorial.md) | It looks typeset, like a magazine or a book. | **15** by 12 |
+| [luxury](directions/style/luxury.md) | Restraint that signals price. | 10 by 4, thin |
 | [brutalist](directions/style/brutalist.md) | Raw structure on show. | nothing, conventions only |
-| [playful](directions/style/playful.md) | It wants to make people smile. | **22** by 18 |
+| [playful](directions/style/playful.md) | It wants to make people smile. | **26** by 22 |
 | [futuristic](directions/style/futuristic.md) | Tomorrow's machine. | **8** by 7 |
 | [corporate](directions/style/corporate.md) | Sober and institutional: trust before charm. | 5 by 4, thin |
-| [experimental](directions/style/experimental.md) | It breaks a convention of interfaces on purpose. | 4 by 3, thin |
+| [experimental](directions/style/experimental.md) | It breaks a convention of interfaces on purpose. | 6 by 5, thin |
 | [glassmorphism](directions/style/glassmorphism.md) | See-through, blurred panels over a photo or a gradient are the main material. | **8** by 6 |
 | [material](directions/style/material.md) | It follows Google's Material Design. | nothing, conventions only |
-| [soft](directions/style/soft.md) | Rounded, gentle and calm; shapes nest into each other. On light ground or on dark. | **59** by 43 |
-| [cinematic](directions/style/cinematic.md) | A photo, a film still or a 3D scene fills the view and sets its light. | **26** by 12 |
+| [soft](directions/style/soft.md) | Rounded, gentle and calm; shapes nest into each other. On light ground or on dark. | **61** by 45 |
+| [cinematic](directions/style/cinematic.md) | A photo, a film still or a 3D scene fills the view and sets its light. | **29** by 14 |
 | [technical](directions/style/technical.md) | It feels like an instrument. | **20** by 13 |
-| [bold_graphic](directions/style/bold_graphic.md) | Poster thinking. | **26** by 19 |
+| [bold_graphic](directions/style/bold_graphic.md) | Poster thinking. | **30** by 23 |
 | [natural](directions/style/natural.md) | Earth, paper, plants, skin, craft. | **10** by 9 |
 
 ## Tags
@@ -157,7 +157,7 @@ those options. It does not replace the approval.
 
 1. **Read what exists:** tokens, components, real data, real strings, pictures. Reuse before you add.
 2. **Answer the three questions** and read those files. Choose a composition or recipe from the file of the kind, by name.
-   Light is the default (S 66 % of the collection); dark needs a reason: trading, media, a page about
+   Light is the default (S 64 % of the collection); dark needs a reason: trading, media, a page about
    AI, a dark room, the user's wish. The assistant itself is light.
 3. **Decide the loud thing.** Write one line before any code: *"First they see ___. Then ___. The rest is quiet."* If you
    cannot fill it in, the content is not understood yet. If you want to name two things, the screen is two screens or one of
@@ -184,35 +184,41 @@ those options. It does not replace the approval.
 
 1. **One thing dominates** (S 96 %). It need not be a number. A large figure is present on seven of ten work
    screens, but it is the loudest thing on only two of ten desktop and four of ten phone screens. A chart, the subject's
-   picture or the case leads as often. When type is the loud thing, the median jump to body size is 2.8 : 1 on phones, 3.2 :
-   1 on desktop and 5.7 : 1 on landing pages. Most generic screens fail here: four things at the same medium size.
-2. **Size makes the hierarchy, weight stays quiet** (S 63 %). Large figures and headlines in regular to
+   picture or the case leads as often. The median jump from the largest type to body size is 2.8 : 1 on phones,
+   3.3 : 1 on desktop and 5.9 : 1 on landing pages, and more where type is the loud thing. Most generic screens fail here:
+   four things at the same medium size.
+2. **Size makes the hierarchy, weight stays quiet** (S 60 %). Large figures and headlines in regular to
    medium (400–500). Block titles 500–600. Bold only as the voice of a sporty, playful or poster-like product, and then for
    the loud thing alone.
-3. **Black commits, colour means.** On light ground the button that changes something is near-black (C 73 %). The accent marks the choice, the data, the status or the AI. On near-black ground it turns around: the accent
-   commits (C 68 %). On photos and colour, commit in solid black or white (C 73 %). Two exceptions: a shop may colour the buy button on light ground, and a dark landing page commits in
-   white (D: the few there are split), so that the accent belongs to the scene. Actions repeated in rows stay quiet, white
-   or outlined.
-4. **One accent, two or three jobs** (S 76 %). If it marks gain, selection, links and AI at once,
+3. **Black commits, colour means.** On light ground the button that changes something is near-black
+   (C 71 %). The accent marks the choice, the data, the status or the AI. On near-black ground it
+   turns around: the accent commits (C 68 %). On photos and colour, commit in solid black or white
+   (C: 76 % of the buttons that stand on one, 56 % of such pages). Two exceptions: a shop may
+   colour the buy button on light ground, and a dark landing page commits in white (D: the few there are split), so that the
+   accent belongs to the scene. Actions repeated in rows stay quiet, white or outlined.
+4. **One accent, two or three jobs** (S 75 %). If it marks gain, selection, links and AI at once,
    the main action drowns. Text on lime, yellow, orange, green and pink is near-black.
-5. **Separate by tone first** (C: desktop 81 %, phone 70 %). White
-   on off-white, or one grey step on black. A faint edge is a good second cue, above all on desktop (64 %) and on dark ground. No clear shadows (S 94 %): at most a barely visible lift on a
+5. **Separate by tone first** (C: desktop 77 %, phone 70 %). White
+   on off-white, or one grey step on black. A faint edge is a good second cue, above all on desktop (66 %) and on dark ground. No clear shadows (S 93 %): at most a barely visible lift on a
    chosen segment or a floating bar. Drawn or photographed objects keep their own light and shadow (D).
-6. **Tight outside, roomy inside** (S 70 %). Padding is 1.25 to 2 × the gap between blocks:
+6. **Tight outside, roomy inside** (S 71 %). Padding is 1.25 to 2 × the gap between blocks:
    16 against 12 on phones, 24 against 14 on desktop. Parts of one object sit 4 apart. Generic layouts do the opposite.
-7. **Round by size, nest by rule** (C 81 %; shops and the technical style go their own way). Blocks
+7. **Round by size, nest by rule** (C 77 %; shops and the technical style go their own way). Blocks
    24, inner tiles 16, small parts 12 to 8, controls full. An inner shape takes the outer radius minus the gap, with the
    same gap on all sides.
 8. **Off-white, not white** (S 75 % of light grounds), and tint greys towards the ground.
-9. **Pictures and interface share one palette** (S 89 %). Take the colours from the picture, or choose
+9. **Pictures and interface share one palette** (S 90 %). Take the colours from the picture, or choose
    and grade pictures to match.
-10. **Figures lead, units whisper** (S 77 %). Cents, units and currency are smaller or greyer than the
+10. **Figures lead, units whisper** (S 73 %). Cents, units and currency are smaller or greyer than the
     figure. A loud figure takes proportional digits (D); tabular ones are for columns.
 11. **Words carry facts** (S 97 % show real, specific data). Buttons name the object or the amount (O): "Pay
     $11.60", "Start focus · 25 min". Join facts with a middle dot: "Van 07 · 42 min late". Filters carry counts: "Inbox 3".
-12. **Left edge** (S 78 %). Headlines, labels and figures start on one shared left line; tools and values
-    sit right. Centre only a single statement on a landing page.
-13. **Outline icons** of one weight (S 73 %), 20–22 (24 on Android), in a plain disc when they can be pressed.
+12. **Left edge where people work** (C 84 % on phones, 86 % on
+    desktop, 62 % in shops). Headlines, labels and figures start on one shared left line; tools and
+    values sit right. A view that says one short thing may centre it or split it around its object. That is usual on landing
+    pages (40 % start left) and on a photo or strong colour
+    (33 %). Text that explains stays left.
+13. **Outline icons** of one weight (S 70 %), 20–22 (24 on Android), in a plain disc when they can be pressed.
 14. **One light, if any** (O). A glow or wash lies behind the loud thing and means something (heat, status, the product's
     own light). Never spread several over a page.
 
@@ -220,17 +226,18 @@ those options. It does not replace the approval.
 
 | Move | How | Fits | Seen | Tag |
 |---|---|---|---|---|
-| **The odd one out** | in a set of equal cards, one is near-black or in the accent; same size | dashboards | 33 refs, desktop 58 % | O |
-| **Subject in the open** | the thing the work is about stands on the page without a card; details sit in cards around it, a thin line joins a point to its data | dashboards with one clear subject | 6 of 24 desktop refs | O |
+| **The odd one out** | in a set of equal cards, one is near-black or in the accent; same size | dashboards | 36 refs, desktop 58 % | O |
+| **Subject in the open** | the thing the work is about stands on the page without a card; details sit in cards around it, a thin line joins a point to its data | dashboards with one clear subject | 6 of 25 desktop refs | O |
 | **Dark dock** | a near-black floating pill as tab bar in a light app; the active tab is a light or accent pill with its name | phone apps; it is a control, so it does not count as the view's one near-black block (D) | 15 refs | O |
-| **Disc in a pill** | an icon disc set into the end of a long pill with an even 4–8 rim | main action, search, active tab | 36 refs | O |
+| **Disc in a pill** | an icon disc set into the end of a long pill with an even 4–8 rim | main action, search, active tab | 38 refs | O |
 | **Chart as object** | capsules in pale tracks, ticks, dots or separate rounded pieces, with one part lit. The lit part is the strongest mark (D): on light ground light it in ink when the accent is as pale as lime or yellow, and pale the other bars when it is a middle tone | work screens | 65 % of charts light one part | O; one part lit is S |
 | **Amount in the button** | the label states what will happen and how much | checkout, finance, timers | 12 refs | O |
-| **Corner disc** | a diagonal arrow in a disc in the corner of a card that opens | dashboards | 13 refs | O |
-| **One broken outline** | a single notch, tab or bulge that holds something: a logo, a handle, a rating | photo heroes, sheets, tickets | 39 refs | O |
-| **Leaving the frame** | a cut-out person or product crosses the edge of its block | shops, landing pages | 31 refs use cut-outs | O |
-| **Two voices** | the headline ends in a quieter tone, or one word in an italic serif or the accent | landing pages | 24 refs | O there, else W |
-| **Object in the line** | a small picture or control stands inside the headline like a word | landing pages | 13 refs | O there, else W |
+| **Corner disc** | a diagonal arrow in a disc in the corner of a card that opens | dashboards | 14 refs | O |
+| **One broken outline** | a single notch, tab or bulge that holds something: a logo, a handle, a rating | photo heroes, sheets, tickets | 42 refs | O |
+| **Leaving the frame** | a cut-out person or product crosses the edge of its block | shops, landing pages | 33 refs use cut-outs | O |
+| **Two voices** | the headline ends in a quieter tone, or one word in an italic serif or the accent | landing pages | 27 refs | O there, else W |
+| **Object in the line** | a small picture or control stands inside the headline like a word | landing pages | 16 refs | O there, else W |
+| **A colour of its own** | in a small, fixed set each item has one flat colour, as the ground of its row, its scene or one card at a time; never the whole set in one grid of equal cards (B); ink on pale ones, white on deep ones; buttons repeated in rows stay quiet, as in core rule 3 | sites and apps that show a set: helpers, works, habits, moods | 14 refs | W |
 | **Hatching** | diagonal stripes mean unused, past or planned, and nothing else | bars, timelines | 7 refs | W |
 
 ## Sizes at a glance

@@ -1,7 +1,7 @@
 {
   "name": "handpicked-ui-design",
   "displayName": "Handpicked",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "UI design taste for coding agents, learned from hand-picked interfaces: buildable rules with a direction for each kind of product, platform and style.",
   "author": {
     "name": "behkha",

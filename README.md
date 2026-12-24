@@ -86,13 +86,14 @@ One brief, built five times. What changed is where it runs and how it should loo
 <details>
 <summary><b>What it has learned so far</b></summary>
 
-One person picked 133 designs by 77 designers: 130 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 2.0.0, by share of the designers:
+One person picked 140 designs by 82 designers: 137 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 3.0.0, by share of the designers:
 
 - **96 %** let one thing lead each view: a figure, a chart, a picture or a sentence. Probably a little less, because the coding had no way to say "not visible" here.
-- **94 %** use no clear shadow. Most part blocks by a step in tone instead.
-- **89 %** give pictures and interface one palette, so the colour comes from the product.
-- **73 %** keep the main button neutral on light ground, so the accent stays free to mark data, a choice or a state. The skill makes it near-black.
-- **70 %** leave more room inside a block than between blocks.
+- **93 %** use no clear shadow. Most part blocks by a step in tone instead.
+- **90 %** give pictures and interface one palette, so the colour comes from the product.
+- **71 %** keep the main button neutral on light ground, so the accent stays free to mark data, a choice or a state. The skill makes it near-black.
+- **71 %** leave more room inside a block than between blocks.
+- **84 %** start headlines at the left edge on phones, but only **40 %** on landing pages. Version 2 asked for the left edge everywhere, version 3 asks for it where people work.
 
 This is one taste, measured, and not the truth about design. When the next designs say something else, the rules follow in a new version. The rules carry a tag that says how firmly each is known, and the counts are in [`evidence.md`](skills/handpicked-ui-design/references/evidence.md).
 

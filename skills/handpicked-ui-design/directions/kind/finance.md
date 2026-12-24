@@ -7,7 +7,7 @@ Styles seen with it, most often first: soft (13), bold_graphic (3), natural (3),
 ## What sets it apart
 
 - **A figure is the loudest thing** (63 % against 15 %), and nearly every home screen has one
-  (91 % against 50 %). Weight 400 to 500 unless the style brings another voice; cents in grey or half
+  (91 % against 51 %). Weight 400 to 500 unless the style brings another voice; cents in grey or half
   as large.
 - **A plain line** for the course of things (36 % against 8 %).
 - **Rows** (92 %): picture or letter, name, one fact, amount at the right edge.

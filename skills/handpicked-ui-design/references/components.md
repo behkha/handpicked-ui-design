@@ -40,7 +40,7 @@ part, so most of its rule is a default.
   the main one on top.
 - The label names the object or the amount (O, 12 refs put the amount in). An icon before it helps on phones; an
   arrow means "go on".
-- **Disc in a pill** (O, 36 refs): the icon sits in a disc at the end of the pill, same gap on three sides, disc
+- **Disc in a pill** (O, 38 refs): the icon sits in a disc at the end of the pill, same gap on three sides, disc
   in the accent or in the opposite tone. Good for the one step everyone takes. A swipe-to-confirm has the disc
   at the start and is only for irreversible phone actions, with a tap alternative.
 - States (D): hover shifts the fill by one step, pressed scales to .98, disabled is `--inset` with `--ink-3`
@@ -62,7 +62,7 @@ part, so most of its rule is a default.
 
 ## Fields and choices
 
-Forms are thin in the references: 32 show a field, most of them a search or an amount. The look below is
+Forms are thin in the references: 35 show a field, most of them a search or an amount. The look below is
 extended from those; behaviour follows the platform (D).
 
 - **Field:** label above in 13/`--ink-2`, value in 16/`--ink`, height 52 / 44, radius 14–16 / 12, white on ground
@@ -86,7 +86,7 @@ extended from those; behaviour follows the platform (D).
 ## Blocks and cards
 
 A card is a block of `--block` on `--ground`: radius 24, padding 16 / 24, parted by tone. A faint edge in `--hairline` is
-a good second cue on desktop (64 % have one) and always on dark ground. No clear shadow.
+a good second cue on desktop (66 % have one) and always on dark ground. No clear shadow.
 
 - **Four corners** (O): name top left, tool or arrow disc top right, figure bottom left, change or period bottom
   right. The middle belongs to one graphic. Every card of a set uses the same four corners.
@@ -173,14 +173,14 @@ people search all the time.
   accent for "now".
 - **Month picker** (D, not in the references): cells of 44, weekday names once, a range as one joined `--inset` pill
   with near-black ends, today with a ring. Always with a typed date as the other way in.
-- **Slider** (thin, about seven refs): a thin or thick track in `--inset`, the filled part in ink or the accent, a
+- **Slider** (thin, about eight refs): a thin or thick track in `--inset`, the filled part in ink or the accent, a
   disc of 28 as thumb, the value in a near-black pill above it, the end values at the ends. Use a native range input.
 - **Keypad** (O): three by four blocks of about 120 × 75, 4 to 8 apart, digits 24 to 40 in regular, joined to the main
   button below.
 
 ## Lists and tables
 
-**Row of a list** (95 references show one): picture or icon disc 44–48, name over one quiet fact, value at the right
+**Row of a list** (102 references show one): picture or icon disc 44–48, name over one quiet fact, value at the right
 over its state. 64–72 / 56–60 high. Space separates rows, or a hairline that starts at the text. Group by day or state
 with a small heading in the row's own language: "Today", "Late".
 
@@ -206,7 +206,7 @@ with a small heading in the row's own language: "Today", "Late".
 
 ## Alerts and messages
 
-Nine references show one, so this is mostly default with one clear idea (O): **the alert holds its own fix.**
+Ten references show one, so this is mostly default with one clear idea (O): **the alert holds its own fix.**
 
 - One tinted band across the thing it concerns, not a floating box: icon, the problem as a sentence, the one
   button that solves it. "Van 07 is 42 min behind. **Call the customer**".
@@ -281,9 +281,9 @@ Draw data like an object with parts (O in each form; 65 % light one part). Pick 
 
 ## AI parts
 
-Thirty-seven references have AI in the product.
+Thirty-eight references have AI in the product.
 
-- **One sign:** a four-point star, in a near-black disc or beside the title (22 of 31 designers). No robot, no
+- **One sign:** a four-point star, in a near-black disc or beside the title (22 of 32 designers). No robot, no
   purple gradient by habit, no "AI" in every label.
 - **An insight** is a finding, a proposal and its benefit in one or two sentences, with one button that names what
   it does: "Eating out cost €90 less this month. Put it towards Lisbon?" **Move €90**, *Not now*.
@@ -292,17 +292,17 @@ Thirty-seven references have AI in the product.
   own data.
 - **In a chat,** answers are plain text or white blocks with their own buttons; the user's words sit in a
   near-black or tinted bubble. Name sources beside the answer.
-- A character as the face of the AI (8 designers) only when the whole product has that voice.
+- A character as the face of the AI (9 designers) only when the whole product has that voice.
 
 ## People and logos
 
-- Round photos 40–48 beside names (S for desktop: 88 % show faces). No photo: initials on `--inset`.
+- Round photos 40–48 beside names (desktop: 89 % show faces). No photo: initials on `--inset`.
 - Groups overlap by about a quarter with a ring in the ground colour, and end in "+4".
 - Partner logos in one tone on landing pages; in lists, their own colours inside equal discs.
 
 ## Empty, loading, error
 
-Almost no reference shows these (8), so they are defaults that borrow the look:
+Almost no reference shows these (11, half of them loaders), so they are defaults that borrow the look:
 
 - **Empty place:** a dashed outline in the shape of the missing thing, with the action inside it: "+ Add a card".
 - **Empty screen:** the frame stays; the loud thing becomes a sentence and the main button. No drawing of a sad box.

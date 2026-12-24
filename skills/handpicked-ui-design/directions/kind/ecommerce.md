@@ -1,16 +1,16 @@
 # E-commerce
 
-People choose and buy goods. Known from 22 references by 16 designers: web shops, and phone apps for food, coffee, fashion and
-care. Styles seen with it, most often first: bold_graphic (6), cinematic (4), luxury (4), soft (4). **Default style:** none, take ground, colour
+People choose and buy goods. Known from 24 references by 17 designers: web shops, and phone apps for food, coffee, fashion and
+care. Styles seen with it, most often first: bold_graphic (7), soft (5), cinematic (4), editorial (4). **Default style:** none, take ground, colour
 and corners from the product.
 
 ## What sets it apart
 
-- **The product is the loud thing,** cut out and standing free (42 % against 6 %) or
+- **The product is the loud thing,** cut out and standing free (47 % against 6 %) or
   photographed. A figure almost never is.
-- **How many is set in place** (67 % against 14 %): a stepper beside the button, not in the
+- **How many is set in place** (61 % against 17 %): a stepper beside the button, not in the
   cart only.
-- **A wall of products** (29 % against 2 %) with narrow joints and mixed sizes.
+- **A wall of products** (28 % against 2 %) with narrow joints and mixed sizes.
 - Labels such as "New" or "−20 %" are solid pills in 71 %.
 - **No AI sign:** 100 % have none.
 
@@ -45,3 +45,4 @@ The product page and the story around it share nothing but the palette.
 - The cup fills as the order grows.
 - Bag and quantity joined in one solid bar.
 - A viewfinder frame around the product, the buying bar hanging below it.
+- Every item dyes its own screen: the near-blacks carry its hue, its neighbours stand blurred at both edges.

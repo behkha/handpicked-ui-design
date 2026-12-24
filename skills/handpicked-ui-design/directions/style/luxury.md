@@ -1,15 +1,15 @@
 # Luxury
 
-Restraint that signals price. Known from 9 references by 4 designers, five of them by one studio: jewellery, lamps, coffee, care.
+Restraint that signals price. Known from 10 references by 4 designers, five of them by one studio: jewellery, lamps, coffee, care.
 Read the shares as leads. Kinds seen in it: ecommerce (4), booking_service (1), dashboard (1), landing_page (1).
 
-**Set:** `data-ground="dark"` (dark 57 %) or a tone taken from the material; accent muted or none.
+**Set:** `data-ground="dark"` (dark 53 %) or a tone taken from the material; accent muted or none.
 
 ## What makes it
 
 - **The material is the loud thing:** one product, staged, lit from one side, cut out or on stone
-  (65 % show it cut out).
-- **Nothing is pushed.** Type in regular (95 % light to medium), normal spacing, sentence
+  (73 % show it cut out).
+- **Nothing is pushed.** Type in regular (87 % light to medium), normal spacing, sentence
   case. Price in the same size as the name.
 - **One dusty colour** on charcoal or bone: sage, burgundy, copper. It may be the only ink on the page.
 - **No shadow** (90 %), no gradient on a button, no badge.

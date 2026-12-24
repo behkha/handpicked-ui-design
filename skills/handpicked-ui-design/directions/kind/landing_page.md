@@ -1,7 +1,7 @@
 # Landing page
 
-Visitors understand an offer and start. Known from 38 references by 24 designers, nearly all of them wide pages. Styles seen
-with it, most often first: bold_graphic (9), editorial (9), playful (8), cinematic (7). **Default style:** none, take the one that lets the object
+Visitors understand an offer and start. Known from 43 references by 28 designers, nearly all of them wide pages. Styles seen
+with it, most often first: bold_graphic (12), playful (11), editorial (10), cinematic (8). **Default style:** none, take the one that lets the object
 lead.
 
 - [What sets it apart](#what-sets-it-apart)
@@ -17,15 +17,18 @@ lead.
 
 Compared with work tools and shops on a wide screen.
 
-- **Low density** (88 % against 19 %): almost no blocks, one or two actions, one decision about the
+- **Low density** (90 % against 23 %): almost no blocks, one or two actions, one decision about the
   ground.
-- **A composition instead of a layout:** poster (33 % against 0 %) or everything on the
-  centre line (25 % against 0 %). The left edge is no law here
-  (49 % against 89 %).
-- **A supporting sentence** is common (89 % against 46 %); the house rule on taglines still decides
+- **A composition instead of a layout:** poster (41 % against 4 %), everything on the
+  centre line (23 % against 0 %), or a story told by scrolling
+  (38 % against 2 %). The left edge is no law here
+  (41 % against 84 %).
+- **A supporting sentence** is common (91 % against 44 %); the house rule on taglines still decides
   whether yours may stay, see `SKILL.md`.
-- **No tools:** hardly a switch (7 % against 64 %) or a search
-  (13 % against 64 %).
+- **No tools:** hardly a switch (13 % against 62 %) or a search
+  (11 % against 61 %).
+- **An AI product is named in words or by a figure,** seldom by the star: 2 of 11 such pages show it, against 23 of 27 AI
+  products from the inside, where it belongs.
 - Nine of ten headlines use a device: see [typography](../../references/typography.md#headlines).
 
 **A first view is a composition, not a row.** Text at the left, a card at the right, a plain ground: that is the template
@@ -46,6 +49,8 @@ in the first view and takes another role in every scene. Products without a body
 | hiring service | a small engraved town | people stand in it as map pins |
 | payments | cards and a slot | the slot is part of the headline, cards drop into it |
 | investing app | a lighthouse in fog | its fog becomes the ground of every screen |
+| AI helpers for office jobs | a crew of ten figures, one per job | stand on the edge of every section and do the work it describes |
+| studio for interactive sites | gym weights on a rubber floor | fall on the printed headline and dent it; each work takes the colour of a plate |
 
 Ask: what would lie on the table if this product were a trade, a tool or a place?
 
@@ -68,7 +73,7 @@ carry the view alone; a sheet of paper on cream is not.
 
 ## 3. Size it
 
-The loud line is 88–128, a single word up to 240. Do not shrink the line to make room for the object: let them overlap,
+The loud line is 88–128, a single word up to 240, in the bold style up to 300. Do not shrink the line to make room for the object: let them overlap,
 stack or crop. The object fills a third of the view or more and crosses an edge.
 
 ## 4. Get the object
@@ -84,8 +89,9 @@ than a weak picture.
 Claim, object, one action, at most one sentence of fact. A condition of the offer ("14 days, no card") is a fact and may
 stand once beside the button; `SKILL.md` says how the house rule on taglines is read here. The header lies on the ground
 without a bar and scrolls away. Its one action is outlined or plain (D), because the main button stands in the same view; an
-object that crosses it passes behind the links. The next section shows its top 40 to 80 px, or the object itself runs on
-below the fold, and no quarter of the view is empty by accident.
+object that crosses it passes behind the links. The next section shows 40 to 80 px of its content above the fold, not its
+empty margin (shorten the gap there), or the object itself runs on below the fold. No quarter of the view is empty by
+accident.
 
 ## On a phone
 
@@ -96,10 +102,11 @@ The object keeps its gesture: it stands, leans or cuts in as on the wide page, s
 ## Scenes, four to six
 
 Each has one claim and one piece of evidence: the product doing it, a figure at headline size, the object in a new state.
-Text and object change sides. Quiet scenes alternate with one full one: a saturated ground, a full-width photo or a
-near-black section, once. On a page that is light otherwise, a saturated or dark first view is that full scene (D), and "how
-it works" may continue on it. A page that is dark or saturated throughout keeps its ground; its full scene is a photo, or
-one line at double size. Claims of later scenes are 44; the full scene may go up to 64.
+Text and object change sides. Quiet scenes alternate with one full one: a saturated ground, a full-width photo or a near-black
+section, once (a cinematic page may repeat the photo, with claims at 44). On a page that is light otherwise, a saturated or
+dark first view is that full scene (D), and "how it works" may continue on it. A page that is dark or saturated throughout
+keeps its ground; its full scene is a photo, or one line at double size. Claims of later scenes are 44; the full scene may go
+up to 64.
 
 - **How it works** is one stage that changes, not three columns. The object stays in place and goes through its steps while
   short lines beside it take turns in ink; or one long object runs down the page through all steps.

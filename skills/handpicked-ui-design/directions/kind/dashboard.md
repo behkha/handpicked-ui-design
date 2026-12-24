@@ -15,17 +15,17 @@ seen with it, most often first: soft (22), bold_graphic (5), technical (5), futu
 
 Compared with other phone apps, and on a wide screen mostly with websites and shops.
 
-- **A large figure is in view** (88 % against 42 %). It is the loudest thing where the dashboard is about
+- **A large figure is in view** (88 % against 44 %). It is the loudest thing where the dashboard is about
   money (69 %) and seldom elsewhere
   (12 %): there a chart, the subject's picture or one card leads.
-- **Medium density** (73 % against 37 %): three to five blocks on a phone, five to eight on desktop
+- **Medium density** (73 % against 35 %): three to five blocks on a phone, five to eight on desktop
   (D).
-- **One switch** for the period or the view (64 % against 28 %), beside what it changes.
+- **One switch** for the period or the view (64 % against 29 %), beside what it changes.
 - **Plain charts:** a line (33 % against 4 %), bars (34 % against 8 %),
-  or a bar or ring cut into pieces (35 % against 8 %). One part is lit in
+  or a bar or ring cut into pieces (35 % against 7 %). One part is lit in
   71 %.
-- **Faces where a person is meant** (88 % against 58 %): whose card, whose delivery.
-- **Less often a sentence under the title** (44 % against 83 %).
+- **Faces where a person is meant** (88 % against 55 %): whose card, whose delivery.
+- **Less often a sentence under the title** (44 % against 84 %).
 
 Choose the recipe by what the product is about, and do not give every product the same grid.
 

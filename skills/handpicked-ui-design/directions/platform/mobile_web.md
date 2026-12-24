@@ -1,14 +1,14 @@
 # Mobile web
 
-A browser on a phone. Known from 5 references by 4 designers, all of them marketing pages or shops that were also shown
-wide. What follows are leads and defaults (D). First decide which of two things it is: **a page people visit, or a tool
-people work in.** Styles seen on it: bold_graphic (2), cinematic (2), editorial (1), minimal (1).
+A browser on a phone. Known from 9 references by 8 designers, nearly all of them marketing pages or shops that were also
+shown wide. What follows are leads and defaults (D). First decide which of two things it is: **a page people visit, or a tool
+people work in.** Styles seen on it: bold_graphic (5), cinematic (4), playful (3), editorial (2).
 
 ## A page people visit
 
-- **A page header** with logo and menu (100 % of these), a footer, a long scroll. No dock:
+- **A page header** with logo and menu (83 % of these), a footer, a long scroll. No dock:
   the browser has bars of its own at the foot.
-- **Plain, solid controls:** no glass (100 %), corners like on the wide page.
+- **Plain, solid controls:** no glass (88 %), corners like on the wide page.
 - **The browser takes height and gives it back.** Size a first view with `svh`, never `vh`; keep the main action out of the
   lowest 100 pt until people scroll.
 
@@ -26,7 +26,8 @@ None of the references shows one, so it follows the phone apps: see [iOS](ios.md
 ## Decide a page again at 390
 
 1. What is loud here? Often the object, cropped by the lower edge, with the line above it.
-2. The line starts at the left edge, set so that its longest word fills the column: 44 to 64.
+2. The line starts at the left edge, set so that its longest word fills the column: 44 to 64, up to about 100 when its
+   words are short.
 3. One action at full width, 52 to 56 high, repeated at the end of the page. A buying pill may stay at the foot once the
    first one has left the view.
 4. Rows of three become rows, not carousels. A row that scrolls sideways shows the cut-off next part.

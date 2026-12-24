@@ -7,7 +7,7 @@ technical (3), bold_graphic (2), editorial (2), futuristic (2).
 
 ## What sets it apart
 
-- **A figure leads and the line explains it:** the loudest thing is a number (71 % against 17 %),
+- **A figure leads and the line explains it:** the loudest thing is a number (71 % against 16 %),
   and a line with a fading fill runs below it (71 % against 6 %).
 - **A range switch** (1D 1W 1M 1Y) in 86 %, right at the chart.
 

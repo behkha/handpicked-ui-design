@@ -21,9 +21,9 @@ on it: soft (26), bold_graphic (10), playful (9), natural (6).
 
 - **A floating tab bar** (64 % against 0 %; 66 % of all phone bars):
   three to five places, content runs out under it.
-- **The committing button spans the column** (53 % against 11 %), at the foot, 56 high. It replaces
+- **The committing button spans the column** (53 % against 10 %), at the foot, 56 high. It replaces
   the dock on screens with a task.
-- **Rows instead of tables** (tables: 5 % against 37 %), and **sheets** for details
+- **Rows instead of tables** (tables: 5 % against 36 %), and **sheets** for details
   (33 %), so the place behind stays known.
 
 ## Build
