@@ -86,18 +86,19 @@ One brief, built five times. What changed is where it runs and how it should loo
 <details>
 <summary><b>What it has learned so far</b></summary>
 
-One person picked 140 designs by 82 designers: 137 interfaces and three identity boards. Each was analysed and coded, and every designer had one vote. Some of the firm findings of version 3.0.0, by share of the designers:
+One person picked 206 designs by 138 designers: 189 interfaces, five identity boards and twelve single parts such as a card or a widget. Each was analysed and coded, and every designer had one vote. Some of the findings of version 4.0.0, by share of the designers:
 
-- **96 %** let one thing lead each view: a figure, a chart, a picture or a sentence. Probably a little less, because the coding had no way to say "not visible" here.
-- **93 %** use no clear shadow. Most part blocks by a step in tone instead.
-- **90 %** give pictures and interface one palette, so the colour comes from the product.
-- **71 %** keep the main button neutral on light ground, so the accent stays free to mark data, a choice or a state. The skill makes it near-black.
-- **71 %** leave more room inside a block than between blocks.
-- **84 %** start headlines at the left edge on phones, but only **40 %** on landing pages. Version 2 asked for the left edge everywhere, version 3 asks for it where people work.
+- **94 %** let one thing lead each view: a figure, a chart, a picture or a sentence. Probably a little less, because the coding had no way to say "not visible" here.
+- **88 %** use no clear shadow. Most part blocks by a step in tone instead.
+- **83 %** give pictures and interface one palette, so the colour comes from the product.
+- **74 %** keep the main button neutral on light ground, so the accent stays free to mark data, a choice or a state. The skill makes it near-black.
+- **66 %** leave more room inside a block than between blocks.
+- **84 %** start headlines at the left edge on phones, but only **46 %** on landing pages. The skill asks for the left edge where people work.
+- **19 %** have no interface colour at all, and **37 %** of the newest designs. Version 3 asked for one accent, version 4 also allows none where goods, photos or art bring the colour.
 
 This is one taste, measured, and not the truth about design. When the next designs say something else, the rules follow in a new version. The rules carry a tag that says how firmly each is known, and the counts are in [`evidence.md`](skills/handpicked-ui-design/references/evidence.md).
 
-Android, macOS, Windows, watchOS, brutalist and Material had no designs in the collection. They follow the platforms' own guidance or the habits of the genre, and the agent tells you so when you use them.
+Android, Windows, brutalist and Material had no designs in the collection, macOS and watchOS one each. They follow the platforms' own guidance or the habits of the genre, and the agent tells you so when you use them.
 
 </details>
 

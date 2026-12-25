@@ -1,8 +1,10 @@
 /* Handpicked, tokens: phone values first, desktop from 900 px on
    Copy this file, or map the project's own token names to these roles. Never run two systems side by side.
+   It holds values, not parts: .block, .tray, .commit, .switch, .bars and .wheel stand in references/components.md.
 
    On <html>:   data-ground="neutral | warm | cool | dark | air | air-dark"          style and content choose it
                 data-accent="lime | orange | green | yellow | blue | violet | pink | red"   or your own --accent
+                data-accent="none"  an interface without a colour: what the accent would mark stands in ink
                 data-shape="tight | square"   leave it out for round
                 data-size="page"    landing pages and shops
    On a frame:  data-size="phone"   phone sizes for a phone mock-up shown on a wide page
@@ -17,7 +19,7 @@
 :root, [data-ground="neutral"] {
   color-scheme: light;
 
-  /* Ground and blocks (obs: 75 % of light references avoid a pure white page) */
+  /* Ground and blocks (obs: 73 % of light references avoid a pure white page) */
   --ground: #F3F3F1;
   --block: #FFFFFF;
   --inset: #E9E9E6;            /* tracks, idle discs, tiles inside a block */
@@ -31,7 +33,7 @@
   --data-quiet: #868682;       /* the bars that are not lit */
 
   /* Commit: the one action that changes something. On light ground it is ink.
-     In a shop, set it on the buy button to the strong colour of the product. */
+     In a shop the buy button may take the strong colour of the product; a luxury shop takes its darkest tone. */
   --commit: #141413;
   --on-commit: #FFFFFF;
 
@@ -71,8 +73,6 @@
   --text-label: .8125rem;      /* 13 (obs 13) */
   --text-min: .75rem;          /* 12: nothing smaller (obs 11, too small) */
   --weight-loud: 450;          /* the loud figure or line; bold and graphic: 700 to 900 */
-  --track-large: -.03em;       /* (def value; 83 % set large text tight) */
-  --lead-large: 1.05;
   --lead-body: 1.45;           /* (def) */
 
   /* Motion (obs: fast start, slow end, no bounce; exact curve and times are def) */
@@ -83,12 +83,18 @@
   --stagger: 60ms;
 }
 
+/* Large text on work screens, also inside a frame on a landing page */
+:root, [data-size="phone"], [data-size="app"], [data-size="mac"], [data-size="windows"], [data-size="android"], [data-size="watch"] {
+  --track-large: -.02em;       /* (def value; 36 % of phone apps set large text visibly tight). A shop sets this on its root too */
+  --lead-large: 1.05;
+}
+
 /* Sizes that change with the screen. A phone mock-up on a wide page takes data-size="phone" on its frame. */
 :root, [data-size="phone"], [data-size="app"] {
   --seam: 12px;                /* between blocks (obs 11) */
-  --pad: 16px;                 /* inside blocks (obs 16) */
+  --pad: 16px;                 /* inside blocks (obs 17) */
   --margin: 20px;              /* page edge (obs 19) */
-  --group: 28px;               /* between groups on a work screen (obs 21, opened up a little) */
+  --group: 28px;               /* between groups on a work screen (obs 26) */
   --section: 88px;             /* between sections of a landing page (def for phones) */
   --h-commit: 56px;            /* (obs 56) */
   --h-field: 52px;             /* (obs 51) */
@@ -96,21 +102,21 @@
   --icon: 22px;                /* (obs 21) */
   --text-figure: 2.8125rem;    /* 45 (obs 45): the loud thing */
   --text-title: 1.5rem;        /* 24 (obs 24) */
-  --text-body: 1rem;           /* 16 (obs 15.5) */
+  --text-body: 1rem;           /* 16 (obs 15) */
 }
 
 /* Desktop product screens */
 @media (min-width: 900px) {
   :root {
-    --seam: 14px;              /* (obs 15) */
+    --seam: 14px;              /* (obs 15.5) */
     --pad: 24px;               /* (obs 24) */
-    --margin: 24px;            /* (obs 24) */
+    --margin: 24px;            /* (obs 25) */
     --group: 32px;             /* (obs 32) */
-    --section: 132px;          /* (obs 140, middle half 115 to 175) */
+    --section: 132px;          /* (obs 141, middle half 125 to 180) */
     --h-commit: 44px;          /* (obs 40, raised for touch laptops) */
     --h-field: 44px;           /* (def) */
     --h-control: 40px;         /* (obs 44) */
-    --icon: 20px;              /* (obs 19) */
+    --icon: 20px;              /* (obs 18) */
     --text-figure: 3.25rem;    /* 52 (obs 50), up to 60 when it stands alone */
     --text-body: .9375rem;     /* 15 (obs 15.5) */
   }
@@ -120,12 +126,12 @@
 [data-size="page"] {
   --text-figure: clamp(3.25rem, 1rem + 6.2vw, 8rem);   /* 52 to 128, 105 at 1440: the loud line. On a phone set it so that the longest word fills the column */
   --text-title: clamp(2rem, 1.2rem + 2.6vw, 2.75rem);  /* 32 to 44: claims of later scenes; one full scene may use 64 */
-  --text-body: 1.0625rem;      /* 17 (obs 17) */
-  --track-large: -.035em;
+  --text-body: 1.0625rem;      /* 17 (obs 16.5) */
+  --track-large: -.035em;      /* (def value; 57 % of landing pages are visibly tight) */
   --lead-large: 1;             /* (obs 1.0) */
 }
 @media (min-width: 900px) {
-  [data-size="page"] { --margin: 56px; --h-commit: 52px; }   /* margin obs 59 */
+  [data-size="page"] { --margin: 56px; --h-commit: 52px; }   /* margin obs 64 */
 }
 [data-size="page"] [data-size="phone"] { --text-figure: 3.25rem; --text-title: 2rem; --margin: 20px; --h-commit: 56px; }
 
@@ -157,7 +163,7 @@
 }
 
 /* Shape: one family per product, chosen by the style. It beats the sizes of a platform, also when those sit on a frame inside */
-[data-shape="tight"], [data-shape="tight"] [data-size] { --r-block: 10px; --r-inner: 7px; --r-small: 6px; --r-chip: 4px; --r-full: 7px; --rim: 3px; }   /* technical (obs 10 and 7) */
+[data-shape="tight"], [data-shape="tight"] [data-size] { --r-block: 10px; --r-inner: 7px; --r-small: 6px; --r-chip: 4px; --r-full: 7px; --rim: 3px; }   /* technical, signs, hard goods (obs 10 and 7) */
 [data-shape="square"], [data-shape="square"] [data-size] { --r-block: 0px; --r-inner: 0px; --r-small: 0px; --r-chip: 0px; --r-full: 0px; }
 
 /* Persian and Arabic script: no negative tracking (it breaks the joins), more height */
@@ -186,7 +192,7 @@
   --ground: #0B0B0C;  --block: #17181A;  --inset: #242528;   /* (obs) */
   --ink: #FFFFFF;  --ink-2: #B6B6B9;  --ink-3: #97979B;
   --hairline: rgb(255 255 255 / .09);  --field-line: #77777C;  --data-quiet: #77777C;
-  --commit: var(--accent);  --on-commit: var(--on-accent);   /* on dark the accent commits (obs 68 %) */
+  --commit: var(--accent);  --on-commit: var(--on-accent);   /* on dark the accent commits (obs 59 %) */
   --accent-ink: var(--accent);
 }
 [data-size="page"][data-ground="dark"] { --commit: #FFFFFF;  --on-commit: #0B0B0C; }   /* leaves the accent to the scene */
@@ -238,6 +244,10 @@
 [data-accent="pink"]   { --accent: #FF4F93; --on-accent: #141413; --accent-ink: #B81E5F; }
 [data-accent="red"]    { --accent: #D92D20; --on-accent: #FFFFFF; --accent-ink: #B3241B; }
 
+/* No colour at all: goods, photos or art bring it. Every block takes the ink of its own ground */
+[data-accent="none"], [data-accent="none"] [data-ground] { --accent: var(--ink); --on-accent: #FFFFFF; --accent-ink: var(--ink); }
+[data-accent="none"]:is([data-ground="dark"], [data-ground="air-dark"]), [data-accent="none"] :is([data-ground="dark"], [data-ground="ink"], [data-ground="air-dark"]) { --on-accent: #0B0B0C; }
+
 /* On dark ground a thin accent mark must be the bright one */
 [data-ground="dark"][data-accent] { --accent-ink: var(--accent); }
 [data-ground="dark"][data-accent="blue"]   { --accent: #5B8CFF; --on-accent: #0B0B0C; }
@@ -256,7 +266,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .figure, .headline { font-size: var(--text-figure); font-weight: var(--weight-loud); letter-spacing: var(--track-large); line-height: var(--lead-large); }
 .figure   { font-variant-numeric: normal; }         /* proportional: a tabular 1 can get slab feet and wide gaps, as in Figtree */
 .num, .figure.counting { font-variant-numeric: tabular-nums; }   /* columns, and a figure while it counts up */
-.num      { text-align: end; }
-.price    { font-size: clamp(2rem, 1.4rem + 1.8vw, 3.5rem); font-weight: 450; letter-spacing: var(--track-large); line-height: 1.1; }   /* shops: 32 to 56, below the picture */
-.figure small, .price small { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+.num      { text-align: right; }   /* also from right to left, so that the ones stand under each other */
+.price    { font-size: clamp(2rem, 1.4rem + 1.8vw, 3.5rem); font-weight: 450; letter-spacing: calc(var(--track-large) * .6); line-height: 1.1; }   /* shops: 32 to 56, below the picture; one size, cents and currency included */
+.figure small { font-size: .5em; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
 .headline { text-wrap: balance; }

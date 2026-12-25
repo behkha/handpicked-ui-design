@@ -1,19 +1,26 @@
 # Luxury
 
-Restraint that signals price. Known from 10 references by 4 designers, five of them by one studio: jewellery, lamps, coffee, care.
-Read the shares as leads. Kinds seen in it: ecommerce (4), booking_service (1), dashboard (1), landing_page (1).
+Restraint that signals price. Known from 15 references by 9 designers: jewellery, lamps, coffee, care, classic cars, headphones, a
+camera, shoes. Kinds seen in it: ecommerce (7), landing_page (5), booking_service (1), dashboard (1).
 
-**Set:** `data-ground="dark"` (dark 53 %) or a tone taken from the material; accent muted or none.
+**Set:** a ground in the material's own tone, light more often than dark (70 % light,
+24 % dark); accent muted or none, never two; corners from the product: small or none for fashion and
+technology, round for care and food.
 
 ## What makes it
 
-- **The material is the loud thing:** one product, staged, lit from one side, cut out or on stone
-  (73 % show it cut out).
-- **Nothing is pushed.** Type in regular (87 % light to medium), normal spacing, sentence
-  case. Price in the same size as the name.
+- **The material is the loud thing:** one product, staged, lit from one side, cut out
+  (75 % against 34 %) or on stone.
+- **It stands on its own colour** (4 designers): silver on silver-grey, a copper part in copper light, the car in a
+  near-black of its own red. The product parts from the ground by its light and shade, not by a card.
+- **Nothing is pushed.** Type in regular (61 % light to medium), normal spacing, sentence
+  case. Price in the same size as the name. Black, white or the darkest tone of the product commits
+  (91 %); where nothing else can be pressed, the action may be a bare word with its sign (seen
+  twice).
 - **One dusty colour** on charcoal or bone: sage, burgundy, copper. It may be the only ink on the page.
-- **No shadow** (90 %), no gradient on a button, no badge.
-- **Space costs money here.** One product per view; the next is announced by its edge.
+- **No shadow** (73 %), no gradient on a button, no badge.
+- **Space costs money here.** One product per view, the next announced by its edge; or a whole small collection on one rail
+  with nothing else around it.
 
 ## Touches that belong to it
 

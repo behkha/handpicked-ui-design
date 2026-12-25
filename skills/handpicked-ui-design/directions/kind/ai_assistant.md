@@ -6,13 +6,13 @@ first: soft (8), playful (2), cinematic (1), minimal (1).
 
 ## What sets it apart
 
-- **A place to ask that never moves** (100 % against 18 %): a pill at the foot with one line,
+- **A place to ask that never moves** (100 % against 11 %): a pill at the foot with one line,
   microphone, and a send disc in near-black.
-- **A four-point star** marks what the AI made (78 % against 19 %). One star per answer, not one per
+- **A four-point star** marks what the AI made (78 % against 14 %). One star per answer, not one per
   button.
-- **A figure to talk to** in some products (39 % against 5 %): a plush animal, a glass orb, a
+- **A figure to talk to** in some products (39 % against 3 %): a plush animal, a glass orb, a
   robot. Large when nothing has been said yet, then small beside the answers.
-- **Black still commits** (88 %); the AI's colour or gradient is kept for its own mark
+- **Black still commits** (75 %); the AI's colour or gradient is kept for its own mark
   and the rim of its input.
 
 ## Build

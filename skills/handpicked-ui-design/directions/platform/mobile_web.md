@@ -1,14 +1,14 @@
 # Mobile web
 
-A browser on a phone. Known from 9 references by 8 designers, nearly all of them marketing pages or shops that were also
+A browser on a phone. Known from 17 references by 16 designers, nearly all of them marketing pages or shops that were also
 shown wide. What follows are leads and defaults (D). First decide which of two things it is: **a page people visit, or a tool
-people work in.** Styles seen on it: bold_graphic (5), cinematic (4), playful (3), editorial (2).
+people work in.** Styles seen on it: bold_graphic (8), cinematic (6), technical (4), experimental (3).
 
 ## A page people visit
 
-- **A page header** with logo and menu (83 % of these), a footer, a long scroll. No dock:
+- **A page header** with logo and menu, or up to three short links written out (62 % of these), a footer, a long scroll. No dock:
   the browser has bars of its own at the foot.
-- **Plain, solid controls:** no glass (88 %), corners like on the wide page.
+- **Plain, solid controls:** no glass (62 %), corners like on the wide page.
 - **The browser takes height and gives it back.** Size a first view with `svh`, never `vh`; keep the main action out of the
   lowest 100 pt until people scroll.
 
@@ -16,28 +16,31 @@ people work in.** Styles seen on it: bold_graphic (5), cinematic (4), playful (3
 
 None of the references shows one, so it follows the phone apps: see [iOS](ios.md) for screens, dock and sizes.
 
-- **The floating dock** with three to five places and the active one named, above the browser's own bar
+- **The floating dock** with three to five places, all of them named, above the browser's own bar
   (`env(safe-area-inset-bottom)`). No menu icon for places people need every day.
 - **What creates something** is the disc beside the dock; **what finishes a task** takes the full width in place of the
-  dock.
-- What needs a decision comes first, the lead figure of the wide screen drops below it.
+  dock. An action that belongs to one block stays in that block, as wide as the block, and is not repeated as the disc.
+- What needs a decision comes first, the lead figure of the wide screen drops below it. A subject in the open stays first, with
+  the decision directly under it.
 - The rest of the navigation waits behind the person's disc.
 
 ## Decide a page again at 390
 
 1. What is loud here? Often the object, cropped by the lower edge, with the line above it.
-2. The line starts at the left edge, set so that its longest word fills the column: 44 to 64, up to about 100 when its
-   words are short.
-3. One action at full width, 52 to 56 high, repeated at the end of the page. A buying pill may stay at the foot once the
-   first one has left the view.
-4. Rows of three become rows, not carousels. A row that scrolls sideways shows the cut-off next part.
+2. The line starts at the left edge, set so that its longest word fills the column: mostly 44 to 64, up to 150 for a word of
+   four letters.
+3. One action at full width, 52 to 56 high, repeated at the end of the page. A buying pill may stand at the foot
+   as soon as people have scrolled and the button in the page is out of view.
+4. Three columns become three blocks below each other, not a carousel. A row that does scroll sideways shows the cut-off next
+   part.
 5. Stepped or split headlines return to one edge.
 
 More: [layouts, from desktop to phone](../../references/layouts.md#from-desktop-to-phone).
 
 ## Because it is a phone (D)
 
-- Margin 20, targets 44 with 8 between them, text 16 so that fields do not zoom.
+- Margin 20, targets 44 with 8 between them (a quiet button in a row may be drawn 36 high and still take 44), text 16 so
+  that fields do not zoom.
 - The menu is a full sheet with large words, the main action inside it as well.
 - Fields bring the right keyboard (`inputmode`, `autocomplete`) and let the phone fill in names, cards and codes.
 - Safe areas: `env(safe-area-inset-bottom)` under everything that sticks to the foot.

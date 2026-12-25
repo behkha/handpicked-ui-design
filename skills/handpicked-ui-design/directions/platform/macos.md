@@ -1,7 +1,8 @@
 # macOS
 
-A native Mac app: windows of any size, pointer, keyboard, menus, hours of use. Known from no reference yet. **The
-conventions below come from Apple's guidance, checked December 2026 (macOS 27); marked D is what this skill's taste makes of them.**
+A native Mac app: windows of any size, pointer, keyboard, menus, hours of use. Known from 1 reference by 1 designer, a drawn
+workspace in a Mac frame, so no sizes come from it. **The conventions below come from Apple's guidance, checked December 2026
+(macOS 27); marked D is what this skill's taste makes of them.**
 
 ```
 ┌ ● ● ●   ▯   Overview                     ( search )   [+] ┐   toolbar, part of the window frame
@@ -41,6 +42,14 @@ conventions below come from Apple's guidance, checked December 2026 (macOS 27); 
   Return presses it.
 - Tables are at home here: 24 to 28 per row, columns people can sort and resize, several rows chosen with Shift and Command.
 - Charts answer to the pointer; the value stands beside it, not in a coloured bubble.
+
+## Ideas seen once
+
+- One grey for window, sidebar and content; depth instead of colour: the chosen row is a raised plate, search and page are
+  sunk, group names look engraved. One direction of light for all of it.
+- The rail of icons stands in a tray of its own beside the window, settings in a second small tray at its foot.
+- An item in the menu bar opens by letting the bar itself bulge into a small drawer under the pointer: one bright fact, one
+  small picture, lit in the item's own colour.
 
 ## Behaviour
 

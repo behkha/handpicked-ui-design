@@ -1,7 +1,8 @@
 # watchOS
 
 An Apple Watch app, widget or complication: raised wrist, a few seconds, one finger or the crown. Known from
-no reference yet. **The conventions come from Apple's guidance, checked December 2026; marked D is what this skill's taste makes of them.**
+1 reference by 1 designer, a single face without sizes. **The conventions come from Apple's guidance, checked December 2026;
+marked D is what this skill's taste makes of them.**
 
 ```
 ╭─────────────────╮
@@ -50,6 +51,11 @@ SF Compact, rounded only in complications. `data-size="watch"` sets these for a 
 - **Always On:** with the wrist down the screen is dim and still. Keep figure and time, drop fills and seconds. Money,
   health and messages are private: show dashes until the wrist comes up.
 - **Haptics are the second voice:** success, warning, turn left. Tap for tap the system's own patterns.
+
+## Seen once
+
+A dial in the middle and one fact in each corner, on white: name, portrait and time, place, light left today. The same dial
+stands on the phone, so people read both at once.
 
 ## Avoid
 

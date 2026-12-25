@@ -1,26 +1,30 @@
 # Health and habit tracking
 
-People log and follow themselves: body, food, mood, sport, habits. Known from 9 references by 8 designers, nearly all phone apps.
-Styles seen with it, most often first: soft (6), bold_graphic (2), futuristic (2), playful (2).
+People log and follow themselves: body, food, mood, sport, habits. Known from 17 references by 16 designers, nearly all phone apps.
+Styles seen with it, most often first: soft (10), bold_graphic (5), futuristic (5), playful (3).
 **Default style:** [soft](../style/soft.md).
 
 ## What sets it apart
 
-- **A strip of seven days** at the top (62 % against 8 %): today lit, the past as small marks. No
-  reference shows a month grid.
-- **Days as dots or squares** (38 % against 2 %), not as an axis with numbers.
-- **One large figure** (94 %) with its goal beside it, and progress
-  (81 %).
-- **Logging happens in a sheet** (62 %), so the day behind stays in view.
+- **One large figure** (97 % against 54 %) with its goal beside it, and progress
+  (78 %).
+- **A strip of seven days** at the top (50 % against 8 %): today lit, the past as small marks.
+- **A ring** (41 % against 7 %), mostly around the thing it measures: an icon, a figure, a day.
+- **Days as dots or squares** (31 % against 4 %), not as an axis with numbers. Whole months too: done
+  is larger and bright, past is grey, what is to come almost gone (seen once).
+- **Logging happens in a sheet** (44 %), so the day behind stays in view.
 
 ## Build
 
 - **Today is the loud thing, history is quiet.** Light, colour and size belong to today; earlier days are flat, two states,
   small.
+- **When the phase changes, the accent takes the whole screen once** (get ready, recording, done) and gives it back (W, 5
+  designers).
+- Dark is at home here (44 %), above all for training and breathing.
 - **Logging takes one tap,** correcting a second. Offer the usual answer first: "Same breakfast as yesterday".
 - One hue per habit or measure if there are several, the same in icon, ring and history (D).
 - Blocks are rounder here than elsewhere (median radius 29.5 on phones), figures
-  larger (50).
+  larger (70).
 - The creating action is the platform's create button (beside or in the dock on iPhone, floating on Android): scan, log, start.
 
 ## Kindness (D)
@@ -33,5 +37,6 @@ Styles seen with it, most often first: soft (6), bold_graphic (2), futuristic (2
 
 - Moods as a cast of round faces that people choose from.
 - Sleep as a grid of rounded squares with one white curve drawn over it.
-- Cards lit from inside: bright rim, dark middle, one hue each.
+- A card is its own progress bar; the figure stands where the fill ends.
+- White as the only accent on black: figures, rings and finished days.
 - A ruler of minutes in place of a ring.

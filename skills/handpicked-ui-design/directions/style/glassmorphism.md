@@ -1,22 +1,22 @@
 # Glassmorphism
 
-See-through, blurred panels over a photo or a gradient are the main material. Known from 8 references by 6 designers, most
-of them apps that sell a mood: travel, care, calm finance. Kinds seen in it: dashboard (3), finance (2), admin_panel (1), booking_service (1).
+See-through, blurred panels over a photo or a gradient are the main material. Known from 11 references by 9 designers, most
+of them apps that sell a mood: travel, care, calm finance. Kinds seen in it: dashboard (4), finance (2), web_app (2), admin_panel (1).
 
 **Set:** `data-ground="air"` or `air-dark`, your own picture or `--wash` behind it, class `glass` on panels, white work
 blocks with `data-ground="neutral"`.
 
 ## What makes it
 
-- **Most cards and bars are glass** (100 % against 14 %); that is what makes the style
+- **Most cards and bars are glass** (100 % against 12 %); that is what makes the style
   (100 % against 0 %).
-- **One wash or picture behind every screen** (83 % against 10 %): a gradient
-  (67 % against 8 %) or a strongly blurred photo
-  (50 % against 2 %). It changes with place or time, not with every tap.
+- **One wash or picture behind every screen** (67 % against 8 %): a gradient
+  (44 % against 6 %) or a strongly blurred photo
+  (44 % against 2 %). It changes with place or time, not with every tap.
 - **Two materials with two jobs:** glass for controls and unopened things, opaque white for work and for text that must be
   read.
-- **Black or white decides** (75 %): the main action is solid.
-- **A bright rim,** uneven, stronger where the light comes from, and no shadow (100 % have
+- **Black or white decides** (79 %): the main action is solid.
+- **A bright rim,** uneven, stronger where the light comes from, and no shadow (67 % have
   none).
 - Few blocks, much air, one sentence that speaks to the person.
 

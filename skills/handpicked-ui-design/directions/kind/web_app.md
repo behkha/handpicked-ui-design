@@ -1,20 +1,24 @@
 # Web application
 
 People work for a while inside one tool in the browser: a SaaS workspace, an editor, a board, a player. Known from
-21 references by 18 designers. Styles seen with it, most often first: soft (12), technical (7), minimal (3), bold_graphic (2).
+25 references by 21 designers. Styles seen with it, most often first: soft (14), technical (8), bold_graphic (3), minimal (3).
 **Default style:** [soft](../style/soft.md).
 
 ## What sets it apart
 
 Compared with websites and shops: nearly every work tool on a wide screen in the collection is a web app.
 
-- **A sidebar workspace** (61 % against 0 %): places at the left, the work in the middle,
+- **A sidebar workspace** (57 % against 2 %): places at the left, the work in the middle,
   details or the assistant at the right. The sidebar has written names in half of them
-  (47 % against 0 %), the others use a rail or a top pill.
-- **Search** (69 % against 17 %) and **one switch** for the view
-  (72 % against 16 %) in the title row.
-- **Medium density** (72 % against 13 %), and faces of the people who share the work
-  (92 % against 37 %).
+  (45 % against 0 %), the others use a rail or a top pill.
+- **Search** (69 % against 16 %) and **one switch** for the view
+  (76 % against 18 %) in the title row.
+- **Medium density** (79 % against 16 %), and faces of the people who share the work
+  (93 % against 37 %).
+- **The assistant lives here:** a panel or a field to ask (43 % against 8 %) under a four-point star
+  (43 % against 7 %), beside the work and never over it.
+- **Real tables** (33 % against 5 %), thick bars with round ends
+  (31 % against 4 %) and **left edges** (90 % against 51 %).
 
 ## Build
 

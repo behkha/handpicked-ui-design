@@ -1,7 +1,7 @@
 # Corporate
 
-Sober and institutional: trust before charm. Known from 5 references by 4 designers: investing, a wallet, a pharmacy, shipping.
-Read the shares as leads. Kinds seen in it: dashboard (2), finance (2), admin_panel (1), landing_page (1).
+Sober and institutional: trust before charm. Known from 6 references by 4 designers: investing, a wallet, a pharmacy, shipping.
+Read the shares as leads. Kinds seen in it: dashboard (3), finance (2), admin_panel (1), landing_page (1).
 
 **Set:** `data-ground="neutral"` or `cool`, light (100 %); the brand's colour as accent;
 `data-shape="tight"` or the project's own radius.

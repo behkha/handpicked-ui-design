@@ -1,21 +1,35 @@
 # Brand and portfolio
 
-Someone shows who they are. Known from 8 references by 7 designers, three of them identity boards. The core holds with one change:
-here the voice itself is the product. Styles seen with it, most often first: editorial (4), bold_graphic (3), cinematic (2), experimental (2).
-**Default style:** none, the voice of the brand decides.
+Someone shows who they are. Known from 12 references by 11 designers: studios, agencies, a lab, a field study, three of them identity
+boards. Here the voice itself is the product. Styles seen with it, most often first: bold_graphic (6), editorial (5), experimental (5), playful (3).
+**Default style:** none. The voice of the brand decides; without one, take the thing the trade works with (a sign, a loom, a
+score) and the style that carries it.
 
-## Build (D, from single references)
+## What sets it apart
+
+Compared with work tools, shops and other websites on a wide screen.
+
+- **One story told by scrolling** (88 % against 17 %): one object or one material changes from scene
+  to scene. Not a home page with sections, not a grid of works: when a brief lists sections, they become scenes of that story.
+- **A large end** (88 % against 26 %): a whole view with the name or how to reach them, as type and not as a
+  form.
+
+## Build
 
 - **One statement, one piece of work.** The first view says who in one line, or shows one project so large that it needs no
-  line.
-- **The work has the colour, the site has none.** Captions like in a catalogue: name, year, what was done, in small quiet
+  line. The [compositions of a landing page](landing_page.md#2-choose-a-composition) work here too; where both files
+  speak, this one decides the order of the page.
+- **The site has no colour, the work has it** (D, seen with 3 designers). Captions like in a catalogue: name, year, what was done, in small quiet
   type, tied to a hairline or a corner mark. Or each work owns a full view in a colour of its own, button included (seen once).
-- **The name is a picture:** a wordmark across the page, cut, half covered or standing on a line.
-- **Projects are unequal:** one across the page, two below, never a grid of equal thumbnails. Each opens on its strongest
-  picture.
+  Colours of the works are content and count as no accent.
+- **The name is a picture** (O, 5 designers): a wordmark across the page, cut, half covered or standing on a line.
+- **The works or services are a thing to turn:** a tilted deck whose card straightens under the pointer, a pile that grows with
+  the scroll, a wheel of covers (25 % of the sites). See
+  [decks, wheels and rails](../../references/components.md#decks-wheels-and-rails). Otherwise they are unequal: one across the
+  page, two below, never a grid of equal thumbnails.
 - **Two voices** are at home here: a calm sans and an italic serif for the end of the sentence, or small monospaced
-  captions.
-- **The end** is large: how to reach them, as type, not as a form.
+  captions (D).
+- Every project can be reached from a plain list of links as well.
 
 ## An identity board
 

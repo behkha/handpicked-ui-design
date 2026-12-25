@@ -1,7 +1,7 @@
 # Dashboard
 
-People see how things stand at a glance. Known from 38 references by 31 designers, about half on desktop and half on phones. Styles
-seen with it, most often first: soft (22), bold_graphic (5), technical (5), futuristic (4).
+People see how things stand at a glance. Known from 52 references by 44 designers, about half on desktop and half on phones. Styles
+seen with it, most often first: soft (29), technical (10), bold_graphic (8), futuristic (6).
 **Default style:** [soft](../style/soft.md).
 
 - [What sets it apart](#what-sets-it-apart)
@@ -15,17 +15,18 @@ seen with it, most often first: soft (22), bold_graphic (5), technical (5), futu
 
 Compared with other phone apps, and on a wide screen mostly with websites and shops.
 
-- **A large figure is in view** (88 % against 44 %). It is the loudest thing where the dashboard is about
-  money (69 %) and seldom elsewhere
-  (12 %): there a chart, the subject's picture or one card leads.
-- **Medium density** (73 % against 35 %): three to five blocks on a phone, five to eight on desktop
+- **A large figure is in view** (89 % against 39 %). It is the loudest thing where the dashboard is about
+  money (65 %) and seldom elsewhere
+  (16 %): there a chart, the subject's picture or one card leads.
+- **Medium density** (75 % against 38 %): three to five blocks on a phone, five to eight on desktop
   (D).
-- **One switch** for the period or the view (64 % against 29 %), beside what it changes.
-- **Plain charts:** a line (33 % against 4 %), bars (34 % against 8 %),
-  or a bar or ring cut into pieces (35 % against 7 %). One part is lit in
-  71 %.
-- **Faces where a person is meant** (88 % against 55 %): whose card, whose delivery.
-- **Less often a sentence under the title** (44 % against 84 %).
+- **One switch** for the period or the view (62 % against 27 %), beside what it changes.
+- **Plain charts:** a line (29 % against 4 %), bars (26 % against 7 %),
+  or a bar or ring cut into pieces (29 % against 5 %). One part is lit in
+  67 %.
+- **Faces where a person is meant** (85 % against 55 %): whose card, whose delivery.
+- **Less often a sentence under the title** (21 % against 59 %), and everything starts at the left edge
+  (90 % against 64 %).
 
 Choose the recipe by what the product is about, and do not give every product the same grid.
 
@@ -57,7 +58,7 @@ user     ┌ table: what is moving now ─────────────�
 
 ## Recipe 2: the subject in the open
 
-(O, 6 references by 6 designers.) For products about one thing you can see: a patient, a building, a vehicle, a product, a
+(O, 7 references by 7 designers.) For products about one thing you can see: a patient, a building, a vehicle, a product, a
 team.
 
 ```
@@ -74,7 +75,10 @@ team.
 - The picture or model stands on the ground without a frame; its edges fade into it. Everything around it is carded. No
   container means "look", a container means "work".
 - Take the neutrals of the interface from the picture. Keep shine and shadow for the subject.
-- Who it is stands above, how it scores below, choosing at one side, acting at the other.
+- Who it is stands above, centred over its picture because the name belongs to it (core rule 12 allows that), how it scores
+  or the two or three spots that need work below, choosing at one side, acting at the other, with the main button there.
+- Below about 1360 px the detail cards leave the picture and stand under it in one row, still tied to their spots (D).
+- A photo may be the ground of the whole screen: then the cards line the edges and leave the subject free (seen once).
 - **Pointer line:** a small ring on the spot, a thin line with one right-angled turn, the value or card at its end. On
   phones the rings carry numbers and the cards follow below the picture in the same order (D).
 
@@ -89,12 +93,16 @@ faint edge, radius 13 to 17, and by hairline rows.
 - **Blocks end where their content ends.** When neighbours differ in height, let the graphic grow, or stack two blocks
   beside the tall one. Never stretch a block around empty space.
 - Never a first row of four equal figures. If they really are equals, one is inverted (O: desktop
-  58 %) and the rest stay small.
+  66 %) and the rest stay small.
+- **A figure that has a limit shows it** (W, 11 designers): "29 /30", "7.2 / 9 h", the limit small and grey on the same
+  baseline. In a bar the limit or the reorder point is a tick.
 - The page title is a name at 24, without a greeting unless the product speaks to one person every day.
-- On desktop the sidebar stands on the ground.
+- On desktop the sidebar stands on the ground. Recipe 2 takes the top pill, because the subject needs the width.
 
 ## On a phone
 
 The figure stands on the ground or in one coloured block; under it one graphic with one lit part, then the list. If
-something in the list is already late or failing, the list comes first and its count is the loud figure. The switch for the
-period sits between figure and graphic. Everything else waits behind a tap.
+something in the list is already late or failing, the list comes first and the number of late ones is the loud figure; in a
+money app the balance stays first, because that is the question people open it with, and the late one follows directly (D). With recipe 2 the
+picture comes first, and the case that needs a decision directly under it (D). The switch for the period sits between figure
+and graphic. Everything else waits behind a tap.

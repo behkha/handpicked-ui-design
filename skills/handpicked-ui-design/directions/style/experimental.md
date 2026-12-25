@@ -1,16 +1,18 @@
 # Experimental
 
-It breaks a convention of interfaces on purpose. Known from 6 references by 5 designers: five scroll-driven pages and a
-music player. The core holds; what follows is a way to work (D). Kinds seen in it: landing_page (4), brand (2), content_editorial (1), web_app (1).
+It breaks a convention of interfaces on purpose. Known from 12 references by 11 designers: eight scroll-driven pages, a music
+player, a shop on a clothes rail, a grocery list, an outdoor watch app. The core holds; what follows is a way to work (D).
+Kinds seen in it: landing_page (7), brand (4), booking_service (1), content_editorial (1).
 
 ## Break one thing, keep the others
 
 1. Name the convention and the reason: "the page has no sections, because the tape is the story".
-2. Break it completely, in one dimension: **navigation** (a dial, a map, a line you drag), **layout** (one object the text
-   turns around) or **time** (the scene moves with the scroll).
+2. Break it completely, in one dimension: **navigation** (a dial, a map, a line you drag, a
+   [wheel or a rail](../../references/components.md#decks-wheels-and-rails)), **layout** (one object the text turns around) or
+   **time** (the scene moves with the scroll).
 3. Keep everything else more conventional than usual: quiet type, one accent
-   (100 %), low density (100 %), a plain button
-   in near-black or white (80 %).
+   (100 %), low density (91 %), a plain button
+   in near-black or white (89 %).
 
 ## It has to work anyway
 
@@ -26,7 +28,8 @@ music player. The core holds; what follows is a way to work (D). Kinds seen in i
 One white receipt tape through six scenes; a jet that plays another part in each section; a low-poly cabin that turns, opens
 and sinks into its lake; round dials for genre and mood around a white disc; a portrait whose light and weather the visitor
 sets; a headline printed on a floor that dents under weights people throw, with a switch for gravity that also changes ground
-and type.
+and type; one cloud of points that gathers into a rocket, a globe, a person; ten garments on a rail that turn to the front; a
+curved line of stops that is hero and menu at once; a string of round photos of which the chosen one becomes the screen.
 
 ## Not for
 
