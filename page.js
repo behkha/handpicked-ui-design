@@ -43,9 +43,12 @@ function pick(n) { const a = twigs[n], n0 = on; on = n; if (n !== n0 && !calm &&
   bring(a, calm || n === n0 ? 'instant' : 'smooth');
   const now = shots.map(s => shot(s, n)); for (const k of [n + 1, n - 1]) shots.forEach(s => shot(s, k));
   Promise.race([Promise.all(now.map(e => e.querySelector('img').decode().catch(() => {}))), new Promise(r => setTimeout(r, 300))]).then(() => { if (on === n) shots.forEach(s => s.list.forEach((e, k) => e.classList.toggle('shown', k === n))); }); }
+// Whatever takes the focus is in view: on a wide window the names and links are hidden until the branch has arrived, and it hides the first button.
+const arrive = () => { if (wide.matches ? !root.classList.contains('picking') : !holds(branch)) go(on); };
+about.forEach(a => a.addEventListener('focus', arrive)); $('.first .button').addEventListener('focus', () => { if (root.classList.contains('picking')) scrollTo({ top: 0, behavior: 'instant' }); });
 function browse() { const top = -box(branch).top; root.classList.toggle('picking', top > -30 && top < branch.offsetHeight - innerHeight * .6); const n = clamp(Math.floor(top / step()), 0, twigs.length - 1); if (n !== on) pick(n); }
 twigs.forEach((a, k) => { a.addEventListener('click', ev => { if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return; ev.preventDefault(); go(k); said.textContent = `${nameOf(a)}, ${a.dataset.kind}`; }); a.addEventListener('pointerenter', () => shots.forEach(s => shot(s, k)), { passive: true });
-  a.addEventListener('focus', () => { if (!holds(branch)) go(on); const r = box(a); if (r.left < 0 || r.right > innerWidth) bring(a, 'instant'); }); a.addEventListener('keydown', ev => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key]; if (!d || !twigs[k + d]) return; ev.preventDefault(); twigs[k + d].focus({ preventScroll: true }); go(k + d); }); });
+  a.addEventListener('focus', () => { arrive(); const r = box(a); if (r.left < 0 || r.right > innerWidth) bring(a, 'instant'); }); a.addEventListener('keydown', ev => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key]; if (!d || !twigs[k + d]) return; ev.preventDefault(); twigs[k + d].focus({ preventScroll: true }); go(k + d); }); });
 pick(0);
 
 // What it has learned: each step moves the line to its share, and it goes back there when somebody pulls it away.
