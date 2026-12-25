@@ -7,7 +7,7 @@ const near = (s, to) => Math.abs(to - s.x) < .3 && Math.abs(s.v) < 4;
 /** zone: element with .over (holding .cord and .grip) and any number of .after inside. rest(): where the cherries hang, as a share of the window's height.
  *  manual: nothing moves by itself, a film steps it with step(dt). */
 export function line(zone, { rest = () => .6, manual = false } = {}) {
-  const over = zone.querySelector('.over'), grip = over.querySelector('.grip'), cord = over.querySelectorAll('.cord path'), afters = [...zone.querySelectorAll('.after')], listeners = [];
+  const over = zone.querySelector('.over'), grip = over.querySelector('.grip'), cord = over.querySelectorAll('.cord path'), afters = [...zone.querySelectorAll('.after')], listeners = [], drops = [];
   const hand = { x: 0, v: 0 }, ends = { x: 0, v: 0 }, hang = { x: 0, v: 0 }, swing = { a: 0, v: 0 }; // where the handle is, where the ends of the cord are, how high the handle hangs, how far the fruit swings
   let W, H, share = .5, to = null, stiff = 60, down = null, held = null, frame = 0, last = 0, speed = 0;
   const restY = () => clamp(H * rest() - Math.max(0, over.getBoundingClientRect().top), 60, H - 60);
@@ -37,19 +37,19 @@ export function line(zone, { rest = () => .6, manual = false } = {}) {
   const glide = (x, k = 60) => { to = clamp(x, 0, W); stiff = k; wake(); };
   const measure = () => { W = zone.clientWidth; H = over.clientHeight; hand.x = ends.x = W * share; hand.v = ends.v = 0; to = down = null; hang.x = restY(); draw(); };
 
-  // Hand: with a mouse the line comes to the pointer at once. A finger has to go sideways first, so that scrolling stays scrolling.
+  // Hand: with a mouse the line comes to the pointer at once. A finger has to go sideways first, so that scrolling stays scrolling. A link inside the stage stays a link.
   const left = () => zone.getBoundingClientRect().left, top = () => over.getBoundingClientRect().top;
   function start(ev) { held.live = true; try { held.el.setPointerCapture(held.id); } catch { /* the pointer is already gone */ } document.documentElement.classList.add('dragging'); glide(ev.clientX - left() + held.dx, 900); }
-  function press(ev) { if (ev.button || held) return; const onGrip = ev.currentTarget === grip, mouse = ev.pointerType !== 'touch'; held = { id: ev.pointerId, el: ev.currentTarget, x: ev.clientX, mouse, dx: onGrip ? hand.x - ev.clientX + left() : 0, dy: onGrip ? hang.x - ev.clientY + top() : -60 }; if (mouse) start(ev); }
+  function press(ev) { if (ev.button || held || (ev.target !== ev.currentTarget && ev.target.closest('a, button'))) return; const onGrip = ev.currentTarget === grip, mouse = ev.pointerType !== 'touch'; held = { id: ev.pointerId, el: ev.currentTarget, x: ev.clientX, mouse, dx: onGrip ? hand.x - ev.clientX + left() : 0, dy: onGrip ? hang.x - ev.clientY + top() : -60 }; if (mouse) start(ev); }
   function pull(ev) { if (ev.pointerId !== held?.id) return; if (!held.live) { if (Math.abs(ev.clientX - held.x) > 6) start(ev); return; } if (held.mouse && !calm) down = clamp(ev.clientY - top() + held.dy, H * .16, H * .8); glide(ev.clientX - left() + held.dx, 900); }
-  function drop(ev) { if (ev.pointerId !== held?.id) return; held = null; document.documentElement.classList.remove('dragging'); down = restY(); wake(); }
+  function drop(ev) { if (ev.pointerId !== held?.id) return; held = null; document.documentElement.classList.remove('dragging'); down = restY(); wake(); drops.forEach(f => f()); }
   if (!manual) {
-    for (const el of [grip, ...zone.querySelectorAll('.frame, .dial')]) for (const [type, f] of [['pointerdown', press], ['pointermove', pull], ['pointerup', drop], ['pointercancel', drop], ['lostpointercapture', ev => ev.target === el && drop(ev)]]) el.addEventListener(type, f); // a finger is first captured by the part it touches; losing that is not letting go
+    for (const el of [grip, ...zone.querySelectorAll('.stage, .dial')]) for (const [type, f] of [['pointerdown', press], ['pointermove', pull], ['pointerup', drop], ['pointercancel', drop], ['lostpointercapture', ev => ev.target === el && drop(ev)]]) el.addEventListener(type, f); // a finger is first captured by the part it touches; losing that is not letting go
     grip.addEventListener('keydown', ev => { const step = { ArrowLeft: -.04, ArrowDown: -.04, ArrowRight: .04, ArrowUp: .04, PageDown: -.2, PageUp: .2 }[ev.key], x = ev.key === 'Home' ? 0 : ev.key === 'End' ? W : step ? (to ?? hand.x) + step * W : null; if (x === null || ev.altKey || ev.ctrlKey || ev.metaKey) return; ev.preventDefault(); glide(x, 120); });
     addEventListener('scroll', () => { if (held) return; const y = restY(); if (frame) down = y; else if (Math.abs(y - hang.x) > H * .04 && !calm) { down = y; wake(); } else if (Math.abs(y - hang.x) > .5) { hang.x = y; draw(); } }, { passive: true });
     let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w || over.clientHeight !== H) { w = innerWidth; measure(); } });
   }
   measure(); document.fonts.ready.then(() => { if (!frame && !held) draw(); });
-  return { glide: (s, k) => glide(s * W, k), jump: s => { hand.x = ends.x = s * W; hand.v = ends.v = swing.a = swing.v = speed = 0; to = null; draw(); }, step: move, aim: (s, k) => { to = s * W; stiff = k; }, onMove: f => { listeners.push(f); draw(); }, get busy() { return !!held; } };
+  return { glide: (s, k) => glide(s * W, k), jump: s => { hand.x = ends.x = s * W; hand.v = ends.v = swing.a = swing.v = speed = 0; to = null; draw(); }, step: move, aim: (s, k) => { to = s * W; stiff = k; }, onMove: f => { listeners.push(f); draw(); }, onDrop: f => drops.push(f), nudge: v => { if (!calm) { swing.v += v; wake(); } }, get target() { return (to ?? hand.x) / W; }, get busy() { return !!held; } };
 }
 export { calm };

@@ -1,361 +1,374 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-finish="clay">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Halden 0.9 pour-over kettle · Halden</title>
+<title>Halden 0.9 pour-over kettle, $129 | Halden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#F4F3F0;--block:#fff;--inset:#E9E7E2;--ink:#181614;--ink-2:#55524D;--ink-3:#6A6660;--line:rgb(24 22 20/.12);
-  --margin:56px;--seam:8px;--r:10px;
-  /* finish, set by the swatches */
-  --stage:#E8D5CA;--k-edge:#6E2A1B;--k-mid:#A9452F;--k-hi:#D0745A;--k-low:#852F1F;--commit:#9C3D29;
+  color-scheme:light;
+  --ground:#F5F4F1; --block:#FFF; --ink:#171614; --ink-2:#55534F; --ink-3:#6A6864; --hair:rgb(23 22 20 /.11); --edge:#86847F;
+  --m:56px; --r:12px;
+  /* finish: clay */
+  --k1:#D68A6C; --k2:#B4583B; --k3:#76311F; --stage:#EADDD4; --stage-2:#E3D2C7;
 }
+html[data-finish="black"]{--k1:#5C5C5E; --k2:#29292B; --k3:#0E0E0F; --stage:#E4E2DE; --stage-2:#DAD8D3}
+html[data-finish="steel"]{--k1:#F4F5F6; --k2:#B4BABE; --k3:#6C747A; --stage:#DEE2E4; --stage-2:#D3D8DB}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.45 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.45 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,dl,dd,figure,blockquote{margin:0;padding:0}
-ul{list-style:none;margin:0;padding:0}
-svg{display:block}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1,h2,p,figure,blockquote,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-header{display:flex;align-items:center;gap:48px;height:76px;padding:0 var(--margin)}
-.logo{font-size:1.5rem;font-weight:600;letter-spacing:-.04em}
-nav.main{display:flex;gap:32px}
-nav.main a{padding:10px 0;font-size:.9375rem}
-nav.main a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:5px}
-nav.main a[aria-current]{box-shadow:inset 0 -2px var(--ink)}
-.cartbtn{margin-left:auto;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;height:44px;font-size:.9375rem}
-.count{min-width:26px;height:26px;border-radius:99px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.8125rem;font-weight:500;padding:0 6px}
-.menubtn{display:none}
+header{display:flex;align-items:center;gap:48px;padding:0 var(--m);height:76px}
+.logo{font-size:23px;font-weight:600;letter-spacing:-.035em}
+nav{display:flex;gap:28px;font-size:15px}
+nav a{padding:10px 0;border-bottom:1.5px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--ink)}
+.cart-btn{margin-left:auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 16px;border:0;border-radius:99px;background:var(--block);font-size:15px;font-weight:500}
+.count{min-width:32px;height:32px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:13px}
 
-main{padding:0 var(--margin)}
-.product{display:grid;grid-template-columns:minmax(0,2fr) minmax(360px,1fr);gap:56px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:var(--seam);align-content:start}
-.details-row{display:contents}
-.shot{border-radius:var(--r);background:var(--stage);overflow:hidden;position:relative;transition:background-color .32s}
-.stage{grid-column:1/-1;height:clamp(520px,calc(100vh - 260px),660px)}
-.shot>svg{width:100%;height:100%;position:absolute;inset:0}
-.detail{height:272px}
-.detail figcaption{position:absolute;left:20px;top:16px;font-size:.875rem;font-weight:500}
+main{padding:0 var(--m)}
+.product{display:grid;grid-template-columns:minmax(0,2fr) minmax(340px,1fr);grid-template-areas:"stage info" "details info";grid-template-rows:auto auto;column-gap:56px;row-gap:8px}
+.stage{grid-area:stage;background:var(--stage);border-radius:var(--r);height:500px;position:relative;overflow:hidden;transition:background .3s}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.details{grid-area:details;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.details figure{background:var(--stage-2);border-radius:var(--r);position:relative;min-height:250px;overflow:hidden;transition:background .3s}
+.details svg{position:absolute;inset:0;width:100%;height:100%}
+figcaption{position:absolute;left:20px;right:20px;top:16px;font-size:14px}
 
-.buy{display:flex;flex-direction:column;padding-top:20px}
-h1{font-size:2.75rem;font-weight:400;letter-spacing:-.035em;line-height:1.05}
-.kind{font-size:1.0625rem;color:var(--ink-2);margin-top:6px}
-.rating{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.875rem;color:var(--ink-2);align-self:flex-start;min-height:28px}
-.rating b{color:var(--ink);font-weight:600}
-.stars{display:flex;gap:1px}.stars svg{width:15px;height:15px}
-.price{font-size:3.5rem;font-weight:450;letter-spacing:-.035em;line-height:1;margin-top:24px}
-fieldset{border:0;padding:0;margin:28px 0 0;min-width:0}
-legend{padding:0;font-size:.9375rem;margin-bottom:12px}
-legend span{color:var(--ink-3)}
+.info{grid-area:info;display:flex;flex-direction:column;padding-top:8px}
+h1{font-size:44px;font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.kind{font-size:20px;color:var(--ink-2);margin-top:4px}
+.rating{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;align-self:flex-start;min-height:28px}
+.stars{position:relative;display:inline-block;letter-spacing:2px;color:#C9C6C0;font-size:15px;line-height:1}
+.stars::before{content:"★★★★★"}
+.stars::after{content:"★★★★★";position:absolute;left:0;top:0;width:95.5%;overflow:hidden;color:var(--ink);white-space:nowrap}
+.rating u{text-underline-offset:3px;color:var(--ink-2)}
+.price{font-size:52px;font-weight:450;letter-spacing:-.025em;line-height:1;margin-top:28px}
+fieldset{border:0;padding:0;margin:32px 0 0}
+legend{padding:0;font-size:14px;margin-bottom:10px;color:var(--ink-2)}
+legend b{font-weight:500;color:var(--ink)}
 .finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.finishes label{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 8px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem;white-space:nowrap;cursor:pointer}
-.finishes input{position:absolute;opacity:0;pointer-events:none}
-.finishes label:has(:checked){background:var(--block);box-shadow:inset 0 0 0 2px var(--ink);font-weight:500}
-.finishes label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
-.dot{width:22px;height:22px;border-radius:50%;flex:none}
-.row{display:flex;gap:8px;margin-top:20px}
-.step{display:flex;align-items:center;background:var(--inset);border-radius:var(--r);height:56px;flex:none}
-.step button{width:44px;height:56px;border:0;background:none;font-size:1.25rem;border-radius:var(--r)}
-.step button:disabled{opacity:.3;cursor:default}
-.step output{min-width:20px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums}
-.commit{flex:1;height:56px;border:0;border-radius:var(--r);background:var(--commit);color:#fff;font-weight:500;font-size:1.0625rem;white-space:nowrap;transition:background-color .32s,filter .16s;padding:0 20px}
-.commit:hover{filter:brightness(1.12)}
-.ship{margin-top:14px;font-size:.875rem;color:var(--ink-2)}
-dl{margin-top:28px;border-top:1px solid var(--line)}
-dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.9375rem}
-dt{color:var(--ink-2)}dd{text-align:right}
-blockquote{margin-top:auto;padding-top:40px}
-blockquote p{font-size:1.375rem;line-height:1.35;letter-spacing:-.015em;text-indent:-.4em;padding-left:.4em}
-blockquote footer{margin-top:12px;font-size:.875rem;color:var(--ink-3)}
+.finishes label{position:relative}
+.finishes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.finishes span{display:flex;align-items:center;gap:9px;height:52px;padding:0 12px;border-radius:var(--r);background:var(--block);border:1.5px solid transparent;font-size:14px;white-space:nowrap}
+.finishes i{width:24px;height:24px;border-radius:50%;flex:none;background:var(--sw)}
+.finishes input:checked+span{border-color:var(--ink);font-weight:500}
+.finishes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.buy{display:flex;gap:8px;margin-top:16px}
+.qty{display:flex;align-items:center;background:var(--block);border-radius:99px;height:56px;padding:0 6px}
+.qty button{width:40px;height:44px;border:0;background:none;border-radius:99px;font-size:20px}
+.qty button:disabled{color:#B3B0AA;cursor:default}
+.qty output{min-width:24px;text-align:center;font-weight:500}
+.primary{flex:1;height:56px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;white-space:nowrap;padding:0 20px}
+.primary:hover{background:#37342F}
+.service{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:16px;font-size:14px;color:var(--ink-2)}
+dl{margin-top:auto;padding-top:28px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--hair);font-size:15px}
+dl div:last-child{padding-bottom:0}
+dt{color:var(--ink-2)}
 
-.goes{margin-top:112px}
-h2{font-size:2rem;font-weight:400;letter-spacing:-.03em;margin-bottom:24px}
-.things{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--seam)}
-.thing{background:var(--block);border-radius:var(--r);display:flex;flex-direction:column;padding:24px;min-width:0}
-.thing>svg{width:100%;height:280px}
-.thing .info{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px;flex-wrap:wrap}
-.thing h3{font-size:1rem;font-weight:500}
-.thing p{font-size:1.25rem;margin-top:2px}
-.add{height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--ink);background:none;font-weight:500;font-size:.9375rem}
-.add:hover{background:var(--ink);color:#fff}
+.quote{display:grid;grid-template-columns:minmax(0,2fr) minmax(340px,1fr);column-gap:56px;align-items:end;padding:120px 0 112px}
+blockquote{font-size:44px;line-height:1.15;letter-spacing:-.025em;text-wrap:balance;text-indent:-.42em;padding-left:.42em}
+.who{font-size:15px}
+.who span{display:block;color:var(--ink-2)}
 
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin:112px var(--margin) 0;padding:28px 0 40px;border-top:1px solid var(--line);font-size:.875rem;color:var(--ink-2)}
-.foot .logo{color:var(--ink);margin-right:auto;font-size:1.25rem}
+h2{font-size:28px;font-weight:450;letter-spacing:-.02em;margin-bottom:20px}
+.goes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item .pic{display:block;width:100%;height:300px;background:#EAE8E3;border-radius:var(--r)}
+.item-row{display:flex;align-items:center;gap:16px;padding:14px 0 0}
+.item-row p{flex:1;min-width:0}
+.item-row p span{display:block;color:var(--ink-2);font-size:15px}
+.item-price{font-size:20px}
+.add{height:44px;min-width:76px;padding:0 18px;border-radius:99px;border:1px solid var(--edge);background:transparent;font-weight:500;font-size:15px}
+.add:hover{background:var(--block)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:120px;padding:28px var(--m) 36px;border-top:1px solid var(--hair);font-size:14px;color:var(--ink-2)}
+footer .logo{color:var(--ink);font-size:18px}
 
-dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:none;width:min(440px,100%);max-width:100%;background:var(--ground);color:var(--ink)}
-dialog::backdrop{background:rgb(24 22 20/.4)}
-.panel{display:flex;flex-direction:column;height:100%;padding:24px}
-.phead{display:flex;justify-content:space-between;align-items:center}
-.phead h2{margin:0;font-size:1.5rem}
-.x{width:44px;height:44px;border-radius:99px;border:0;background:var(--inset);font-size:1.25rem}
-.lines{flex:1;overflow:auto;margin:20px 0}
-.lines li{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.lines li>svg{width:72px;height:72px;border-radius:8px;background:var(--block)}
-.lines .step{height:44px;margin-top:8px;display:inline-flex}.lines .step button{height:44px}
-.lines b{font-weight:500;font-size:.9375rem;display:block}
-.lines .sum{align-self:start;font-variant-numeric:tabular-nums}
-.lines li.empty{display:block;border:0;color:var(--ink-2)}
-.panel .commit{flex:none;background:var(--ink);width:100%}
-.status{min-height:22px;font-size:.875rem;color:var(--ink-2);margin-top:10px;text-align:center}
-#menu nav a{display:block;font-size:2rem;letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid var(--line)}
+.dock{display:none}
+dialog{margin:0 0 0 auto;width:min(420px,100%);height:100%;max-height:100%;max-width:100%;border:0;padding:24px;background:var(--ground);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(23 22 20 /.38)}
+.d-head{display:flex;justify-content:space-between;align-items:center}
+.d-head h2{margin:0}
+.close{width:44px;height:44px;border-radius:50%;border:0;background:var(--block);font-size:22px}
+#lines{flex:1;overflow:auto;margin:16px 0}
+#lines li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+#lines .rm{justify-self:start;border:0;background:none;padding:8px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
+#lines small{display:block;font-size:14px;color:var(--ink-2)}
+#lines .empty{display:block;border:0}
+.total{display:flex;justify-content:space-between;font-size:20px;margin-bottom:16px}
+dialog .primary{flex:none;width:100%}
+#checkout-note{font-size:14px;margin-top:10px;min-height:20px}
 
-.bar{display:none}
 @media (max-width:1100px){
-  :root{--margin:32px}
-  .product{grid-template-columns:1fr;gap:12px}
-  .stage{height:600px}
-  blockquote{margin-top:0}
-  .things{grid-template-columns:1fr 1fr}.thing:first-child{grid-column:1/-1}
+  :root{--m:32px}
+  .product,.quote{column-gap:28px;grid-template-columns:minmax(0,1.2fr) minmax(340px,1fr)}
+  .details{grid-template-columns:1fr}
 }
-@media (max-width:700px){
-  :root{--margin:20px}
-  header{height:60px;gap:8px}
-  nav.main{display:none}
-  .cartbtn{gap:6px}.cartbtn .word{display:none}
-  .menubtn{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;margin-right:-10px;padding:0}
-  .product{display:flex;flex-direction:column;gap:0}
-  .gallery{display:contents}
-  .stage{height:370px;flex:none;margin:0 -20px;border-radius:0}
-  .buy{order:1;padding-top:24px}
-  .details-row{order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:40px}
-  .detail{height:220px}
-  .detail figcaption{left:12px;top:10px;right:12px;font-size:.8125rem;line-height:1.3}
-  h1{font-size:2.25rem}
-  .price{font-size:3rem;margin-top:20px}
-  .finishes label{flex-direction:column;gap:6px;height:76px}
-  .goes,.foot{margin-top:64px}
-  .things{grid-template-columns:1fr}
-  .thing>svg{height:200px}
-  .bar{display:flex;align-items:center;gap:16px;position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--block);border-top:1px solid var(--line);transform:translateY(100%);visibility:hidden;transition:transform .32s,visibility .32s;z-index:2}
-  .bar.on{transform:none;visibility:visible}
-  .bar div{line-height:1.25;font-size:.8125rem;color:var(--ink-2)}
-  .bar div b{display:block;font-size:1.25rem;font-weight:500;color:var(--ink)}
-  .bar .commit{height:52px}
-  .foot{padding-bottom:100px;column-gap:24px}.foot .logo{width:100%}
+@media (max-width:820px){
+  :root{--m:20px}
+  header{flex-wrap:wrap;height:auto;gap:0;padding-top:12px}
+  nav{order:3;width:100%;gap:0;justify-content:space-between;margin-bottom:8px}
+  nav a{padding:11px 0}
+  .product{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "info" "details";row-gap:8px}
+  .stage{height:auto;aspect-ratio:1/1}
+  .info{padding:16px 0 32px}
+  h1{font-size:40px}
+  .price{font-size:44px;margin-top:20px}
+  fieldset{margin-top:24px}
+  .finishes span{justify-content:center;gap:7px;padding:0 6px}
+  dl{padding-top:24px;margin-top:0}
+  .details{grid-template-columns:1fr}
+  .quote{grid-template-columns:1fr;row-gap:24px;padding:72px 0}
+  blockquote{font-size:30px}
+  .goes{grid-template-columns:1fr;gap:24px}
+  .item .pic{height:240px}
+  footer{margin-top:72px;padding-bottom:110px}
+  .dock{display:flex;position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:12px;align-items:center;padding:6px 6px 6px 20px;border-radius:99px;background:#fff;box-shadow:0 12px 32px rgb(23 22 20 /.16);transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+  .dock p{flex:1;font-size:14px;line-height:1.3}
+  .dock p b{font-weight:500;display:block}
+  .dock .primary{flex:none;height:48px}
+  .dock.off{transform:translateY(160%);visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
+<!-- drawings: shared parts -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" style="stop-color:var(--k-edge)"/><stop offset=".12" style="stop-color:var(--k-mid)"/>
-      <stop offset=".27" style="stop-color:var(--k-hi)"/><stop offset=".45" style="stop-color:var(--k-mid)"/>
-      <stop offset=".8" style="stop-color:var(--k-low)"/><stop offset=".93" style="stop-color:var(--k-edge)"/><stop offset="1" style="stop-color:var(--k-low)"/>
-    </linearGradient>
-    <linearGradient id="spout" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" style="stop-color:var(--k-hi)"/><stop offset=".5" style="stop-color:var(--k-mid)"/><stop offset="1" style="stop-color:var(--k-edge)"/>
-    </linearGradient>
-    <linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3835"/><stop offset="1" stop-color="#171513"/></linearGradient>
-    <radialGradient id="shadow"><stop offset="0" stop-color="#2a1a12" stop-opacity=".38"/><stop offset="1" stop-color="#2a1a12" stop-opacity="0"/></radialGradient>
-  </defs>
-  <symbol id="kettle" viewBox="0 0 700 600" overflow="visible">
-    <path d="M278 506C176 516 180 440 171 374C163 312 150 280 101 280L99 263C166 244 203 280 214 355C223 420 220 458 278 452Z" fill="url(#spout)"/>
-    <path d="M186 297C203 326 204 372 210 420" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
-    <path d="M505 290H588Q628 290 622 330L601 466" fill="none" stroke="#24211f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M300 250H500Q517 250 519 267L541 517Q543 540 518 540H282Q257 540 259 517L281 267Q283 250 300 250Z" fill="url(#body)"/>
-    <path d="M262 537H538L536 546Q534 553 524 553H276Q266 553 264 546Z" fill="#201d1b"/>
-    <path d="M300 250C304 228 346 218 400 218S496 228 500 250Z" fill="url(#body)"/>
-    <path d="M296 251H504" stroke="#000" stroke-opacity=".3" stroke-width="2.5"/>
-    <path d="M386 220L390 204H410L414 220Z" fill="#171513"/>
-    <rect x="374" y="184" width="52" height="24" rx="11" fill="url(#grip)"/>
-    <rect x="496" y="272" width="28" height="36" rx="6" fill="#201d1b"/>
-    <path d="M318 278L304 512" stroke="#fff" stroke-opacity=".2" stroke-width="10" stroke-linecap="round"/>
-    <text x="400" y="494" text-anchor="middle" font-size="19" letter-spacing="-.3" fill="#fff" fill-opacity=".8" font-weight="600">Halden</text>
-  </symbol>
-  <symbol id="grinder" viewBox="0 0 300 280">
-    <ellipse cx="150" cy="258" rx="105" ry="14" fill="url(#shadow)"/>
-    <path d="M112 30H188L178 80H122Z" fill="#cfd4d3" opacity=".8"/><path d="M119 56H181L178 80H122Z" fill="#5b3a27"/>
-    <rect x="106" y="22" width="88" height="12" rx="5" fill="#262321"/>
-    <rect x="94" y="80" width="112" height="176" rx="14" fill="#34312e"/>
-    <rect x="106" y="80" width="18" height="176" fill="#fff" opacity=".09"/>
-    <circle cx="150" cy="118" r="20" fill="#c9c7c2"/><path d="M150 118V102" stroke="#262321" stroke-width="4" stroke-linecap="round"/>
-    <rect x="116" y="164" width="68" height="78" rx="6" fill="#171513"/><rect x="124" y="204" width="52" height="34" rx="4" fill="#6b442c"/>
-  </symbol>
-  <symbol id="scale" viewBox="0 0 300 280">
-    <ellipse cx="150" cy="206" rx="140" ry="16" fill="url(#shadow)"/>
-    <path d="M52 112H248L272 162H28Z" fill="#4a4642"/>
-    <path d="M66 119H234L250 152H50Z" fill="#5a554f"/>
-    <rect x="28" y="162" width="244" height="40" rx="8" fill="#282522"/>
-    <rect x="112" y="170" width="76" height="24" rx="4" fill="#0f0e0d"/>
-    <text x="150" y="188" text-anchor="middle" font-size="16" fill="#f4f3f0" font-weight="500">18.0 g</text>
-    <circle cx="66" cy="182" r="7" fill="#8c8882"/><circle cx="234" cy="182" r="7" fill="#8c8882"/>
-  </symbol>
-  <symbol id="filters" viewBox="0 0 300 280">
-    <ellipse cx="150" cy="240" rx="90" ry="12" fill="url(#shadow)"/>
-    <path d="M52 76Q150 52 248 76L162 236Q150 244 138 236Z" fill="#b79c76"/>
-    <path d="M58 68Q150 44 242 68L159 228Q150 234 141 228Z" fill="#cdb591"/>
-    <path d="M64 60Q150 36 236 60L156 220Q150 224 144 220Z" fill="#dcc7a5"/>
-    <path d="M64 60Q150 84 236 60" fill="none" stroke="#a88c64" stroke-width="2"/>
-    <path d="M158 74L148 219" stroke="#a88c64" stroke-width="2" stroke-dasharray="3 5"/>
-  </symbol>
+<defs>
+  <linearGradient id="body" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" style="stop-color:var(--k3)"/><stop offset=".22" style="stop-color:var(--k2)"/>
+    <stop offset=".36" style="stop-color:var(--k1)"/><stop offset=".6" style="stop-color:var(--k2)"/>
+    <stop offset="1" style="stop-color:var(--k3)"/>
+  </linearGradient>
+  <linearGradient id="lid" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k2)"/>
+  </linearGradient>
+  <radialGradient id="shade"><stop offset="0" stop-color="#1b120c" stop-opacity=".34"/><stop offset="1" stop-color="#1b120c" stop-opacity="0"/></radialGradient>
+  <g id="kettle">
+    <!-- spout: wide at the root, thin at the lip -->
+    <path style="fill:var(--k2)" d="M304 438C262 440 250 418 240 370C226 300 206 232 150 232C128 232 112 240 98 254L107 265C121 254 133 249 149 249C185 249 199 298 210 368C222 448 244 488 300 486Z"/>
+    <path fill="none" style="stroke:var(--k1)" stroke-width="4" stroke-linecap="round" d="M113 250C125 241 137 238 151 239C194 241 214 300 226 370C237 434 256 459 298 456"/>
+    <!-- handle -->
+    <path fill="none" stroke="#1D1C1B" stroke-width="15" stroke-linecap="round" d="M508 270C560 246 598 236 628 250"/>
+    <path fill="none" stroke="#1D1C1B" stroke-width="34" stroke-linecap="round" d="M628 252C676 278 660 372 614 438"/>
+    <path fill="none" stroke="#1D1C1B" stroke-width="15" stroke-linecap="round" d="M614 440C596 464 574 472 546 474"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5" stroke-linecap="round" d="M636 268C662 296 652 362 616 420"/>
+    <!-- body -->
+    <path fill="url(#body)" d="M318 244H502C512 244 518 250 521 260L566 492C569 510 559 520 541 520H279C261 520 251 510 254 492L299 260C302 250 308 244 318 244Z"/>
+    <path fill="#1D1C1B" d="M260 517H560V526C560 532 555 536 548 536H272C265 536 260 532 260 526Z"/>
+    <!-- lid -->
+    <path fill="url(#lid)" d="M314 245C320 213 358 198 410 198S500 213 506 245Z"/>
+    <path fill="#000" fill-opacity=".25" d="M308 242H512V248H308Z"/>
+    <path fill="#1D1C1B" d="M396 200L400 184H420L424 200Z"/>
+    <rect x="378" y="162" width="64" height="26" rx="13" fill="#1D1C1B"/>
+  </g>
+</defs>
 </svg>
 
 <header>
-  <a class="logo" href="#">Halden</a>
-  <nav class="main" aria-label="Shop"><a href="#" aria-current="true">Kettles</a><a href="#goes">Grinders</a><a href="#goes">Filters</a><a href="#journal">Journal</a></nav>
-  <button class="cartbtn" data-open="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="word">Cart</span><span class="sr">Cart, items:</span><span class="count" id="count">0</span></button>
-  <button class="menubtn" data-open="menu" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+  <a class="logo" href="#top">Halden</a>
+  <nav aria-label="Shop">
+    <a href="#top" aria-current="page">Kettles</a>
+    <a href="#goes-with">Grinders</a>
+    <a href="#goes-with">Filters</a>
+    <a href="#journal">Journal</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart>Cart <span class="count" data-count>0</span></button>
 </header>
 
-<main>
-<div class="product">
-  <div class="gallery">
-    <div class="shot stage">
-      <svg id="hero" viewBox="70 130 600 460" role="img" aria-label="Halden 0.9 kettle in clay red">
-        <ellipse cx="405" cy="551" rx="215" ry="22" fill="url(#shadow)"/>
-        <use href="#kettle" width="700" height="600"/>
+<main id="top">
+  <section class="product" aria-label="Halden 0.9">
+    <div class="stage">
+      <svg viewBox="80 90 600 530" role="img" id="hero" aria-label="Halden 0.9 gooseneck kettle in clay red">
+        <ellipse cx="412" cy="537" rx="230" ry="24" fill="url(#shade)"/>
+        <use href="#kettle"/>
       </svg>
     </div>
-    <div class="details-row">
-      <figure class="shot detail">
-        <svg viewBox="70 190 230 290" role="img" aria-label="Close view of the gooseneck spout"><use href="#kettle" width="700" height="600"/></svg>
-        <figcaption>A thin stream you can aim</figcaption>
-      </figure>
-      <figure class="shot detail">
-        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The kettle pouring into a dripper on a glass carafe">
-          <g transform="translate(134 14) rotate(-16 120 120) scale(.4)"><use href="#kettle" width="700" height="600"/></g>
-          <path d="M173 141C152 140 140 158 138 190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-          <path d="M96 182H180L157 216H119Z" fill="#f7f4ee"/><rect x="88" y="214" width="100" height="8" rx="4" fill="#262321"/>
-          <path d="M108 222H168L180 266Q182 278 170 278H106Q94 278 96 266Z" fill="#fff" opacity=".5"/>
-          <path d="M101 248H175L180 266Q182 278 170 278H106Q94 278 96 266Z" fill="#4a2a18" opacity=".9"/>
-        </svg>
-        <figcaption>0.9 litres fills two large mugs</figcaption>
-      </figure>
-    </div>
-  </div>
 
-  <div class="buy">
-    <h1>Halden 0.9</h1>
-    <p class="kind">Pour-over kettle</p>
-    <a class="rating" href="#review"><span class="stars" aria-hidden="true"></span><b>4.8</b><span>312 reviews</span></a>
-    <p class="price">$129</p>
-    <fieldset>
-      <legend>Finish <span id="fname">· Clay red</span></legend>
-      <div class="finishes">
-        <label><input type="radio" name="finish" value="black"><span class="dot" style="background:#262422"></span>Black</label>
-        <label><input type="radio" name="finish" value="steel"><span class="dot" style="background:linear-gradient(135deg,#eef0f1,#8d9398 60%,#c9cdd0)"></span>Steel</label>
-        <label><input type="radio" name="finish" value="clay" checked><span class="dot" style="background:#A9452F"></span>Clay red</label>
+    <div class="info">
+      <h1>Halden 0.9</h1>
+      <p class="kind">Pour-over kettle</p>
+      <a class="rating" href="#review"><span class="stars" aria-hidden="true"></span><span>4.8</span><u>312 reviews</u></a>
+      <p class="price">$129</p>
+      <fieldset>
+        <legend>Finish: <b id="finish-name">Clay red</b></legend>
+        <div class="finishes">
+          <label><input type="radio" name="finish" value="black" data-name="Black"><span><i style="--sw:#222224"></i>Black</span></label>
+          <label><input type="radio" name="finish" value="steel" data-name="Steel"><span><i style="--sw:linear-gradient(135deg,#f1f3f4,#8c949a)"></i>Steel</span></label>
+          <label><input type="radio" name="finish" value="clay" data-name="Clay red" checked><span><i style="--sw:#B4583B"></i>Clay red</span></label>
+        </div>
+      </fieldset>
+      <div class="buy" id="buy">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" id="less" aria-label="One fewer" disabled>−</button>
+          <output id="qty">1</output>
+          <button type="button" id="more" aria-label="One more">+</button>
+        </div>
+        <button class="primary" type="button" data-buy>Add to cart · $129</button>
       </div>
-    </fieldset>
-    <div class="row">
-      <div class="step" role="group" aria-label="Quantity"><button id="less" aria-label="One fewer" disabled>−</button><output id="qty" aria-live="polite">1</output><button id="more" aria-label="One more">+</button></div>
-      <button class="commit" id="addkettle">Add to cart · $129</button>
+      <p class="service"><span>Delivery in 2 to 4 days</span><span>60 days to return</span></p>
+      <dl>
+        <div><dt>Capacity</dt><dd>0.9 litres</dd></div>
+        <div><dt>Weight</dt><dd>1.1 kg</dd></div>
+        <div><dt>Spout</dt><dd>Gooseneck</dd></div>
+        <div><dt>Keeps the temperature</dt><dd>20 minutes</dd></div>
+      </dl>
     </div>
-    <p class="ship">Delivery in 2 to 4 days · 60 days to return</p>
-    <dl>
-      <div><dt>Capacity</dt><dd>0.9 litres</dd></div>
-      <div><dt>Weight</dt><dd>1.1 kg</dd></div>
-      <div><dt>Spout</dt><dd>Gooseneck</dd></div>
-      <div><dt>Keeps the temperature</dt><dd>20 minutes</dd></div>
-    </dl>
-    <blockquote id="review">
-      <p>“I stopped flooding the filter. The water goes exactly where I point it, and the second cup is still hot.”</p>
-      <footer>Ingrid Aas, Bergen · owns it in clay red</footer>
-    </blockquote>
-  </div>
-</div>
 
-<section class="goes" id="goes">
-  <h2>Goes with it</h2>
-  <div class="things">
-    <article class="thing"><svg aria-hidden="true"><use href="#grinder"/></svg><div class="info"><div><h3>Burr grinder</h3><p>$89</p></div><button class="add" data-add="grinder">Add<span class="sr"> burr grinder</span> to cart</button></div></article>
-    <article class="thing"><svg aria-hidden="true"><use href="#scale"/></svg><div class="info"><div><h3>Brew scale</h3><p>$49</p></div><button class="add" data-add="scale">Add<span class="sr"> brew scale</span> to cart</button></div></article>
-    <article class="thing"><svg aria-hidden="true"><use href="#filters"/></svg><div class="info"><div><h3>Paper filters, 100</h3><p>$12</p></div><button class="add" data-add="filters">Add<span class="sr"> paper filters</span> to cart</button></div></article>
-  </div>
-</section>
+    <div class="details">
+      <figure>
+        <svg viewBox="40 0 700 580" aria-hidden="true">
+          <!-- glass server and dripper -->
+          <path fill="#fff" fill-opacity=".45" stroke="#2b2927" stroke-opacity=".5" stroke-width="3" d="M108 448H232L250 552Q252 566 238 566H102Q88 566 90 552Z"/>
+          <path fill="#5A3520" d="M96 516H244L250 552Q252 564 238 564H102Q88 564 90 552Z"/>
+          <path fill="#FBFAF7" d="M96 374H244L206 436H134Z"/>
+          <rect x="86" y="436" width="168" height="13" rx="4" fill="#E9E6DF"/>
+          <path fill="none" stroke="#7FA3B5" stroke-width="5" stroke-linecap="round" d="M165 235C153 250 166 320 168 400"/>
+          <g transform="translate(62 -28) rotate(-14 98 260) translate(0 0)"><use href="#kettle"/></g>
+        </svg>
+        <figcaption>One thin, steady stream</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="270 100 280 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#kettle"/></svg>
+        <figcaption>Still hot after 20 minutes</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="quote" id="review" aria-label="Customer review">
+    <blockquote>“I stopped flooding the grounds the first morning. The water goes exactly where my wrist sends it.”</blockquote>
+    <p class="who">Marta Lindqvist<span>Gothenburg, bought the steel finish</span></p>
+  </section>
+
+  <section id="goes-with">
+    <h2>Goes with it</h2>
+    <ul class="goes">
+      <li class="item">
+        <svg class="pic" viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse cx="200" cy="264" rx="100" ry="12" fill="url(#shade)"/>
+          <path fill="none" stroke="#8E9498" stroke-width="10" stroke-linecap="round" d="M200 76V52L274 40"/>
+          <circle cx="282" cy="40" r="17" fill="#8A5A36"/>
+          <rect x="155" y="74" width="90" height="22" rx="6" fill="#B9BEC2"/>
+          <rect x="160" y="96" width="80" height="164" rx="10" fill="#2A2A2C"/>
+          <rect x="160" y="146" width="80" height="66" fill="#9A6A45"/>
+          <path stroke="#000" stroke-opacity=".18" stroke-width="3" d="M174 146v66M190 146v66M206 146v66M222 146v66"/>
+          <rect x="172" y="96" width="9" height="164" fill="#fff" fill-opacity=".12"/>
+        </svg>
+        <div class="item-row"><p>Hand grinder<span>Steel burrs</span></p><b class="item-price" style="font-weight:450">$89</b><button class="add" type="button" data-add="Hand grinder" data-price="89" aria-label="Add hand grinder to cart">Add</button></div>
+      </li>
+      <li class="item">
+        <svg class="pic" viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse cx="200" cy="236" rx="160" ry="16" fill="url(#shade)"/>
+          <path fill="#4A4A4D" d="M104 126H296L328 188H72Z"/>
+          <path fill="#232325" d="M72 188H328V218Q328 230 316 230H84Q72 230 72 218Z"/>
+          <ellipse cx="200" cy="155" rx="76" ry="22" fill="#5C5C60"/>
+          <rect x="158" y="196" width="84" height="26" rx="4" fill="#0E0E0F"/>
+          <text x="200" y="215" text-anchor="middle" font-size="18" fill="#F4F1EA" font-family="Instrument Sans,sans-serif">18.0 g</text>
+        </svg>
+        <div class="item-row"><p>Brew scale<span>With timer</span></p><b class="item-price" style="font-weight:450">$49</b><button class="add" type="button" data-add="Brew scale" data-price="49" aria-label="Add brew scale to cart">Add</button></div>
+      </li>
+      <li class="item">
+        <svg class="pic" viewBox="0 0 400 300" aria-hidden="true">
+          <ellipse cx="200" cy="254" rx="140" ry="14" fill="url(#shade)"/>
+          <path fill="#FDFCF9" d="M178 74H334L284 214H228Z"/>
+          <path fill="none" stroke="#D5D0C6" stroke-width="2" d="M190 86L236 208M322 86L276 208"/>
+          <rect x="80" y="112" width="140" height="138" rx="6" fill="#C7A77E"/>
+          <path fill="#B8976C" d="M80 112h140v24H80z"/>
+          <path fill="#FDFCF9" d="M112 164h76l-24 46h-28z"/>
+          <text x="150" y="236" text-anchor="middle" font-size="16" fill="#3A2D1E" font-family="Instrument Sans,sans-serif">100 filters</text>
+        </svg>
+        <div class="item-row"><p>Paper filters<span>Pack of 100</span></p><b class="item-price" style="font-weight:450">$12</b><button class="add" type="button" data-add="Paper filters, 100" data-price="12" aria-label="Add paper filters to cart">Add</button></div>
+      </li>
+    </ul>
+  </section>
 </main>
 
-<footer class="foot" id="journal"><a class="logo" href="#">Halden</a><a href="#">Kettles</a><a href="#goes">Grinders</a><a href="#goes">Filters</a><a href="#journal">Journal</a></footer>
+<footer id="journal"><span class="logo">Halden</span><span>Delivery in 2 to 4 days, 60 days to return</span></footer>
 
-<div class="bar" id="bar"><div><b id="barsum">$129</b><span id="barname">Clay red</span></div><button class="commit" id="baradd">Add to cart</button></div>
+<div class="dock off" id="dock">
+  <p><b>Halden 0.9</b><span id="dock-finish">Clay red</span></p>
+  <button class="primary" type="button" data-buy>Add to cart · $129</button>
+</div>
 
-<dialog id="cart" aria-labelledby="ch">
-  <div class="panel">
-    <div class="phead"><h2 id="ch">Cart</h2><button class="x" data-close aria-label="Close cart">×</button></div>
-    <ul class="lines" id="lines"></ul>
-    <button class="commit" id="pay">Check out</button>
-    <p class="status" id="status" role="status"></p>
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="d-head"><h2 id="cart-title">Cart</h2><button class="close" type="button" aria-label="Close cart">×</button></div>
+  <ul id="lines"></ul>
+  <div id="cart-foot">
+    <p class="total"><span>Total</span><span id="total">$0</span></p>
+    <button class="primary" type="button" id="checkout">Check out</button>
+    <p id="checkout-note" role="status"></p>
   </div>
 </dialog>
-<dialog id="menu" aria-label="Menu">
-  <div class="panel">
-    <div class="phead"><span class="logo">Halden</span><button class="x" data-close aria-label="Close menu">×</button></div>
-    <nav style="margin-top:24px"><a href="#" data-close>Kettles</a><a href="#goes" data-close>Grinders</a><a href="#goes" data-close>Filters</a><a href="#journal" data-close>Journal</a></nav>
-  </div>
-</dialog>
+<p class="sr" role="status" id="live"></p>
 
 <script>
-const $=s=>document.querySelector(s), root=document.documentElement.style;
-const FIN={
-  black:{name:'Black',stage:'#DCDAD6',edge:'#0d0c0b',mid:'#2b2926',hi:'#56524d',low:'#1b1917',commit:'#181614'},
-  steel:{name:'Steel',stage:'#D7DCDF',edge:'#666d72',mid:'#b4babe',hi:'#f1f3f4',low:'#8a9196',commit:'#3F474D'},
-  clay:{name:'Clay red',stage:'#E8D5CA',edge:'#6E2A1B',mid:'#A9452F',hi:'#D0745A',low:'#852F1F',commit:'#9C3D29'}
-};
-const ITEM={grinder:['Burr grinder',89],scale:['Brew scale',49],filters:['Paper filters, 100',12]};
-let finish='clay', qty=1; const cart=new Map();
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const cart = new Map(); let qty = 1, finish = 'Clay red';
+const buyLabel = () => 'Add to cart · $' + (129 * qty);
 
-$('.stars').innerHTML='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.7z"/></svg>'.repeat(5);
-
-function labels(){
-  $('#qty').textContent=qty; $('#less').disabled=qty<2; $('#more').disabled=qty>=9;
-  $('#addkettle').textContent=`Add to cart · $${129*qty}`;
-  $('#barsum').textContent=`$${129*qty}`;
-  $('#barname').textContent=FIN[finish].name+(qty>1?` · ${qty}`:'');
+function setQty(n){
+  qty = Math.min(9, Math.max(1, n));
+  $('#qty').textContent = qty;
+  $('#less').disabled = qty === 1; $('#more').disabled = qty === 9;
+  $$('[data-buy]').forEach(b => b.textContent = buyLabel());
 }
-document.querySelectorAll('[name=finish]').forEach(i=>i.onchange=()=>{
-  finish=i.value; const f=FIN[finish];
-  for(const k of ['edge','mid','hi','low']) root.setProperty('--k-'+k,f[k]);
-  root.setProperty('--stage',f.stage); root.setProperty('--commit',f.commit);
-  $('#fname').textContent='· '+f.name; $('#hero').setAttribute('aria-label','Halden 0.9 kettle in '+f.name.toLowerCase());
-  labels();
-});
-$('#less').onclick=()=>{qty--;labels()}; $('#more').onclick=()=>{qty++;labels()};
+$('#less').onclick = () => setQty(qty - 1);
+$('#more').onclick = () => setQty(qty + 1);
 
-function add(id,n=1){cart.set(id,Math.min(9,(cart.get(id)||0)+n));render();$('#status').textContent='';$('#cart').showModal()}
-$('#addkettle').onclick=$('#baradd').onclick=()=>add('kettle:'+finish,qty);
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
-
-function thumb(kind,fin){
-  if(!fin) return `<svg viewBox="0 0 300 280" aria-hidden="true"><use href="#${kind}"/></svg>`;
-  const c=FIN[fin].mid;
-  return `<svg viewBox="80 130 570 480" aria-hidden="true"><path d="M278 506C176 516 180 440 171 374C163 312 150 280 101 280L99 263C166 244 203 280 214 355C223 420 220 458 278 452Z" fill="${c}"/><path d="M505 290H588Q628 290 622 330L601 466" fill="none" stroke="#24211f" stroke-width="30" stroke-linecap="round"/><path d="M281 250H519L541 540H259Z" fill="${c}"/><rect x="374" y="190" width="52" height="60" rx="10" fill="#24211f"/></svg>`;
+function setFinish(input){
+  document.documentElement.dataset.finish = input.value;
+  finish = input.dataset.name;
+  $('#finish-name').textContent = $('#dock-finish').textContent = finish;
+  $('#hero').setAttribute('aria-label', 'Halden 0.9 gooseneck kettle in ' + finish.toLowerCase());
 }
+$$('input[name=finish]').forEach(i => i.onchange = () => setFinish(i));
+setFinish($('input[name=finish]:checked'));
+
 function render(){
-  let total=0,count=0,html='';
-  for(const [id,n] of cart){
-    const [kind,fin]=id.split(':');
-    const name=fin?`Halden 0.9, ${FIN[fin].name.toLowerCase()}`:ITEM[id][0], price=fin?129:ITEM[id][1];
-    total+=price*n; count+=n;
-    html+=`<li>${thumb(kind,fin)}<div><b>${name}</b><div class="step"><button data-id="${id}" data-d="-1" aria-label="${n>1?'One fewer':'Remove'}: ${name}">−</button><output>${n}</output><button data-id="${id}" data-d="1" aria-label="One more: ${name}" ${n>=9?'disabled':''}>+</button></div></div><span class="sum">$${price*n}</span></li>`;
-  }
-  $('#lines').innerHTML=html||'<li class="empty">Your cart is empty.</li>';
-  $('#count').textContent=count;
-  $('#pay').textContent=count?`Check out · $${total}`:'Continue shopping';
+  let total = 0, count = 0;
+  $('#lines').innerHTML = [...cart].map(([name, l]) => {
+    total += l.price * l.n; count += l.n;
+    return `<li><span>${name}<small>Quantity ${l.n}</small></span><span>$${l.price * l.n}</span><button class="rm" type="button" data-rm="${name}">Remove</button></li>`;
+  }).join('') || '<li class="empty">Your cart is empty.</li>';
+  $('#total').textContent = '$' + total;
+  $$('[data-count]').forEach(c => c.textContent = count);
+  $('#cart-foot').hidden = !count;
 }
-$('#lines').onclick=e=>{
-  const b=e.target.closest('[data-id]'); if(!b) return;
-  const id=b.dataset.id, d=+b.dataset.d, n=Math.min(9,cart.get(id)+d);
-  n?cart.set(id,n):cart.delete(id); render(); $('#status').textContent='';
-  ($(`[data-id="${id}"][data-d="${d}"]:not(:disabled)`)||$('#cart .x')).focus();
+function add(name, price, n, btn){
+  const l = cart.get(name) || {price, n:0}; l.n += n; cart.set(name, l); render();
+  $('#live').textContent = name + ' added to cart';
+  clearTimeout(btn.t); btn.textContent = 'Added';
+  btn.t = setTimeout(() => btn.textContent = btn.hasAttribute('data-buy') ? buyLabel() : 'Add', 1400);
+}
+$$('[data-buy]').forEach(b => b.onclick = () => add('Halden 0.9, ' + finish.toLowerCase(), 129, qty, b));
+$$('[data-add]').forEach(b => b.onclick = () => add(b.dataset.add, +b.dataset.price, 1, b));
+
+const dlg = $('#cart');
+$('[data-open-cart]').onclick = () => { $('#checkout-note').textContent = ''; dlg.showModal(); };
+$('.close').onclick = () => dlg.close();
+dlg.onclick = e => {
+  if (e.target === dlg) return dlg.close();
+  if (e.target.dataset.rm){ cart.delete(e.target.dataset.rm); render(); $('.close').focus(); }
 };
-$('#pay').onclick=()=>cart.size?$('#status').textContent='Checkout is not connected in this preview.':$('#cart').close();
-
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{if(b.dataset.open==='cart')render();$('#'+b.dataset.open).showModal()});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-
-addEventListener('scroll',()=>$('#bar').classList.toggle('on',$('#addkettle').getBoundingClientRect().bottom<0),{passive:true});
+$('#checkout').onclick = () => $('#checkout-note').textContent = 'Checkout is not connected in this preview.';
 render();
+
+/* phone: buying pill once the button in the page is above the view */
+const dock = $('#dock');
+const sync = () => dock.classList.toggle('off', $('#buy').getBoundingClientRect().bottom > 0);
+addEventListener('scroll', sync, {passive:true}); addEventListener('resize', sync); sync();
 </script>
 </body>
 </html>

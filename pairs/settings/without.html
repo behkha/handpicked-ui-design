@@ -2,308 +2,348 @@
 <html lang="en">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settings · Tallyho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2420;--mute:#5f6b64;--line:#e3e1d9;--field:#c9c7bd;--brand:#1f6b4f;--brand-d:#17533d;--tint:#e8f1ec;--err:#b3261e;--warn:#8a5300;--warn-bg:#fff4dc}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f5f1;--card:#fff;--ink:#17211d;--muted:#5d6963;--line:#e2e0d8;--field:#cbc9c0;--accent:#0f6b4f;--accent-soft:#e3f1ea;--sun:#f2b33d;--warn:#8a5800;--warn-soft:#fdf2da;--bad:#b3261e;--bad-soft:#fcebe9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0;letter-spacing:-.01em}
+h1{font-size:32px}h2{font-size:21px}h3{font-size:15px}
+p{margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;padding-bottom:90px}
-h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
-a{color:var(--brand)}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;height:60px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 24px}
-.logo{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
-header nav{display:flex;gap:4px;flex:1}
-header nav span{padding:6px 12px;border-radius:8px;color:var(--mute);font-weight:500}
-header nav span.on{background:var(--tint);color:var(--brand-d)}
-.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:500}
-.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;background:hsl(var(--h) 45% 87%);color:hsl(var(--h) 50% 24%)}
-.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:32px 24px}
-aside{position:sticky;top:92px;align-self:start}
-aside h1{font-size:28px;margin-bottom:14px}
-aside a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;white-space:nowrap}
-aside a:hover{background:#eceae3;color:var(--ink)}
-aside a[aria-current]{background:var(--ink);color:#fff}
-.flag{width:8px;height:8px;border-radius:50%;background:#e09b18}
-main{display:grid;gap:24px;min-width:0}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
-h2{font-size:20px}
-.sub{color:var(--mute);margin-bottom:20px}
-.head{display:flex;justify-content:space-between;align-items:start;gap:16px}
-.photo{display:flex;align-items:center;gap:16px;margin-bottom:22px}
-.photo .av{width:72px;height:72px;overflow:hidden}
-.photo small{display:block;color:var(--mute);margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label.f{display:block;font-weight:600;font-size:14px}
-input:not([type=checkbox]),select{display:block;width:100%;height:42px;margin-top:6px;padding:0 12px;border:1px solid var(--field);border-radius:9px;background-color:#fff;font-weight:400;font-size:15px}
-select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f6b64' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
-[aria-invalid=true]{border-color:var(--err)!important;box-shadow:0 0 0 1px var(--err);background:#fffafa!important}
-.changed select,.changed input{border-color:#d08f12;background-color:var(--warn-bg)}
-.msg{font-size:13px;margin-top:6px;font-weight:500;color:var(--err)}
-.note{font-size:13px;margin-top:6px;color:var(--warn);font-weight:500}
-.btn{height:38px;padding:0 16px;border-radius:9px;border:1px solid var(--field);background:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#f1f0ea}
-.pri{background:var(--brand);border-color:var(--brand);color:#fff}
-.pri:hover{background:var(--brand-d)}
-.danger{color:var(--err);border-color:#e3b4b0}
-.solid{background:var(--err);border-color:var(--err);color:#fff}
-.solid:hover{background:#8f1d17}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;height:64px;display:flex;align-items:center;gap:32px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.top{display:flex;gap:24px;color:var(--muted)}
+.top a{color:inherit;text-decoration:none;line-height:63px}
+.top a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--accent)}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;background:hsl(var(--h) 55% 87%);color:hsl(var(--h) 50% 26%)}
+.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:32px 24px 45vh}
+nav.side{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap}
+nav.side a:hover{background:#ecebe4}
+nav.side a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav.side a.danger{margin-top:12px;color:var(--bad)}
+nav.side a.danger.on{background:var(--bad-soft)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sun)}
+main{display:flex;flex-direction:column;gap:24px;min-width:0}
+.sub{color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:20px 24px 0}
+.bd{padding:20px 24px 24px}
+.ft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--line)}
+.ft .push{margin-left:auto}
+.ft.dirty{background:var(--warn-soft);color:var(--warn);font-weight:500}
+#pfbar{border-radius:0 0 13px 13px}
+.btn{border:1px solid var(--field);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(.96)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.red{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.quiet{border-color:transparent;background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.link{background:none;border:0;color:var(--err);font-weight:600;cursor:pointer;padding:6px}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
-td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-tbody tr:last-child td{border-bottom:0}
+.photo{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.photo .pic{width:72px;height:72px;border-radius:50%;overflow:hidden;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f label{font-weight:600;font-size:13px}
+.f input,.f select{width:100%;height:40px;padding:0 12px;border:1px solid var(--field);border-radius:8px;background:var(--card)}
+.f.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.f.changed select,.f.changed input{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.f.bad.changed input{border-color:var(--bad);box-shadow:none}
+.msg{font-size:13px;color:var(--muted)}
+.bad .msg{color:var(--bad);font-weight:500}
+.changed .msg{color:var(--warn);font-weight:500}
+.bad.changed .msg{color:var(--bad)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{padding-left:0}
 th:last-child,td:last-child{padding-right:0;text-align:right}
+.notif th:not(:first-child),.notif td:not(:first-child){width:90px;text-align:center}
+.sw{appearance:none;width:38px;height:22px;border-radius:22px;background:#b9bdb8;position:relative;cursor:pointer;margin:0;vertical-align:middle;transition:.15s}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s}
+.sw:checked{background:var(--accent)}
+.sw:checked::after{left:19px}
 .person{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap}
-td select{width:128px;height:34px;margin:0;font-size:14px}
-.mail,.when{color:var(--mute)}
-.chan th:not(:first-child),.chan td:not(:first-child){width:90px;text-align:center}
-.chan b{display:block}
-.chan span{color:var(--mute);font-size:14px}
-input[type=checkbox]{appearance:none;width:38px;height:22px;border-radius:20px;background:#b9bcb4;position:relative;cursor:pointer;vertical-align:middle;transition:.15s}
-input[type=checkbox]::after{content:"";position:absolute;width:18px;height:18px;top:2px;left:2px;border-radius:50%;background:#fff;transition:.15s}
-input[type=checkbox]:checked{background:var(--brand)}
-input[type=checkbox]:checked::after{left:18px}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:11px;margin-bottom:22px}
-.plan>div{padding:16px 18px}
-.plan>div+div{border-left:1px solid var(--line)}
-.plan small{display:block;color:var(--mute);font-weight:500}
-.plan strong{display:block;font:700 22px "Bricolage Grotesque",sans-serif;margin:2px 0}
-.card{display:inline-block;width:30px;height:20px;border-radius:4px;background:linear-gradient(#35423b 0 30%,#d8c27a 30% 45%,#35423b 45%);vertical-align:-3px;margin-right:8px}
-h3{font-size:16px;margin-bottom:10px}
-.paid{background:var(--tint);color:var(--brand-d);font-size:12px;font-weight:600;border-radius:20px;padding:2px 10px}
-#delete{border-color:#e8c3bf}
-#delete .head{align-items:center}
-#delete p{color:var(--mute);max-width:560px}
-.bar{position:fixed;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--ink);color:#fff;border-radius:13px;padding:11px 12px 11px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px #0004}
-.bar p{flex:1;line-height:1.35}
-.bar p small{display:block;color:#c2ccc6}
-.bar .btn:not(.pri){background:transparent;color:#fff;border-color:#ffffff55}
-.bar .pri{background:#fff;color:var(--ink);border-color:#fff}
-dialog{margin:auto;width:min(440px,calc(100% - 24px));border:0;border-radius:16px;padding:24px;box-shadow:0 24px 60px #0005;color:var(--ink)}
-dialog::backdrop{background:#15201a99}
-dialog form{display:grid;gap:16px}
+.tag{font-size:11px;font-weight:600;border-radius:20px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+.tag.pending{background:var(--warn-soft);color:var(--warn)}
+.team select{border:1px solid var(--line);border-radius:7px;padding:5px 6px;background:var(--card)}
+.team td.email,.team td.seen{color:var(--muted)}
+.team td{font-size:14px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.tile strong{display:block;font:700 20px/1.4 "Bricolage Grotesque",sans-serif}
+.card-ic{display:inline-block;width:30px;height:20px;border-radius:4px;background:linear-gradient(transparent 5px,var(--ink) 5px 9px,transparent 9px),var(--accent-soft);border:1px solid var(--accent);margin-right:8px;vertical-align:-3px}
+section.danger{border-color:#e9b4b0}
+.danger h2{color:var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+dialog{border:0;border-radius:16px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 24px 70px rgba(10,30,22,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(16,32,26,.5)}
+dialog form{padding:24px;display:flex;flex-direction:column;gap:16px}
 .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
-.toast{position:fixed;z-index:7;top:72px;right:16px;left:auto;background:var(--brand-d);color:#fff;padding:10px 16px;border-radius:10px;font-weight:500;max-width:calc(100% - 32px)}
-@media(max-width:760px){
- body{font-size:15px}
- header{padding:0 16px;gap:12px}
- header nav,.who b{display:none}
- html{scroll-padding-top:122px}
- .shell{display:block;padding:0 12px 16px}
- aside{top:60px;z-index:4;background:var(--bg);margin:0 -12px 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
- aside h1{display:none}
- aside div{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
- aside a{padding:7px 11px;font-size:14px}
- section{padding:20px 16px}
- .grid{grid-template-columns:1fr}
- input:not([type=checkbox]),select{font-size:16px}
- .head{flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+@media(max-width:860px){
+ html{scroll-padding-top:120px}
+ header{gap:12px;padding:0 16px}
+ .top,.who span{display:none}
+ .shell{display:block;padding:0 16px 45vh}
+ nav.side{position:sticky;top:64px;z-index:4;flex-direction:row;overflow-x:auto;margin:0 -16px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+ nav.side a.danger{margin:0}
+ main{padding-top:20px;gap:16px}
+}
+@media(max-width:700px){
+ h1{font-size:27px}
+ .hd{padding:18px 16px 0}.bd{padding:16px}.ft{padding:12px 16px}
+ .grid,.plan{grid-template-columns:1fr}
+ .notif th:not(:first-child),.notif td:not(:first-child){width:54px}
  .team thead{display:none}
- .team,.team tbody,.team td{display:block}
- .team tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:14px 0;border-bottom:1px solid var(--line)}
- .team tr:last-child{border:0}
- .team td{border:0;padding:0}
+ .team,.team tbody{display:block}
+ .team tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+ .team td{display:block;padding:0;border:0;min-width:0;text-align:left}
  .team td:nth-child(1){grid-column:1/-1}
- .team td:nth-child(2),.team td:nth-child(4){grid-column:1/-1;padding-left:44px;font-size:14px;text-align:left;overflow-wrap:anywhere}
- .team td:nth-child(3){padding:6px 0 0 44px;grid-row:4}
- .team td:nth-child(5){grid-row:4;align-self:end}
- .team td:nth-child(4)::before{content:"Last active: "}
- .chan th:not(:first-child),.chan td:not(:first-child){width:56px}
- .plan{grid-template-columns:1fr}
- .plan>div+div{border-left:0;border-top:1px solid var(--line)}
- .inv .st{display:none}
- .bar{bottom:10px;flex-wrap:wrap;padding:12px}
- .bar p{flex-basis:100%}
- .bar .btn{flex:1}
+ .team td.email,.team td.seen{grid-column:1/-1;padding-left:44px;overflow-wrap:anywhere;font-size:13px}
+ .team td:nth-child(3){grid-row:4;padding-left:44px;margin-top:4px}
+ .team td:last-child{grid-row:4;grid-column:2;text-align:right;margin-top:4px}
+ .team td.seen::before{content:"Last active: "}
+ .inv th:nth-child(2),.inv td:nth-child(2){display:none}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1f6b4f"/><path d="M7 8v10M11 8v10M15 8v10M19 8v10M5 17l16-8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>Tallyho</div>
- <nav aria-label="App"><span>Schedule</span><span>Requests</span><span>Reports</span><span class="on">Settings</span></nav>
- <div class="who"><b>Harbour Street Café</b><span class="av" style="--h:18">MO</span></div>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#0f6b4f"/><path d="M8 8v14M13 8v14M18 8v14M23 8v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 20 26 10" stroke="#f2b33d" stroke-width="2.5" stroke-linecap="round"/></svg>
+    Tallyho
+  </div>
+  <div class="top"><a href="#">Schedule</a><a href="#">Requests</a><a href="#">Timesheets</a><a href="#" aria-current="page">Settings</a></div>
+  <div class="who"><span>Harbour Street Café</span><div class="av" style="--h:155">PN</div></div>
 </header>
 
 <div class="shell">
-<aside>
- <h1>Settings</h1>
- <div id="nav">
-  <a href="#profile" aria-current="true">Profile <i class="flag" id="pflag" title="Needs attention"></i></a>
-  <a href="#notifications">Notifications</a>
-  <a href="#team">Team</a>
-  <a href="#billing">Billing</a>
-  <a href="#delete">Delete workspace</a>
- </div>
-</aside>
+  <nav class="side" aria-label="Settings sections">
+    <a href="#profile" class="on">Profile <i class="dot" id="navdot" title="Unsaved changes"></i></a>
+    <a href="#notifications">Notifications</a>
+    <a href="#team">Team</a>
+    <a href="#billing">Billing</a>
+    <a href="#delete" class="danger">Delete workspace</a>
+  </nav>
 
-<main>
-<section id="profile">
- <h2>Profile</h2>
- <p class="sub">How you appear to your team on the schedule.</p>
- <div class="photo">
-  <span class="av" id="photo" style="--h:18"><svg viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="Profile photo of Maya Okafor"><rect width="72" height="72" fill="#f2c9a8"/><circle cx="36" cy="27" r="20" fill="#2b1d18"/><path d="M10 72c2-18 13-25 26-25s24 7 26 25z" fill="#1f6b4f"/><rect x="31" y="39" width="10" height="12" rx="5" fill="#8d5a3c"/><ellipse cx="36" cy="32" rx="12.5" ry="14" fill="#9c6644"/><path d="M23 28c2-12 22-14 26 0-8 0-15-3-18-7-1 4-4 6-8 7z" fill="#2b1d18"/><path d="M31 38q5 3.5 10 0" stroke="#4a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="31" r="1.5" fill="#2b1d18"/><circle cx="41" cy="31" r="1.5" fill="#2b1d18"/></svg></span>
-  <div><button class="btn" id="upload">Change photo</button><input type="file" id="file" accept="image/png,image/jpeg" hidden><small>JPG or PNG, up to 5 MB.</small></div>
- </div>
- <div class="grid">
-  <label class="f">Full name<input data-k="Name" value="Maya Okafor" autocomplete="name"></label>
-  <div><label class="f">Email<input id="email" data-k="Email" data-saved="maya.okafor@harbourstreet.co.uk" type="email" value="maya.okafor@harbourstreet" aria-invalid="true" aria-describedby="emailErr"></label><p class="msg" id="emailErr">Add the ending of the address, such as .com or .co.uk.</p></div>
-  <label class="f">Language<select data-k="Language"><option>English (UK)</option><option>English (US)</option><option>Français</option><option>Español</option><option>Deutsch</option></select></label>
-  <div class="changed" id="tzWrap"><label class="f">Time zone<select id="tz" data-k="Time zone" data-saved="Europe/London (GMT+0)"><option>Europe/London (GMT+0)</option><option selected>Europe/Dublin (GMT+0)</option><option>Europe/Paris (GMT+1)</option><option>America/New York (GMT−5)</option></select></label><p class="note" id="tzNote">Not saved yet. Was Europe/London (GMT+0).</p></div>
- </div>
-</section>
+  <main>
+    <div><h1>Settings</h1><p class="sub">Your account and the Harbour Street Café workspace.</p></div>
 
-<section id="notifications">
- <h2>Notifications</h2>
- <p class="sub">Choose what reaches you by email and on your phone.</p>
- <table class="chan">
-  <thead><tr><th>Event</th><th>Email</th><th>Push</th></tr></thead>
-  <tbody id="chan"></tbody>
- </table>
-</section>
+    <section id="profile">
+      <div class="hd"><h2>Profile</h2></div>
+      <form id="pf" novalidate>
+        <div class="bd">
+          <div class="photo">
+            <div class="pic" id="pic">
+              <svg viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="Profile photo of Priya Nair"><rect width="72" height="72" fill="#f6d58e"/><path d="M14 72c1-18 10-25 22-25s21 7 22 25z" fill="#0f6b4f"/><path d="M18 46c-4-22 4-34 18-34s22 12 18 34z" fill="#2b1d18"/><rect x="31" y="38" width="10" height="13" rx="5" fill="#a86c48"/><ellipse cx="36" cy="30" rx="12" ry="14" fill="#bd7f57"/><path d="M23 28c1-13 8-16 14-16 8 0 13 6 13 15-10 0-17-4-20-9-1 5-3 8-7 10z" fill="#2b1d18"/><circle cx="31" cy="31" r="1.5" fill="#2b1d18"/><circle cx="41" cy="31" r="1.5" fill="#2b1d18"/><path d="M32 37q4 3 8 0" stroke="#6d3a24" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <button type="button" class="btn sm" id="upload">Upload photo</button>
+              <button type="button" class="btn sm quiet" id="rmphoto">Remove</button>
+              <input type="file" id="file" accept="image/png,image/jpeg" hidden>
+              <p class="msg">JPG or PNG, up to 4 MB.</p>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="f"><label for="name">Full name</label><input id="name" autocomplete="name" value="Priya Nair" data-saved="Priya Nair"></div>
+            <div class="f bad"><label for="email">Email</label><input id="email" type="email" autocomplete="email" value="priya.nair@harbourstreet" data-saved="priya.nair@harbourstreet.cafe" aria-describedby="emailmsg" aria-invalid="true"><span class="msg" id="emailmsg">Enter a full email address, such as name@example.com.</span></div>
+            <div class="f"><label for="lang">Language</label><select id="lang" data-saved="English (UK)"><option selected>English (UK)</option><option>English (US)</option><option>Español</option><option>Français</option><option>Deutsch</option></select></div>
+            <div class="f changed"><label for="tz">Time zone</label><select id="tz" data-saved="Europe/London (GMT+0)"><option>Europe/London (GMT+0)</option><option selected>Europe/Lisbon (GMT+0)</option><option>Europe/Berlin (GMT+1)</option><option>America/New_York (GMT−5)</option><option>Asia/Kolkata (GMT+5:30)</option></select><span class="msg">Not saved. Was Europe/London (GMT+0).</span></div>
+          </div>
+        </div>
+        <div class="ft dirty" id="pfbar"><span id="pfstate" role="status">2 unsaved changes</span><button type="button" class="btn push" id="discard">Discard</button><button class="btn primary" id="save">Save changes</button></div>
+      </form>
+    </section>
 
-<section id="team">
- <div class="head"><div><h2>Team</h2><p class="sub"><span id="count">7</span> members in Harbour Street Café.</p></div><button class="btn pri" id="inviteBtn">Invite a member</button></div>
- <table class="team">
-  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last active</th><th></th></tr></thead>
-  <tbody id="members"></tbody>
- </table>
-</section>
+    <section id="notifications">
+      <div class="hd"><div><h2>Notifications</h2><p class="sub">Changes here save as you make them.</p></div></div>
+      <div class="bd">
+        <table class="notif">
+          <thead><tr><th>Tell me about</th><th>Email</th><th>Push</th></tr></thead>
+          <tbody id="notif"></tbody>
+        </table>
+      </div>
+    </section>
 
-<section id="billing">
- <h2>Billing</h2>
- <p class="sub">Invoices go to the workspace owner.</p>
- <div class="plan">
-  <div><small>Plan</small><strong>Team</strong>$49 per month</div>
-  <div><small>Next invoice</small><strong>4 January</strong>$49.00</div>
-  <div><small>Payment method</small><strong><i class="card"></i>•••• 4417</strong><a href="#billing" data-toast="Card details are updated through our payment provider.">Update card</a></div>
- </div>
- <h3>Recent invoices</h3>
- <table class="inv">
-  <thead><tr><th>Date</th><th>Amount</th><th class="st">Status</th><th>Receipt</th></tr></thead>
-  <tbody id="invoices"></tbody>
- </table>
-</section>
+    <section id="team">
+      <div class="hd"><div><h2>Team</h2><p class="sub" id="count"></p></div><button class="btn primary" id="invite">+ Invite a member</button></div>
+      <div class="bd">
+        <table class="team">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last active</th><th><span hidden>Actions</span></th></tr></thead>
+          <tbody id="members"></tbody>
+        </table>
+      </div>
+    </section>
 
-<section id="delete">
- <div class="head"><div><h2>Delete workspace</h2><p>Permanently removes Harbour Street Café, its schedules, shift history and all members’ access. This can’t be undone.</p></div><button class="btn danger" id="delBtn">Delete workspace</button></div>
-</section>
-</main>
+    <section id="billing">
+      <div class="hd"><h2>Billing</h2><button class="btn" data-say="Plan options would open here.">Change plan</button></div>
+      <div class="bd">
+        <div class="plan">
+          <div class="tile"><small>Plan</small><strong>Team</strong>$49 per month</div>
+          <div class="tile"><small>Next invoice</small><strong>4 January</strong>$49.00</div>
+          <div class="tile"><small>Payment method</small><strong><i class="card-ic"></i>•••• 4417</strong><button class="btn sm quiet" style="padding:0;color:var(--accent)" data-say="Card update form would open here.">Update card</button></div>
+        </div>
+        <h3>Recent invoices</h3>
+        <table class="inv">
+          <thead><tr><th>Date</th><th>Invoice</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>4 Dec 2026</td><td>TH-2026-012</td><td>$49.00</td><td><span class="tag">Paid</span></td><td><button class="btn sm" data-say="Downloading TH-2026-012…">PDF</button></td></tr>
+            <tr><td>4 Nov 2026</td><td>TH-2026-011</td><td>$49.00</td><td><span class="tag">Paid</span></td><td><button class="btn sm" data-say="Downloading TH-2026-011…">PDF</button></td></tr>
+            <tr><td>4 Oct 2026</td><td>TH-2026-010</td><td>$49.00</td><td><span class="tag">Paid</span></td><td><button class="btn sm" data-say="Downloading TH-2026-010…">PDF</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="delete" class="danger">
+      <div class="hd"><h2>Delete workspace</h2></div>
+      <div class="bd row">
+        <p class="sub" style="max-width:52ch">Permanently deletes Harbour Street Café, including all schedules, swap requests and member access. This cannot be undone.</p>
+        <button class="btn red" id="del">Delete workspace…</button>
+      </div>
+    </section>
+  </main>
 </div>
 
-<div class="bar" id="bar" role="status">
- <p><span id="barTitle">1 unsaved change</span><small id="barSub">Fix the email address to save.</small></p>
- <button class="btn" id="discard">Discard</button><button class="btn pri" id="save">Save changes</button>
-</div>
-
-<dialog id="invite" aria-labelledby="invTitle">
- <form id="invForm" novalidate>
-  <div><h2 id="invTitle">Invite a member</h2><p style="color:var(--mute)">They’ll get an email with a link to join. It lasts 7 days.</p></div>
-  <label class="f">Name<input id="invName" placeholder="e.g. Sam Carter" autocomplete="off" autofocus></label>
-  <div><label class="f">Email<input id="invEmail" type="email" placeholder="name@example.com" autocomplete="off"></label><p class="msg" id="invErr" hidden></p></div>
-  <label class="f">Role<select id="invRole"><option>Staff</option><option>Manager</option><option>Admin</option></select></label>
-  <div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri">Send invite</button></div>
- </form>
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="inv" novalidate>
+    <div><h2 id="dt">Invite a member</h2><p class="sub">They get an email with a link to join Harbour Street Café.</p></div>
+    <div class="f" id="if1"><label for="iname">Full name</label><input id="iname" placeholder="Jordan Ellis" autofocus><span class="msg" hidden></span></div>
+    <div class="f" id="if2"><label for="iemail">Email</label><input id="iemail" type="email" placeholder="jordan@example.com"><span class="msg" hidden></span></div>
+    <div class="f"><label for="irole">Role</label><select id="irole"><option>Staff</option><option>Shift lead</option><option>Manager</option></select><span class="msg">Staff can see the schedule and request swaps.</span></div>
+    <div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Send invite</button></div>
+  </form>
 </dialog>
 
-<dialog id="confirm" aria-labelledby="cTitle">
- <form id="cForm">
-  <div><h2 id="cTitle"></h2><p id="cText" style="color:var(--mute)"></p></div>
-  <label class="f" id="cType">Type “Harbour Street Café” to confirm<input id="cInput" autocomplete="off"></label>
-  <div class="actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn solid" id="cOk"></button></div>
- </form>
+<dialog id="confirm" aria-labelledby="ct">
+  <form method="dialog">
+    <div><h2 id="ct"></h2><p class="sub" id="cp"></p></div>
+    <div class="f" id="typed"><label for="ws">Type <b>Harbour Street Café</b> to confirm</label><input id="ws" autocomplete="off"></div>
+    <div class="actions"><button class="btn" value="no">Cancel</button><button class="btn red" value="yes" id="cyes"></button></div>
+  </form>
 </dialog>
-
-<div class="toast" id="toast" role="status" hidden></div>
+<div id="toast" role="status" hidden></div>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tt; function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3000)}
-
-$('#chan').innerHTML=[['New shift','You’re added to a shift',1,1],['Shift change','A time or location moves',1,1],['Swap request','Someone asks to trade with you',0,1],['Weekly summary','Hours and cover, every Monday',1,0]]
- .map(([n,d,e,p])=>`<tr><td><b>${n}</b><span>${d}</span></td>${[['email',e],['push',p]].map(([c,on])=>`<td><input type="checkbox" data-k="${n} ${c}" aria-label="${n}, ${c}" ${on?'checked':''}></td>`).join('')}</tr>`).join('');
-
-let members=[
- ['Maya Okafor','maya.okafor@harbourstreet.co.uk','Owner','Active now',18],
- ['Daniel Reyes','daniel.reyes@harbourstreet.co.uk','Admin','12 minutes ago',205],
- ['Priya Nair','priya.nair@harbourstreet.co.uk','Manager','2 hours ago',280],
- ['Tom Whitfield','tom.whitfield@harbourstreet.co.uk','Staff','Yesterday',95],
- ['Aisha Bello','aisha.bello@harbourstreet.co.uk','Staff','Yesterday',45],
- ['Luca Ferraro','luca.ferraro@harbourstreet.co.uk','Staff','19 December',340],
- ['Hannah Kowalski','hannah.k@harbourstreet.co.uk','Staff','14 December',160]];
-function renderTeam(){
- $('#members').innerHTML=members.map(([n,e,r,w,h],i)=>`<tr><td><div class="person"><span class="av" style="--h:${h}">${esc(n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span>${esc(n)}</div></td><td class="mail">${esc(e)}</td><td>${r==='Owner'?'<span style="padding-left:13px">Owner</span>':`<select data-role="${i}" aria-label="Role for ${esc(n)}">${['Admin','Manager','Staff'].map(o=>`<option ${o===r?'selected':''}>${o}</option>`).join('')}</select>`}</td><td class="when">${w}</td><td>${r==='Owner'?'<span class="when">You</span>':`<button class="link" data-remove="${i}" aria-label="Remove ${esc(n)}">Remove</button>`}</td></tr>`).join('');
- $('#count').textContent=members.length;
-}
-renderTeam();
-
-$('#invoices').innerHTML=['4 December 2026','4 November 2026','4 October 2026'].map(d=>`<tr><td>${d}</td><td>$49.00</td><td class="st"><span class="paid">Paid</span></td><td><a href="#billing" data-receipt="${d}">Download</a></td></tr>`).join('');
-
-/* unsaved changes: profile and notification fields */
-const fields=$$('[data-k]'), val=f=>f.type==='checkbox'?String(f.checked):f.value;
-fields.forEach(f=>f.dataset.saved??=val(f));
-function update(){
- const dirty=fields.filter(f=>val(f)!==f.dataset.saved);
- const email=$('#email'), bad=!validEmail(email.value);
- email.setAttribute('aria-invalid',bad); $('#emailErr').hidden=!bad;
- const tz=$('#tz'), tzd=tz.value!==tz.dataset.saved;
- $('#tzWrap').classList.toggle('changed',tzd); $('#tzNote').hidden=!tzd; $('#tzNote').textContent='Not saved yet. Was '+tz.dataset.saved+'.';
- $('#pflag').hidden=!bad&&!dirty.some(f=>f.closest('#profile'));
- $('#bar').hidden=!dirty.length;
- $('#barTitle').textContent=dirty.length+' unsaved change'+(dirty.length>1?'s':'');
- $('#barSub').textContent=bad?'Fix the email address to save.':dirty.map(f=>f.dataset.k).join(', ');
- $('#save').disabled=bad;
-}
-fields.forEach(f=>f.addEventListener('input',update));
-$('#save').onclick=()=>{fields.forEach(f=>f.dataset.saved=val(f));update();toast('Changes saved')};
-$('#discard').onclick=()=>{fields.forEach(f=>{if(f.type==='checkbox')f.checked=f.dataset.saved==='true';else f.value=f.dataset.saved});update()};
-update();
-
-$('#upload').onclick=()=>$('#file').click();
-$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6)return toast('That file is over 5 MB.');const img=new Image();img.src=URL.createObjectURL(f);img.alt='Profile photo';img.style.cssText='width:100%;height:100%;object-fit:cover';$('#photo').replaceChildren(img);toast('Photo updated')};
-
-/* team */
-$('#inviteBtn').onclick=()=>{$('#invForm').reset();$('#invErr').hidden=true;$('#invEmail').removeAttribute('aria-invalid');$('#invite').showModal()};
-$('#invForm').onsubmit=e=>{
- e.preventDefault();
- const em=$('#invEmail').value.trim(), dup=members.some(m=>m[1]===em.toLowerCase());
- const err=!validEmail(em)?'Enter a full email address, such as name@example.com.':dup?'That person is already on the team.':'';
- $('#invErr').textContent=err;$('#invErr').hidden=!err;$('#invEmail').setAttribute('aria-invalid',!!err);
- if(err)return $('#invEmail').focus();
- members.push([$('#invName').value.trim()||em.split('@')[0],em.toLowerCase(),$('#invRole').value,'Invite sent',(members.length*67)%360]);
- renderTeam();$('#invite').close();toast('Invite sent to '+em);
-};
-$('#members').onchange=e=>{const i=e.target.dataset.role;if(i===undefined)return;members[i][2]=e.target.value;toast(members[i][0]+' is now '+e.target.value)};
-
-let onOk;
-function ask(title,text,ok,type,fn){$('#cTitle').textContent=title;$('#cText').textContent=text;$('#cOk').textContent=ok;$('#cType').hidden=!type;$('#cInput').value='';$('#cOk').disabled=type;onOk=fn;$('#confirm').showModal()}
-$('#cInput').oninput=e=>$('#cOk').disabled=e.target.value.trim()!=='Harbour Street Café';
-$('#cForm').onsubmit=e=>{e.preventDefault();if($('#cOk').disabled)return;$('#confirm').close();onOk()};
-$('#members').onclick=e=>{const i=e.target.dataset.remove;if(i===undefined)return;const n=members[i][0];ask('Remove '+n+'?','They lose access to the schedule straight away.','Remove member',false,()=>{members.splice(i,1);renderTeam();toast(n+' removed')})};
-$('#delBtn').onclick=()=>ask('Delete this workspace?','All schedules, history and member access will be permanently removed.','Delete workspace',true,()=>toast('Demo only: nothing was deleted.'));
-$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-
-document.addEventListener('click',e=>{const a=e.target.closest('[data-toast],[data-receipt]');if(!a)return;e.preventDefault();toast(a.dataset.toast||'Demo only: no receipt file for '+a.dataset.receipt+'.')});
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+$$('[data-say]').forEach(b=>b.onclick=()=>toast(b.dataset.say));
 
 /* section navigation */
-const links=$$('#nav a'), secs=$$('main section');
-let current;
-function spy(){
- const atEnd=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
- const s=atEnd?secs.at(-1):secs.filter(s=>s.getBoundingClientRect().top<180).at(-1)||secs[0];
- if(s===current)return; current=s;
- links.forEach(a=>{const on=a.hash==='#'+s.id;a.toggleAttribute('aria-current',on);if(on){const n=$('#nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-40}});
+const links=$$('nav.side a'), secs=links.map(a=>$(a.hash));
+function mark(){
+  const line=innerWidth>860?140:170;
+  let i=0;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=line)i=n});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)i=secs.length-1;
+  links.forEach((a,n)=>{
+    const on=n===i;
+    if(on&&!a.classList.contains('on')){const nv=a.parentNode;nv.scrollTo({left:a.offsetLeft-40})}
+    a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+  });
 }
-addEventListener('scroll',spy,{passive:true});spy();
-if(location.hash==='#invite')$('#inviteBtn').click();
-</script>
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
+
+/* profile */
+const fields=$$('#pf input[data-saved],#pf select[data-saved]'), emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function check(){
+  let n=0;
+  fields.forEach(el=>{
+    const f=el.parentNode, ch=el.value!==el.dataset.saved;n+=ch;
+    f.classList.toggle('changed',ch);
+    let m=f.querySelector('.msg'), text='';
+    const bad=el.id==='email'?!emailOk(el.value):el.id==='name'&&!el.value.trim();
+    f.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);
+    if(bad)text=el.id==='email'?'Enter a full email address, such as name@example.com.':'Enter your name.';
+    else if(ch)text='Not saved. Was '+el.dataset.saved+'.';
+    if(text&&!m){m=document.createElement('span');m.className='msg';f.append(m)}
+    if(m)m.textContent=text;
+  });
+  $('#pfstate').textContent=n?n+' unsaved change'+(n>1?'s':''):'All changes saved';
+  $('#pfbar').classList.toggle('dirty',!!n);
+  $('#discard').disabled=$('#save').disabled=!n;
+  $('#navdot').hidden=!n;
+}
+$('#pf').oninput=e=>{if(e.target.id!=='file')check()};
+$('#pf').onsubmit=e=>{
+  e.preventDefault();check();
+  const bad=$('#pf .bad input');
+  if(bad){bad.focus();return toast('Fix the highlighted field to save.')}
+  fields.forEach(el=>el.dataset.saved=el.value);check();toast('Profile saved.');
+};
+$('#discard').onclick=()=>{fields.forEach(el=>el.value=el.dataset.saved);check()};
+const original=$('#pic').innerHTML;
+$('#upload').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>4e6)return toast('That photo is over 4 MB.');const i=new Image();i.src=URL.createObjectURL(f);i.alt='Your profile photo';i.style.cssText='width:100%;height:100%;object-fit:cover';$('#pic').replaceChildren(i);toast('Photo updated.')};
+$('#rmphoto').onclick=()=>{$('#pic').innerHTML='<div class="av" style="--h:155;width:72px;height:72px;font-size:22px">PN</div>';toast('Photo removed.')};
+
+/* notifications */
+[['New shift','You are assigned to a new shift',1,1],['Shift change','A shift of yours is moved or cancelled',1,1],['Swap request','A teammate asks to swap with you',0,1],['Weekly summary','Hours and open shifts, every Monday',1,0]].forEach(([t,d,e,p])=>{
+  const sw=(on,c)=>`<td><input type="checkbox" role="switch" class="sw" aria-label="${c}: ${t}" ${on?'checked':''}></td>`;
+  $('#notif').insertAdjacentHTML('beforeend',`<tr><td><b>${t}</b><div class="msg">${d}</div></td>${sw(e,'Email')}${sw(p,'Push')}</tr>`);
+});
+$('#notif').onchange=()=>toast('Notification preference saved.');
+
+/* team */
+const team=[
+ ['Priya Nair','priya.nair@harbourstreet.cafe','Owner','Now',155],
+ ['Marcus Bell','marcus.bell@harbourstreet.cafe','Manager','12 minutes ago',220],
+ ['Ana Sofia Reyes','anasofia@harbourstreet.cafe','Shift lead','Today, 08:14',20],
+ ['Tom Okafor','tom.okafor@harbourstreet.cafe','Shift lead','Yesterday',275],
+ ['Hannah Lindqvist','hannah.l@harbourstreet.cafe','Staff','23 December',340],
+ ['Kenji Watanabe','kenji.w@harbourstreet.cafe','Staff','21 December',190],
+ ['Callum Price','callum.price@harbourstreet.cafe','Staff','14 December',45]
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  $('#members').innerHTML=team.map(([n,e,r,seen,h],i)=>`<tr>
+  <td><div class="person"><div class="av" style="--h:${h}">${esc(n.split(' ').map(w=>w[0]).filter((_,k,a)=>k===0||k===a.length-1).join('').toUpperCase())}</div>${esc(n)}${i?'':' <span class="tag">You</span>'}</div></td>
+  <td class="email">${esc(e)}</td>
+  <td>${r==='Owner'?'Owner':`<select data-i="${i}" aria-label="Role for ${esc(n)}">${['Manager','Shift lead','Staff'].map(o=>`<option${o===r?' selected':''}>${o}</option>`).join('')}</select>`}</td>
+  <td class="seen">${seen==='Invited'?'<span class="tag pending">Invite sent</span>':seen}</td>
+  <td>${r==='Owner'?'':`<button class="btn sm quiet" style="color:var(--bad)" data-rm="${i}" aria-label="Remove ${esc(n)}">Remove</button>`}</td></tr>`).join('');
+  $('#count').textContent=team.length+' members in this workspace';
+}
+function ask(title,text,yes,typed,done){
+  const d=$('#confirm');
+  $('#ct').textContent=title;$('#cp').textContent=text;$('#cyes').textContent=yes;
+  $('#typed').hidden=!typed;$('#ws').value='';$('#cyes').disabled=typed;
+  d.returnValue='';d.onclose=()=>d.returnValue==='yes'&&done();d.showModal();
+}
+$('#ws').oninput=e=>$('#cyes').disabled=e.target.value.trim()!=='Harbour Street Café';
+$('#members').onchange=e=>{const m=team[e.target.dataset.i];m[2]=e.target.value;toast(m[0]+' is now '+m[2]+'.')};
+$('#members').onclick=e=>{
+  const i=e.target.dataset.rm;if(i===undefined)return;
+  const n=team[i][0];
+  ask('Remove '+n+'?','They lose access to the schedule, and their upcoming shifts become open.','Remove member',false,()=>{team.splice(i,1);render();toast(n+' was removed.')});
+};
+$('#del').onclick=()=>ask('Delete this workspace?','All schedules, requests and member access are deleted for good.','Delete workspace',true,()=>toast('Demo only: nothing was deleted.'));
+
+/* invite */
+const dlg=$('#dlg');
+$('#invite').onclick=()=>{$('#inv').reset();$$('#inv .f').forEach(f=>{f.classList.remove('bad');if(f.id)f.querySelector('.msg').hidden=true});dlg.showModal()};
+$('[data-close]').onclick=()=>dlg.close();
+$('#inv').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('#iname').value.trim(), m=$('#iemail').value.trim().toLowerCase();
+  const set=(id,t)=>{const f=$(id),s=f.querySelector('.msg');f.classList.toggle('bad',!!t);s.textContent=t;s.hidden=!t};
+  const e1=n?'':'Enter their name.', e2=!emailOk(m)?'Enter a full email address.':team.some(x=>x[1]===m)?'This person is already on the team.':'';
+  set('#if1',e1);set('#if2',e2);
+  if(e1||e2)return $(e1?'#iname':'#iemail').focus();
+  team.push([n,m,$('#irole').value,'Invited',Math.random()*360|0]);render();dlg.close();toast('Invite sent to '+m+'.');
+};
+
+render();check();mark();</script>
 </body>
 </html>

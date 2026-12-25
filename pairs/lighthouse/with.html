@@ -5,327 +5,445 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skarv Light · Rent a lighthouse for a night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#EFF1F4;--block:#fff;--inset:#E2E6EB;--ink:#101820;--ink-2:#4B5562;--ink-3:#5C6673;--hair:rgb(16 24 32/.1);
-  --red:#B8372B;--lamp:#FFF1CC;--sky:#16273D;
-  --margin:56px;--seam:14px;--pad:32px;--section:132px;
-  --font:"Instrument Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;
+  color-scheme:dark;
+  --ground:#0B151F; --block:#13212E; --inset:#1D2D3C;
+  --ink:#F6F3EC; --ink-2:#C2C9CF; --ink-3:#96A3AE;
+  --line:rgb(246 243 236 /.14); --field:#6E7F8E;
+  --lamp:#FFC769;
+  --serif:"Newsreader",Georgia,serif;
+  --margin:56px; --section:136px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{background:var(--ground);color:var(--ink);font:400 1.0625rem/1.45 var(--font)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p,figure,blockquote{margin:0}
 a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-section{scroll-margin-top:24px}
-h2{font-size:clamp(2.25rem,1.2rem + 2.8vw,3.5rem);font-weight:450;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
-h3{font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
-em{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;font-size:1.08em}
-.wrap{max-width:1440px;margin:0 auto}
-.pad{padding:var(--section) var(--margin) 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:1px solid transparent;font-weight:500;cursor:pointer;background:var(--ink);color:#fff;transition:background .16s}
-.btn:hover{background:#2a3644}
-.btn.white{background:#fff;color:var(--ink)}.btn.white:hover{background:#dfe5ee}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(40px,4.4vw,64px)}
+.wrap{max-width:1328px;margin:0 auto;padding:0 var(--margin);width:100%;box-sizing:content-box}
+.wrap{box-sizing:border-box;max-width:calc(1328px + 2 * var(--margin))}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--ink);color:#0B151F;font:500 17px "Instrument Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .16s}
+.btn:hover{background:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgb(246 243 236 /.45);height:44px;padding:0 20px;font-size:15px}
+.btn.line:hover{background:rgb(246 243 236 /.1)}
+section{scroll-margin-top:16px}
 
-.hero{margin:14px;border-radius:28px;background:var(--sky);color:#fff;height:calc(100svh - 104px);min-height:680px;max-height:940px;position:relative;overflow:hidden}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
-header{position:relative;z-index:2;display:flex;align-items:center;gap:40px;padding:22px 42px}
-.logo{font-weight:600;font-size:1.25rem;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
-nav{display:flex;gap:34px;font-size:1rem}
-nav a{padding:10px 0}nav a:hover,.site a:hover{text-decoration:underline;text-underline-offset:5px}
-header .btn{min-height:44px;background:transparent;border-color:rgb(255 255 255/.5)}
-header .btn:hover{background:rgb(255 255 255/.12)}
-.claim{position:relative;z-index:1;padding:6vh 42px 0}
-h1{font-size:clamp(3.25rem,1rem + 6.4vw,7rem);font-weight:450;letter-spacing:-.04em;line-height:.98}
-h1 em{display:block;color:var(--lamp)}
-.next{position:absolute;z-index:2;left:42px;bottom:40px;display:flex;align-items:center;gap:28px}
-.next p{font-size:.875rem;color:#d3dcea}
-.next b{display:block;font-weight:500;font-size:1.25rem;color:#fff}
-.beam{transform-origin:1056px 241px;animation:sweep 11s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+/* first view */
+.hero{position:relative;height:max(660px,calc(100svh - 72px));max-height:980px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#08111B 0%,#112438 34%,#2D4660 56%,#8A6E73 70%,#D99A75 76%,#0F2231 76.1%,#0B151F 100%)}
+header{position:relative;z-index:3;display:flex;align-items:center;gap:40px;height:96px}
+.logo{display:flex;align-items:center;gap:10px;font:500 26px var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 14px 3px rgb(255 199 105 /.6)}
+nav{display:flex;gap:32px;margin-left:auto;font-size:15px}
+nav a{padding:10px 0;color:var(--ink-2)} nav a:hover{color:var(--ink)}
+.claim{position:relative;z-index:2;padding-top:7vh}
+h1{font-size:clamp(56px,8.4vw,128px);max-width:6.2em;line-height:.94}
+.actions{display:flex;align-items:center;gap:24px;margin-top:40px;flex-wrap:wrap}
+.actions p{color:var(--ink-2)}
+.sea{position:absolute;left:0;right:0;bottom:0;height:24%;width:100%;z-index:0}
+.tower{position:absolute;z-index:1;right:max(6%,calc(50% - 640px));bottom:5%;height:82%;aspect-ratio:600/760;overflow:visible;pointer-events:none}
+.beam{transform-origin:300px 150px;animation:sweep 11s linear infinite}
+.beam.b{animation-delay:-5.5s}
+@keyframes sweep{0%{transform:scaleX(1);opacity:.85}25%{transform:scaleX(.08);opacity:1}50%{transform:scaleX(-1);opacity:.85}50.1%,100%{transform:scaleX(-1);opacity:0}}
+.glow{animation:pulse 5.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.65}}
 
-#night{padding-top:72px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px}
-.fig{color:var(--ink-2);font-size:.875rem}
-.night{display:grid;grid-template-columns:repeat(4,1fr);border-radius:28px;overflow:hidden;color:#fff;list-style:none;
-  background:linear-gradient(90deg,#3d6488 0%,#2d4668 18%,#16253c 40%,#0c1626 62%,#1d3050 78%,#456889 100%)}
-.night li{padding:var(--pad);display:flex;flex-direction:column;min-height:460px}
-.night .t{font-size:clamp(3rem,4.4vw,4rem);font-weight:450;letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.night .t small{font-size:1.125rem;letter-spacing:0;font-weight:400;color:#c9d6e8;margin-left:8px}
-.night svg{width:100%;height:180px;margin:auto 0 28px}
-.night h3{margin-bottom:6px}.night p{color:#d5deeb;font-size:1rem}
+/* night */
+.night{padding-top:48px}
+.night h2{max-width:12em}
+.sky{margin-top:56px;border-radius:28px;overflow:hidden;position:relative;
+  background:linear-gradient(90deg,#8DB4CB 0%,#C9B7A8 17%,#B8735F 30%,#1C2D47 46%,#070F1C 63%,#1D2B47 76%,#A77C83 88%,#F0C39A 100%)}
+.sky svg{display:block;width:100%;height:240px}
+ol.moments{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:32px}
+.moments b{display:block;font:400 clamp(48px,5.6vw,80px)/1 var(--serif);letter-spacing:-.03em}
+.moments b small{font-size:.34em;color:var(--ink-3);letter-spacing:0;margin-left:.25em;font-family:"Instrument Sans",sans-serif}
+.moments h3{font:500 17px "Instrument Sans",sans-serif;margin:16px 0 4px}
+.moments p{color:var(--ink-2);font-size:15px;max-width:26ch}
 
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.tower{background:var(--block);border-radius:28px;padding:24px}
-.tower svg{display:block;width:100%;height:640px}
+/* rooms */
+.rooms{padding-top:var(--section);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cut{width:100%;max-width:520px;justify-self:center;display:block}
+.floor .wall{fill:#1D2D3C;transition:fill .32s}
+.floor .art{color:#7F92A3;transition:color .32s}
+.floor.on .wall{fill:#FFD892}
+.floor.on .art{color:#4A2E12}
 .floor{cursor:pointer}
-.floor .room{fill:#E2E6EB;transition:fill .2s}
-.floor.on .room{fill:#FFE29A}
-.list{list-style:none;margin-top:40px}
-.list button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:20px 4px;cursor:pointer}
-.list h3{display:flex;justify-content:space-between;gap:16px;color:var(--ink-3)}
-.list h3 span{font-size:.875rem;font-weight:400;align-self:center}
-.list p{display:none;color:var(--ink-2);margin-top:8px;max-width:46ch}
-.list button[aria-pressed=true] h3{color:var(--ink)}
-.list button[aria-pressed=true] p{display:block}
+.list{margin-top:48px;border-top:1px solid var(--line)}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink-3);padding:24px 0;cursor:pointer;font:400 17px/1.5 "Instrument Sans",sans-serif}
+.list strong{display:flex;align-items:center;justify-content:space-between;font:400 32px/1.2 var(--serif);color:var(--ink-2);letter-spacing:-.015em}
+.list button[aria-pressed=true]{color:var(--ink-2)}
+.list button[aria-pressed=true] strong{color:var(--ink)}
+.list strong::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--inset)}
+.list [aria-pressed=true] strong::after{background:var(--lamp);box-shadow:0 0 12px 2px rgb(255 199 105 /.55)}
+.list span{display:block;margin-top:6px}
 
-.book{display:grid;grid-template-columns:7fr 5fr;gap:var(--seam);align-items:stretch}
-fieldset{border:0;display:flex;flex-direction:column;gap:8px;min-width:0}
-.night-row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:20px;background:var(--block);border-radius:22px;padding:22px 32px 22px 24px;cursor:pointer;position:relative;flex:1;transition:background .16s,color .16s}
-.night-row input{position:absolute;opacity:0;pointer-events:none}
-.night-row:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
-.night-row .d{font-size:3.25rem;line-height:1;letter-spacing:-.04em;font-weight:450;text-align:center}
-.night-row .w{display:block;font-size:1.25rem;font-weight:500}.night-row .m{display:block;font-size:.875rem;color:var(--ink-3)}
-.night-row .pr{font-size:2rem;letter-spacing:-.03em}
-.night-row:has(:checked){background:var(--ink);color:#fff}
-.night-row:has(:checked) .m{color:#b7c0cc}
-.ticket{background:var(--block);border-radius:28px;display:flex;flex-direction:column}
-.ticket .top{padding:var(--pad) var(--pad) 26px}
-.ticket .top p{color:var(--ink-3);font-size:.875rem}
-.ticket .top .date{font-size:2.25rem;font-weight:450;letter-spacing:-.035em;line-height:1.1;margin-top:4px;color:var(--ink)}
-.ticket dl{padding:0 var(--pad) 26px}
-.ticket dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair)}
-.ticket dt{color:var(--ink-2)}.ticket dd{text-align:right}
-.tear{border-top:2px dashed #c3cad3;margin:auto 24px 0;position:relative}
-.tear::before,.tear::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--ground);top:-15px}
-.tear::before{left:-38px}.tear::after{right:-38px}
-.ticket .foot{padding:28px var(--pad) var(--pad)}
+/* nights: paper block */
+.book{margin-top:var(--section);background:#EFEBE2;color:#14202B;padding:var(--section) 0;--ink-2:#4A545D}
+.book h2{margin-bottom:56px}
+.book .grid{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.date{position:relative;display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:16px;background:#FBF9F4;border-radius:20px;padding:20px 28px;cursor:pointer;transition:background-color .16s,color .16s}
+.date input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.date:has(:focus-visible){outline:2px solid #14202B;outline-offset:2px}
+.date .d{font:400 56px/1 var(--serif);letter-spacing:-.03em}
+.date .w{font-size:19px;font-weight:500;line-height:1.3}
+.date .w span{display:block;font-weight:400;font-size:15px;color:#56606A}
+.date .p{font:400 36px/1 var(--serif)}
+.date:has(:checked){background:#14202B;color:#F6F3EC}
+.date:has(:checked) .w span{color:#C2C9CF}
+.date:has(:checked) .d{color:var(--lamp)}
+.ticket{background:#14202B;color:#F6F3EC;border-radius:28px;--notch:radial-gradient(circle 16px at var(--x) var(--y),#0000 98%,#000);position:sticky;top:24px}
+.ticket .top,.ticket .stub{padding:32px}
+.ticket .top{border-radius:28px 28px 0 0}
+.tear{position:relative;height:32px}
+.tear::before,.tear::after{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:#EFEBE2;top:0;left:-16px}
+.tear::after{left:auto;right:-16px}
+.tear i{position:absolute;left:28px;right:28px;top:15px;border-top:2px dashed rgb(246 243 236 /.3)}
+.tdate{font:400 48px/1.02 var(--serif);letter-spacing:-.025em}
+.ticket dl{margin:32px 0 0;display:grid;grid-template-columns:1fr auto;row-gap:14px;font-size:15px}
+.ticket dt{color:#A9B5BF}.ticket dd{margin:0;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;color:#A9B5BF}
+.total b{font:400 56px/1 var(--serif);color:#F6F3EC}
 .ticket .btn{width:100%}
 
-blockquote{max-width:1000px;margin:0 auto;text-align:center}
-blockquote p{font-family:var(--serif);font-style:italic;font-size:clamp(2.25rem,1rem + 3.4vw,4.25rem);line-height:1.08;text-wrap:balance}
-blockquote footer{margin-top:28px;color:var(--ink-2)}
+/* quote */
+.quote{padding-top:var(--section);padding-bottom:var(--section)}
+blockquote{font:400 clamp(34px,4.6vw,68px)/1.12 var(--serif);letter-spacing:-.022em;max-width:19em;text-wrap:balance}
+figcaption{margin-top:32px;color:var(--ink-3)} figcaption b{color:var(--ink);font-weight:500}
 
-.route{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:20px}
-.way{background:var(--block);border-radius:28px;padding:48px var(--pad) var(--pad)}
-.stop{font-size:clamp(1.5rem,2.6vw,2.5rem);letter-spacing:-.03em;font-weight:450;line-height:1.1}
-.leg{text-align:center;color:var(--ink-2);font-size:.875rem}
-.leg i{display:block;border-top:4px solid var(--ink);margin-top:10px}
-.leg.sea i{border-top-style:dotted}
-.wind{margin-top:56px}
-.wind h3{margin-bottom:16px}
-.scale{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;list-style:none;text-align:center;font-size:.875rem}
-.scale li::before{content:"";display:block;height:44px;border-radius:10px;background:var(--ink);margin-bottom:8px}
-.scale li:nth-child(n+9)::before{background:repeating-linear-gradient(135deg,var(--red) 0 3px,transparent 3px 8px);box-shadow:inset 0 0 0 1px var(--red)}
-.key{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:.875rem;color:var(--ink-2)}
-.key span:last-child{color:var(--red)}
+/* getting there */
+.route{margin-top:72px;display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;column-gap:20px}
+.stop{font:400 32px/1.1 var(--serif)}
+.stop span{display:block;font:400 15px/1.5 "Instrument Sans",sans-serif;color:var(--ink-3);margin-top:6px}
+.leg{position:relative;height:56px;font-size:15px;color:var(--ink-2);text-align:center}
+.leg::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid var(--ink-3)}
+.leg.boat::after{border-top:3px dashed var(--lamp)}
+.wind{margin-top:56px;display:flex;align-items:center;gap:24px;padding:24px 28px;background:var(--block);border-radius:24px}
+.wind svg{flex:none}
+.wind b{font:400 28px/1.2 var(--serif);display:block}
+.wind p{color:var(--ink-2)}
 
-.end{text-align:center;padding:var(--section) var(--margin)}
-.end h2{font-size:clamp(3rem,1rem + 6vw,6.5rem);line-height:1;margin:28px auto 40px}
-.end h2 em{display:block}
-.site{border-top:1px solid var(--hair);margin:0 var(--margin);padding:32px 0 40px;display:flex;flex-wrap:wrap;gap:16px 34px;font-size:.875rem;color:var(--ink-2)}
-.site strong{color:var(--ink);margin-right:auto;font-weight:600}
+/* end */
+.end{margin-top:var(--section);position:relative;text-align:center;padding:120px 0 0;overflow:hidden;
+  background:linear-gradient(180deg,#0B151F,#16293D 55%,#4C5568 82%,#B9836D)}
+.end h2{font-size:clamp(48px,7vw,104px);max-width:9em;margin:0 auto}
+.end .btn{margin-top:40px}
+.end svg{display:block;width:100%;height:200px;margin-top:32px}
+footer{background:#08111B;padding:40px 0;font-size:15px;color:var(--ink-3)}
+footer .wrap{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+footer .logo{color:var(--ink);margin-right:auto}
+footer a:not(.logo){padding:10px 0}
 
-dialog{border:0;border-radius:24px;padding:32px;width:min(440px,calc(100% - 32px));margin:auto;background:#fff;color:var(--ink)}
-dialog::backdrop{background:rgb(8 14 24/.65)}
-dialog h3{font-size:1.75rem;margin-bottom:4px}
-dialog label{display:block;margin-top:18px;font-size:.875rem}
-dialog input,dialog select{display:block;width:100%;height:48px;margin-top:6px;border:1px solid #7f8791;border-radius:12px;padding:0 14px;background:#fff;font-size:1rem}
-dialog form .btn{width:100%;margin-top:24px}
-.close{float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--inset);cursor:pointer;font-size:1.25rem}
+dialog{border:0;border-radius:24px;padding:32px;width:min(440px,calc(100vw - 32px));background:#FBF9F4;color:#14202B;color-scheme:light}
+dialog::backdrop{background:rgb(4 9 15 /.72)}
+dialog h3{font:400 34px/1.1 var(--serif)}
+dialog label{display:block;font-size:15px;font-weight:500;margin-top:20px}
+dialog input,dialog select{display:block;width:100%;height:48px;margin-top:6px;border:1px solid #84847e;border-radius:12px;padding:0 14px;background:#fff;color:#14202B;font:16px "Instrument Sans",sans-serif}
+dialog :focus-visible{outline-color:#14202B}
+dialog .btn{background:#14202B;color:#fff;width:100%;margin-top:28px}
+dialog .close{background:none;border:0;width:100%;height:44px;margin-top:8px;cursor:pointer;font:500 15px "Instrument Sans",sans-serif;color:#14202B}
 
-@media(max-width:1000px){
-  .night{grid-template-columns:1fr 1fr;background:linear-gradient(165deg,#3d6488,#14223a 45%,#0c1626 65%,#456889)}
-  .rooms,.book{grid-template-columns:1fr}.rooms{gap:40px}
-  .book{gap:8px}
+@media (max-width:1000px){
+  .rooms,.book .grid{grid-template-columns:1fr}
+  .ticket{position:static}
 }
-@media(max-width:700px){
-  :root{--margin:20px;--pad:22px;--section:88px}
-  .hero{margin:8px;height:calc(100svh - 16px);min-height:760px;max-height:860px}
-  header{gap:0 12px;padding:14px 16px;flex-wrap:wrap}
-  nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:.875rem;margin-top:4px}
-  .claim{padding:20px 16px 0}
-  h1{font-size:14vw}
-  .boat{display:none}
-  .next{left:16px;right:16px;bottom:16px;flex-direction:column-reverse;align-items:stretch;gap:12px}
-  .head{flex-direction:column;align-items:start;margin-bottom:28px}
-  .night{grid-template-columns:1fr;background:linear-gradient(180deg,#3d6488,#16253c 38%,#0c1626 65%,#456889)}
-  .night li{min-height:0}.night svg{margin:24px 0}
-  .tower{padding:8px}.tower svg{height:auto}
-  .night-row{grid-template-columns:56px 1fr auto;gap:12px;padding:18px 18px 18px 12px}
-  .night-row .d{font-size:2.25rem}.night-row .w{font-size:1.0625rem}.night-row .pr{font-size:1.375rem}
-  .book .ticket{margin-top:6px}
-  .route{grid-template-columns:1fr;gap:14px}
-  .leg{text-align:left;border-left:4px solid var(--ink);padding:14px 0 14px 18px;margin-left:6px}
-  .leg.sea{border-left-style:dotted}.leg i{display:none!important}
-  .scale{gap:2px;font-size:.75rem}.scale li::before{border-radius:5px}
-  .key{flex-direction:column;gap:2px}
+@media (max-width:760px){
+  :root{--margin:20px;--section:88px}
+  body{font-size:16px}
+  header{height:72px;gap:12px}
+  header nav{position:absolute;left:var(--margin);right:var(--margin);top:64px;margin:0;justify-content:space-between;gap:8px;font-size:14px}
+  header .btn{margin-left:auto}
+  .hero{height:max(780px,100svh);max-height:900px}
+  .claim{padding-top:64px}
+  h1{font-size:clamp(48px,14.6vw,88px)}
+  .actions{margin-top:24px;gap:12px}
+  .actions .btn{width:100%}
+  footer .wrap{column-gap:20px;row-gap:8px}
+  .tower{height:47%;right:-17%;bottom:4%}
+  .sky svg{height:96px}
+  .sky{margin-top:32px;border-radius:20px}
+  ol.moments{grid-template-columns:1fr 1fr;gap:32px 16px}
+  .rooms{gap:40px}
+  .rooms .cut{order:2;max-width:360px}
+  .list{margin-top:28px}
+  .book h2{margin-bottom:32px}
+  .book .grid{gap:24px}
+  .date{grid-template-columns:52px 1fr auto;padding:18px 20px;gap:12px}
+  .date .d{font-size:40px}.date .p{font-size:28px}.date .w{font-size:17px}
+  .ticket .top,.ticket .stub{padding:24px}
+  .route{grid-template-columns:1fr;margin-top:40px;justify-items:start}
+  .leg{height:80px;width:100%;text-align:left;padding:28px 0 0 32px}
+  .leg::after,.leg.boat::after{top:8px;bottom:8px;right:auto;left:8px;border-top:0;border-left:3px solid var(--ink-3)}
+  .leg.boat::after{border-left:3px dashed var(--lamp)}
+  .wind{align-items:flex-start;padding:20px;gap:16px;margin-top:32px}
+  .end{padding-top:80px}
+  .end .btn{width:calc(100% - 40px)}
+  footer .logo{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.beam{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .beam,.glow{animation:none}
+  .beam.b{opacity:.5}
+}
 </style>
 </head>
 <body>
 
-<div class="hero" id="top">
-  <svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A red and white lighthouse on a rock at dusk, its lamp shining over the sea">
-    <defs>
-      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#0d1a2e"/><stop offset=".7" stop-color="#29476b"/><stop offset="1" stop-color="#7f8aa5"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4565"/><stop offset=".6" stop-color="#07101d"/></linearGradient>
-      <linearGradient id="bl" gradientUnits="userSpaceOnUse" x1="1056" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#FFF1CC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1CC" stop-opacity="0"/></linearGradient>
-      <radialGradient id="gl"><stop offset="0" stop-color="#FFF1CC" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1CC" stop-opacity="0"/></radialGradient>
-      <linearGradient id="shade" x1="0" x2="1"><stop offset=".45" stop-color="#06101f" stop-opacity="0"/><stop offset="1" stop-color="#06101f" stop-opacity=".55"/></linearGradient>
-    </defs>
-    <rect x="-600" y="-500" width="2700" height="1200" fill="url(#sk)"/>
-    <g fill="#fff" opacity=".7"><circle cx="220" cy="90" r="1.6"/><circle cx="610" cy="150" r="1.2"/><circle cx="720" cy="130" r="1.8"/><circle cx="1330" cy="130" r="1.4"/><circle cx="1220" cy="360" r="1.1"/><circle cx="930" cy="150" r="1"/></g>
-    <rect x="-600" y="690" width="2700" height="510" fill="url(#sea)"/>
-    <g stroke="#a9bbd3" stroke-width="2" stroke-linecap="round" opacity=".3"><path d="M80 716h90M300 742h150M620 726h70M760 780h120M100 812h70M560 776h120M1290 735h100M1340 830h90M900 800h200"/></g>
-    <g class="beam"><polygon points="1056,233 0,130 0,330 1056,249" fill="url(#bl)"/><polygon points="1056,234 1800,170 1800,320 1056,248" fill="#FFF1CC" opacity=".12"/></g>
-    <circle cx="1056" cy="241" r="110" fill="url(#gl)"/>
-    <path d="M790 748L852 690L910 702L968 652L1046 640L1150 648L1212 692L1268 686L1350 752Z" fill="#111b2a"/>
-    <path d="M968 652L1046 640L1010 696L910 702ZM1150 648L1212 692L1130 700Z" fill="#24344b"/>
-    <path d="M1108 590H1212V650H1108Z" fill="#c9cfda"/><path d="M1096 594L1160 552L1224 594Z" fill="#8f2b22"/>
-    <path d="M1134 606h18v22h-18zM1172 606h18v22h-18z" fill="#FFE3A0"/>
-    <path d="M1000 648L1024 278H1088L1112 648Z" fill="#eef0f4"/>
-    <path d="M1019.500 348H1092.500L1097.400 424H1014.600ZM1009.600 500H1102.400L1107.300 576H1004.700Z" fill="#B8372B"/>
-    <path d="M1000 648L1024 278H1088L1112 648Z" fill="url(#shade)"/>
-    <g fill="#FFE3A0"><rect x="1050" y="312" width="12" height="20" rx="6"/><rect x="1050" y="456" width="12" height="20" rx="6"/></g>
-    <path d="M1042 648v-34a14 14 0 0 1 28 0v34Z" fill="#1a2638"/>
-    <rect x="1008" y="266" width="96" height="12" rx="2" fill="#141f30"/>
-    <path d="M1012 266v-22M1030 266v-22M1082 266v-22M1100 266v-22M1010 244h92" stroke="#141f30" stroke-width="3" fill="none"/>
-    <rect x="1032" y="218" width="48" height="48" fill="#FFF1CC"/>
-    <path d="M1032 218v48M1048 218v48M1064 218v48M1080 218v48" stroke="#141f30" stroke-width="3"/>
-    <path d="M1026 220Q1056 176 1086 220Z" fill="#B8372B"/><path d="M1056 200v-22" stroke="#141f30" stroke-width="4"/>
-    <g class="boat" transform="translate(880 758)"><path d="M-52 0H56L40 20H-38Z" fill="#B8372B"/><path d="M-18 0v-24h34L26 0Z" fill="#e8ebf0"/><rect x="-10" y="-18" width="20" height="9" fill="#16273D"/><path d="M-64 26h50M20 30h60" stroke="#a9bbd3" stroke-width="2" opacity=".5"/></g>
+<div class="hero">
+  <svg class="sea" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="#E3A67F" stroke-linecap="round" fill="none">
+      <path d="M40 8h180M330 14h90M520 6h240M1180 10h200" opacity=".45" stroke-width="2"/>
+      <path d="M140 34h120M600 40h80M880 28h60M1300 46h100" opacity=".22" stroke-width="2"/>
+      <path d="M20 82h160M420 70h220M760 96h90M1240 108h170" opacity=".12" stroke-width="3"/>
+      <path d="M220 150h240M640 170h130M60 196h90" opacity=".08" stroke-width="3"/>
+    </g>
   </svg>
-  <header>
-    <a class="logo" href="#top">Skarv Light</a>
-    <nav aria-label="Main"><a href="#night">A night</a><a href="#rooms">Rooms</a><a href="#nights">Free nights</a><a href="#way">Getting there</a></nav>
-    <a class="btn" href="#nights">Book a night</a>
-  </header>
-  <div class="claim"><h1>Sleep under <em>a turning lamp.</em></h1></div>
-  <div class="next">
-    <a class="btn white" href="#nights">Choose your night</a>
-    <p><b>From €190 a night</b>The whole lighthouse, up to 4 people</p>
+
+  <svg class="tower" viewBox="0 0 600 760" aria-hidden="true">
+    <defs>
+      <linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#FFE3AE" stop-opacity="0"/><stop offset="1" stop-color="#FFE3AE" stop-opacity=".6"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#FFD184" stop-opacity=".9"/><stop offset=".25" stop-color="#FFC769" stop-opacity=".35"/><stop offset="1" stop-color="#FFC769" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tw" x1="0" x2="1"><stop offset="0" stop-color="#F2E3D3"/><stop offset=".35" stop-color="#D8CDC6"/><stop offset="1" stop-color="#4E5C6F"/></linearGradient>
+      <linearGradient id="rd" x1="0" x2="1"><stop offset="0" stop-color="#B4513F"/><stop offset="1" stop-color="#4A242A"/></linearGradient>
+    </defs>
+    <path class="beam" d="M300 150 L-1300 -10 L-1300 250 Z" fill="url(#bl)" transform="scale(1)"/>
+    <g class="beam b" style="opacity:0"><path d="M300 150 L-1300 -10 L-1300 250 Z" fill="url(#bl)"/></g>
+    <circle class="glow" cx="300" cy="150" r="150" fill="url(#halo)"/>
+    <!-- tower -->
+    <path d="M238 214H362L392 640H208Z" fill="url(#tw)"/>
+    <path d="M231.7 304H368.3L374.7 394H225.3Z M219 482H381L387.4 572H212.6Z" fill="url(#rd)"/>
+    <g fill="#FFD184"><rect x="288" y="250" width="17" height="30" rx="8.5"/><rect x="262" y="428" width="17" height="30" rx="8.5"/><rect x="304" y="522" width="17" height="30" rx="8.5" opacity=".9"/></g>
+    <path d="M280 640v-38a20 20 0 0 1 40 0v38Z" fill="#1A2533"/>
+    <!-- gallery and lantern -->
+    <rect x="218" y="202" width="164" height="14" rx="3" fill="#1B2736"/>
+    <rect x="256" y="116" width="88" height="86" fill="#FFD184"/>
+    <circle cx="300" cy="150" r="24" fill="#FFF6DE"/>
+    <path d="M256 116h88v86h-88ZM278 116v86M300 116v86M322 116v86" fill="none" stroke="#1B2736" stroke-width="4"/>
+    <path d="M222 202v-30h156v30M222 172h156M242 172v30M262 172v30M282 172v30M300 172v30M318 172v30M338 172v30M358 172v30" fill="none" stroke="#1B2736" stroke-width="3"/>
+    <path d="M246 116Q252 76 300 70Q348 76 354 116Z" fill="url(#rd)"/>
+    <path d="M300 70V44" stroke="#1B2736" stroke-width="5"/><circle cx="300" cy="64" r="8" fill="#1B2736"/>
+    <!-- house and skerry -->
+    <path d="M384 642v-58l52-34 52 34v58Z" fill="#2A3546"/><path d="M376 588l60-42 60 42" fill="none" stroke="#7A3A33" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="414" y="598" width="20" height="22" fill="#FFD184"/><rect x="446" y="598" width="20" height="22" fill="#FFD184"/>
+    <path d="M20 726Q60 700 118 694L160 656L214 634H420L492 640L530 674L580 690Q610 704 640 726Q480 762 320 752Q150 766 20 726Z" fill="#101B27"/>
+    <path d="M118 694L160 656L214 634H300L252 668L196 672Z" fill="#2B3C4E"/>
+    <path d="M420 634L492 640L530 674L470 662Z" fill="#22303F"/>
+  </svg>
+
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#"><i></i>Skarv Light</a>
+      <nav aria-label="Main">
+        <a href="#night">The night</a><a href="#rooms">Rooms</a><a href="#nights">Free nights</a><a href="#there">Getting there</a>
+      </nav>
+      <a class="btn line" href="#nights">Book a night</a>
+    </header>
+    <div class="claim">
+      <h1>A lighthouse to yourselves</h1>
+      <div class="actions">
+        <a class="btn" href="#nights">Choose your night</a>
+        <p>From €190 a night, up to four people</p>
+      </div>
+    </div>
   </div>
 </div>
 
 <main>
-<section class="pad wrap" id="night">
-  <div class="head"><h2>One night, <em>from boat to boat</em></h2></div>
-  <ol class="night">
-    <li><div class="t">14:00</div>
-      <svg viewBox="0 0 260 180" aria-hidden="true"><path d="M50 112H214L190 146H72Z" fill="#B8372B"/><path d="M96 112V70h60l20 42Z" fill="#fff"/><path d="M108 80h38v18h-38z" fill="#2d4668"/><path d="M18 158q14-9 28 0t28 0t28 0t28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#b9cbe2" stroke-width="2"/></svg>
-      <h3>The boat leaves</h3><p>From the quay in Ostervik. Twenty minutes over open water.</p></li>
-    <li><div class="t">112<small>steps</small></div>
-      <svg viewBox="0 0 260 180" aria-hidden="true"><path id="stairs" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="234" cy="18" r="9" fill="#FFF1CC"/></svg>
-      <h3>Up to the top</h3><p>A spiral stair climbs the whole tower. Pack a bag you can carry.</p></li>
-    <li><div class="t">18<small>sea miles</small></div>
-      <svg viewBox="0 0 260 180" aria-hidden="true"><g fill="none" stroke="#FFF1CC"><circle cx="130" cy="90" r="34" opacity=".8"/><circle cx="130" cy="90" r="58" opacity=".45"/><circle cx="130" cy="90" r="84" opacity=".22"/></g><path d="M130 90L255 45V97Z" fill="#FFF1CC" opacity=".5"/><circle cx="130" cy="90" r="12" fill="#FFF1CC"/></svg>
-      <h3>The lamp still turns</h3><p>It is a working light. Ships see it while you lie under it.</p></li>
-    <li><div class="t">09:30</div>
-      <svg viewBox="0 0 260 180" aria-hidden="true"><ellipse cx="110" cy="86" rx="32" ry="20" fill="#c4863f"/><ellipse cx="154" cy="82" rx="26" ry="25" fill="#e2a95a"/><path d="M68 90h124l-12 68H80Z" fill="#d9b98a"/><path d="M90 90C96 10 164 10 170 90" fill="none" stroke="#d9b98a" stroke-width="7"/><path d="M74 110h112M78 132h104" stroke="#a8885d" stroke-width="3"/></svg>
-      <h3>Breakfast comes by boat</h3><p>It reaches the rock at half past nine, with the sea at your door.</p></li>
+<section class="night wrap" id="night">
+  <h2>Out at two, home after breakfast</h2>
+  <div class="sky" aria-hidden="true">
+    <svg viewBox="0 0 1328 240" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 196H1328V240H0Z" fill="#0B151F" opacity=".72"/>
+      <g fill="#fff"><circle cx="640" cy="42" r="2"/><circle cx="712" cy="92" r="1.5"/><circle cx="792" cy="30" r="1.5"/><circle cx="890" cy="70" r="2"/><circle cx="962" cy="36" r="1.5"/><circle cx="585" cy="110" r="1.5"/><circle cx="930" cy="128" r="1.2"/></g>
+      <circle cx="120" cy="80" r="26" fill="#FFF4D6"/>
+      <circle cx="1230" cy="196" r="34" fill="#FFE0A8"/><rect x="1180" y="196" width="100" height="44" fill="#1A2430"/>
+      <!-- boat out -->
+      <g transform="translate(200 196)" fill="#0B151F"><path d="M-38-12H40L28 4H-28Z"/><path d="M-12-12v-20h24v20Z"/></g>
+      <!-- tower at night -->
+      <path d="M840 112L520 82V142Z" fill="#FFE3AE" opacity=".22"/><path d="M840 112L1180 82V142Z" fill="#FFE3AE" opacity=".22"/>
+      <path d="M826 122H854L864 196H816Z" fill="#E9DDD2"/><rect x="829" y="100" width="22" height="22" fill="#FFD184"/><path d="M825 101Q840 80 855 101Z" fill="#9C4638"/>
+      <path d="M760 198Q800 180 840 190Q890 178 930 198Z" fill="#0B151F"/>
+      <!-- boat with breakfast -->
+      <g transform="translate(1080 196)" fill="#0B151F"><path d="M-38-12H40L28 4H-28Z"/><path d="M-12-12v-20h24v20Z"/></g>
+    </svg>
+  </div>
+  <ol class="moments">
+    <li><b>14:00</b><h3>The boat leaves</h3><p>From Ostervik harbour. Twenty minutes later you are on the rock.</p></li>
+    <li><b>112<small>steps</small></b><h3>Up to the top</h3><p>Past the kitchen and both bedrooms, out onto the gallery.</p></li>
+    <li><b>18<small>sea miles</small></b><h3>The lamp still turns</h3><p>After dark it goes round above you, as it always has.</p></li>
+    <li><b>09:30</b><h3>Breakfast by boat</h3><p>It comes across the water to your door.</p></li>
   </ol>
 </section>
 
-<section class="pad wrap rooms" id="rooms">
-  <div class="tower">
-    <svg viewBox="0 0 440 640" role="img" aria-label="Cutaway of the tower: gallery and lamp at the top, two bedrooms, kitchen at the foot">
-      <path d="M94 604L132 150H308L346 604Z" fill="#101820"/>
-      <g class="floor" data-f="0"><path d="M108 40h224v118H108z" fill="transparent"/><path class="room" d="M180 58h80v92h-80Z"/><path d="M180 58v92M207 58v92M233 58v92M260 58v92" stroke="#101820" stroke-width="4"/><path d="M168 60Q220 -8 272 60Z" fill="#B8372B"/><path d="M116 116h208M124 150v-34M152 150v-34M288 150v-34M316 150v-34" stroke="#101820" stroke-width="5"/><path d="M108 146h224v12H108z" fill="#101820"/></g>
-      <g class="floor" data-f="1"><path class="room" d="M143 172H297L304 260H136Z"/><path d="M158 254v-36M158 242h98v12M166 234h24" fill="none" stroke="#101820" stroke-width="7"/><rect x="262" y="190" width="14" height="24" rx="7" fill="#101820"/></g>
-      <g class="floor" data-f="2"><path class="room" d="M135 274H305L312 386H128Z"/><path d="M150 380v-46M150 366h106v14M158 357h28" fill="none" stroke="#101820" stroke-width="7"/><rect x="270" y="300" width="14" height="24" rx="7" fill="#101820"/></g>
-      <g class="floor on" data-f="3"><path class="room" d="M126 400H314L327 590H113Z"/><path d="M146 532h90M160 532v58M222 532v58M258 590v-66h52v66M270 542h28M191 400v56" fill="none" stroke="#101820" stroke-width="6"/><path d="M168 480q23-38 46 0ZM268 500h30v24h-30z" fill="#101820"/></g>
-      <path d="M40 630L90 596H356L404 630Z" fill="#5C6673"/>
-    </svg>
-  </div>
+<section class="rooms wrap" id="rooms">
   <div>
-    <h2>Four floors <em>that are yours</em></h2>
-    <ul class="list">
-      <li><button data-f="0" aria-pressed="false"><h3>The gallery <span>Top, around the lamp</span></h3><p>Step outside and walk the full circle. Sea on every side, the beam above your head.</p></button></li>
-      <li><button data-f="1" aria-pressed="false"><h3>Upper bedroom <span>2 people</span></h3><p>The closest bed to the lamp, with a window to the open sea.</p></button></li>
-      <li><button data-f="2" aria-pressed="false"><h3>Lower bedroom <span>2 people</span></h3><p>Thick walls and a window towards the lights of Ostervik.</p></button></li>
-      <li><button data-f="3" aria-pressed="true"><h3>Kitchen <span>At the foot</span></h3><p>A table and a stove. Bring your dinner; breakfast comes to you.</p></button></li>
-    </ul>
+    <h2>The whole tower is yours</h2>
+    <div class="list">
+      <button type="button" data-room="gallery" aria-pressed="true"><strong>The gallery</strong><span>A walk all the way round the lamp, with open sea on every side.</span></button>
+      <button type="button" data-room="beds" aria-pressed="false"><strong>Two bedrooms</strong><span>Room for four people, two in each.</span></button>
+      <button type="button" data-room="kitchen" aria-pressed="false"><strong>The kitchen</strong><span>At the foot of the stairs. Cook, eat and stay up late.</span></button>
+    </div>
   </div>
+  <svg class="cut" viewBox="0 0 520 720" role="img" aria-label="Cut-away of the tower: kitchen at the bottom, two bedrooms above it, the gallery around the lamp at the top">
+    <!-- gallery -->
+    <g class="floor on" data-room="gallery">
+      <path class="wall" d="M206 62h108v92H206Z"/>
+      <g class="art" fill="none" stroke="currentColor" stroke-width="4"><circle cx="260" cy="108" r="22"/><path d="M260 70v12M260 134v14M224 108h10M286 108h10M235 83l8 8M277 125l8 8M285 83l-8 8M243 125l-8 8"/></g>
+      <path d="M196 64Q206 18 260 14Q314 18 324 64Z" fill="#A4483A"/>
+      <path d="M150 154v-38h220v38M150 116h56M314 116h56M178 116v38M342 116v38" fill="none" stroke="#C2C9CF" stroke-width="4"/>
+      <rect x="140" y="154" width="240" height="14" rx="4" fill="#C2C9CF"/>
+    </g>
+    <path d="M165 168H355L418 690H102Z" fill="#E6DCD2"/>
+    <!-- bedrooms -->
+    <g class="floor" data-room="beds">
+      <path class="wall" d="M180 182H340L352 282H168Z"/>
+      <path class="wall" d="M165 302H355L368 408H152Z"/>
+      <g class="art" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+        <path d="M196 278v-52M196 258h120v20M196 244h120v14M206 244v-10h30v10"/><circle cx="298" cy="212" r="12"/>
+        <path d="M324 404v-52M324 384H204v20M324 370H204v14M314 370v-10h-30v10"/><path d="M212 326h28v22h-28zM226 326v22"/>
+      </g>
+    </g>
+    <!-- stair landing -->
+    <g fill="none" stroke="#7F92A3" stroke-width="5"><path d="M148 520h24v-12h24v-12h24v-12h24v-12h24v-12h24v-12h24v-12h24v-12h24"/></g>
+    <!-- kitchen -->
+    <g class="floor" data-room="kitchen">
+      <path class="wall" d="M134 540H386L404 672H116Z"/>
+      <g class="art" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+        <path d="M146 668v-56h70v56M146 630h70M160 612v-14h38v14M179 598v-10M162 648h38"/>
+        <path d="M250 624h104M266 624v44M338 624v44M236 668v-34h18v34M354 634v34M354 634h16v-30M302 540v30M284 588q2-18 18-18t18 18Z"/>
+      </g>
+    </g>
+    <path d="M60 720Q96 682 150 690H390Q450 678 486 720Z" fill="#2B3C4E"/>
+  </svg>
 </section>
 
-<section class="pad wrap" id="nights">
-  <div class="head"><h2>The next <em>free nights</em></h2><p class="fig">January 2027 · price per night, whole lighthouse</p></div>
-  <div class="book">
-    <fieldset id="rows" aria-label="Choose a night"></fieldset>
-    <div class="ticket" aria-live="polite">
-      <div class="top"><p>Your night</p><p class="date" id="tDate"></p></div>
-      <dl>
-        <div><dt>Boat out from Ostervik</dt><dd id="tOut"></dd></div>
-        <div><dt>Breakfast by boat</dt><dd id="tBack"></dd></div>
-        <div><dt>Guests</dt><dd>Up to 4</dd></div>
-        <div><dt>Total</dt><dd id="tSum"></dd></div>
-      </dl>
-      <div class="tear"></div>
-      <div class="foot"><button class="btn" id="bookBtn"></button></div>
+<section class="book" id="nights">
+  <div class="wrap">
+    <h2>The next free nights</h2>
+    <div class="grid">
+      <fieldset>
+        <legend>Choose a night</legend>
+        <label class="date"><input type="radio" name="night" value="0" checked><span class="d">8</span><span class="w">Friday<span>January 2027</span></span><span class="p">€240</span></label>
+        <label class="date"><input type="radio" name="night" value="1"><span class="d">12</span><span class="w">Tuesday<span>January 2027</span></span><span class="p">€190</span></label>
+        <label class="date"><input type="radio" name="night" value="2"><span class="d">13</span><span class="w">Wednesday<span>January 2027</span></span><span class="p">€190</span></label>
+        <label class="date"><input type="radio" name="night" value="3"><span class="d">24</span><span class="w">Sunday<span>January 2027</span></span><span class="p">€210</span></label>
+      </fieldset>
+      <div class="ticket" aria-live="polite">
+        <div class="top">
+          <p class="tdate" id="tdate">Friday<br>8 January</p>
+          <dl>
+            <dt>Boat from Ostervik</dt><dd>14:00</dd>
+            <dt>Breakfast by boat</dt><dd id="tnext">Saturday 09:30</dd>
+            <dt>The whole lighthouse</dt><dd>up to 4 people</dd>
+          </dl>
+        </div>
+        <div class="tear"><i></i></div>
+        <div class="stub">
+          <p class="total">One night <b id="tprice">€240</b></p>
+          <button class="btn" type="button" data-book>Book 8 January · €240</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="pad">
-  <blockquote>
-    <p>“At one in the morning we went up in our socks and watched the beam go round. Nobody said a word for ages.”</p>
-    <footer>Jonna Reiter · stayed in October</footer>
-  </blockquote>
+<section class="quote wrap">
+  <figure>
+    <blockquote>“We went up after dinner to look at the lamp for a minute. We stayed on the gallery until one, counting ships.”</blockquote>
+    <figcaption><b>Jonna Reiter</b>, stayed in October</figcaption>
+  </figure>
 </section>
 
-<section class="pad wrap" id="way">
-  <div class="head"><h2>A train, then <em>twenty minutes of sea</em></h2></div>
-  <div class="way">
-    <div class="route">
-      <div class="stop">Home</div><div class="leg">By train<i></i></div>
-      <div class="stop">Ostervik</div><div class="leg sea">20 minutes by boat<i></i></div>
-      <div class="stop">Skarv Light</div>
-    </div>
-    <div class="wind">
-      <h3>No boat above wind force 7</h3>
-      <ol class="scale" start="0" aria-label="Wind force 0 to 12"><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li></ol>
-      <p class="key"><span>0 to 7: the boat goes</span><span>8 and up: the boat stays in harbour</span></p>
-    </div>
+<section class="wrap" id="there">
+  <h2>Train, then boat</h2>
+  <div class="route">
+    <p class="stop">Home<span>Where your train starts</span></p>
+    <div class="leg">by train</div>
+    <p class="stop">Ostervik<span>Boat leaves 14:00</span></p>
+    <div class="leg boat">20 minutes by boat</div>
+    <p class="stop">Skarv Light<span>112 steps to the top</span></p>
   </div>
-</section>
-
-<section class="end">
-  <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#16273D"/><path d="M48 36L2 26v28L48 42Z" fill="#FFF1CC" opacity=".55"/><path d="M38 80l4-38h12l4 38Z" fill="#fff"/><path d="M40.500 55h15l1 11h-17Z" fill="#B8372B"/><path d="M43 33h10v10H43z" fill="#FFF1CC"/><path d="M41 34q7-12 14 0Z" fill="#B8372B"/></svg>
-  <h2>The lamp is on. <em>Come and stay.</em></h2>
-  <a class="btn" href="#nights">Choose your night</a>
+  <div class="wind">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#F6F3EC" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 20h26a7 7 0 1 0-7-7M6 30h38a7 7 0 1 1-7 7M6 40h16"/></svg>
+    <div><b>No boat above wind force 7</b><p>The sea decides. Check the forecast before you set off for Ostervik.</p></div>
+  </div>
 </section>
 </main>
 
-<footer class="site"><strong>Skarv Light</strong><a href="#night">A night</a><a href="#rooms">Rooms</a><a href="#nights">Free nights</a><a href="#way">Getting there</a><span>Boats from Ostervik · © 2026</span></footer>
+<section class="end">
+  <div class="wrap">
+    <h2 id="endh">The lamp is lit on Friday 8 January</h2>
+    <button class="btn" type="button" data-book>Book 8 January · €240</button>
+  </div>
+  <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M720 66L260 20V112Z M720 66L1180 20V112Z" fill="#FFE3AE" opacity=".2"/>
+    <path d="M702 80H738L750 170H690Z" fill="#E9DDD2"/><rect x="706" y="52" width="28" height="28" fill="#FFD184"/><path d="M702 53Q720 26 738 53Z" fill="#9C4638"/><rect x="696" y="78" width="48" height="5" fill="#1B2736"/>
+    <path d="M0 170H1440V200H0Z" fill="#08111B"/><path d="M590 172Q650 148 720 164Q800 146 860 172Z" fill="#08111B"/>
+  </svg>
+</section>
 
-<dialog id="dlg" aria-labelledby="dTitle">
-  <button class="close" aria-label="Close">×</button>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><i></i>Skarv Light</a>
+    <a href="#night">The night</a><a href="#rooms">Rooms</a><a href="#nights">Free nights</a><a href="#there">Getting there</a>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
   <form id="form">
-    <h3 id="dTitle"></h3><p id="dSub"></p>
-    <label>Name<input name="name" autocomplete="name" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required></label>
-    <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <h3 id="dtitle"></h3>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>How many of you<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
     <button class="btn" id="send"></button>
+    <button class="close" type="button">Close</button>
   </form>
-  <div id="done" hidden><h3>Not sent yet</h3><p id="doneText"></p></div>
+  <div id="done" hidden>
+    <h3 id="donet" tabindex="-1"></h3>
+    <p style="margin-top:16px">This preview is not connected to a booking system yet, so nothing was sent and the night is not reserved.</p>
+    <button class="btn" type="button" id="ok">Close</button>
+  </div>
 </dialog>
 
 <script>
-const N=[["Friday",8,"Saturday",240],["Tuesday",12,"Wednesday",190],["Wednesday",13,"Thursday",190],["Sunday",24,"Monday",210]];
-const $=id=>document.getElementById(id);
-$("rows").innerHTML=N.map((n,i)=>`<label class="night-row"><input type="radio" name="n" value="${i}" ${i?"":"checked"}><span class="d">${n[1]}</span><span><span class="w">${n[0]}</span><span class="m">January</span></span><span class="pr">€${n[3]}</span></label>`).join("");
-let cur=N[0];
-function pick(i){cur=N[i];const [w,d,next,p]=cur;
-  $("tDate").textContent=`${w} ${d} January`;$("tOut").textContent=`${w.slice(0,3)} ${d}, 14:00`;
-  $("tBack").textContent=`${next.slice(0,3)} ${d+1}, 09:30`;$("tSum").textContent=`€${p}`;
-  $("bookBtn").textContent=`Book ${w.slice(0,3)} ${d} January · €${p}`;}
-$("rows").addEventListener("change",e=>pick(+e.target.value));pick(0);
-const dlg=$("dlg");
-$("bookBtn").onclick=()=>{$("form").hidden=false;$("done").hidden=true;$("dTitle").textContent=`${cur[0]} ${cur[1]} January`;$("dSub").textContent=`One night · €${cur[3]} · boat at 14:00`;$("send").textContent=`Request this night · €${cur[3]}`;dlg.showModal()};
-dlg.querySelector(".close").onclick=()=>dlg.close();
-$("form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-  $("doneText").textContent=`${f.get("name")}, this preview has no booking service connected. Your choice: ${cur[0]} ${cur[1]} January, guests: ${f.get("guests")}, €${cur[3]}.`;
-  $("form").hidden=true;$("done").hidden=false};
-function floor(f){document.querySelectorAll(".floor").forEach(g=>g.classList.toggle("on",g.dataset.f===f));document.querySelectorAll(".list button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f))}
-document.querySelectorAll(".floor,.list button").forEach(el=>el.addEventListener("click",()=>floor(el.dataset.f)));
-$("stairs").setAttribute("d","M24 172"+"h15v-11".repeat(14));
-const mq=matchMedia("(max-width:700px)"),frame=()=>$("scene").setAttribute("viewBox",mq.matches?"776 -270 560 1250":"0 0 1440 900");
-mq.addEventListener("change",frame);frame();
+const nights=[["Friday","8 January","€240","Saturday"],["Tuesday","12 January","€190","Wednesday"],["Wednesday","13 January","€190","Thursday"],["Sunday","24 January","€210","Monday"]];
+let cur=nights[0];
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+function pick(i){
+  const [day,date,price,next]=cur=nights[i];
+  $('#tdate').innerHTML=day+'<br>'+date;
+  $('#tnext').textContent=next+' 09:30';
+  $('#tprice').textContent=price;
+  $$('[data-book]').forEach(b=>b.textContent=`Book ${date} · ${price}`);
+  $('#endh').textContent=`The lamp is lit on ${day} ${date}`;
+}
+$$('[name=night]').forEach(r=>r.addEventListener('change',()=>pick(+r.value)));
+pick(+($('[name=night]:checked')||{value:0}).value);
+function room(k){
+  $$('.floor').forEach(f=>f.classList.toggle('on',f.dataset.room===k));
+  $$('.list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.room===k));
+}
+$$('[data-room]').forEach(el=>el.addEventListener('click',()=>room(el.dataset.room)));
+const dlg=$('#dlg');
+$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{
+  $('#form').hidden=false;$('#done').hidden=true;
+  $('#dtitle').textContent=cur[0]+' '+cur[1];
+  $('#send').textContent='Request this night · '+cur[2];
+  dlg.showModal();
+}));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('#form').hidden=true;$('#done').hidden=false;
+  $('#donet').textContent='Not booked yet';$('#donet').focus();
+});
+$('.close').onclick=$('#ok').onclick=()=>dlg.close();
 </script>
 </body>
 </html>
