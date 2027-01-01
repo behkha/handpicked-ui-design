@@ -18,7 +18,7 @@ Ask what the person came to do. The answer picks the structure; the product cate
 
 | They came to | Structure | The loud thing |
 |---|---|---|
-| see how things stand | overview: one lead block, a list of what needs them, the rest small | a chart, a figure or the subject itself |
+| see how things stand | overview: one lead block, a list of what needs them, the rest small | a figure or the subject itself, on desktop also a chart |
 | look at one thing closely: a patient, a building, a machine | the subject in the open, details in cards around it | the subject |
 | find something in a place | a map or model with floating controls | the map |
 | work through cases | queue, case, decision in three columns | the case |

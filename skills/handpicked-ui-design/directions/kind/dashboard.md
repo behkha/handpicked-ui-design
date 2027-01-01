@@ -18,7 +18,8 @@ Compared with other phone apps, and on a wide screen mostly with websites and sh
 
 - **A large figure is in view** (89 % against 40 %). It is the loudest thing where the dashboard is about
   money (65 %) and seldom elsewhere
-  (19 %): there a chart, the subject's picture or one card leads.
+  (19 %): there the subject's picture or one card leads, on desktop also a chart
+  (26 %).
 - **Medium density,** above all on a wide screen (74 % against 38 %): three to five blocks on a phone, five to eight on desktop
   (D).
 - **One switch** for the period or the view (61 % against 29 %), beside what it changes.

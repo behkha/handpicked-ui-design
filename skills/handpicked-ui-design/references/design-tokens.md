@@ -145,12 +145,11 @@ blue, violet and red that reach 4.5 : 1. The references often put white on orang
 
 ## Light, gradients, glass
 
-About half of the references put a light or a wash behind the content (landing pages 60 %, phones
+About half of the references put a light, a wash or a texture behind the content (landing pages 60 %, phones
 45 %, desktop 41 %).
 
-- One light source, behind or beside the loud thing, in the accent or the product's colour. Further down the page it is the same
-  light, never a second one. It says
-  something: heat, charge, progress, the product's own glow.
+- One light to a view (core rule 14), in the accent or the product's colour. It says something: heat, charge, progress, the
+  product's own glow.
 - A gradient belongs in a block that holds the key figure, in a picture or in the page ground. Not in text (only a title in the
   [futuristic](../directions/style/futuristic.md) style may take the light), not in every button.
 - Glass needs something behind it: a photo, a wash, scrolling content. Keep text on it at 4.5 : 1 against the
@@ -189,7 +188,8 @@ inside a block or on the ground, on one line at 24 (D). So the shared left line 
 | Data marks | half their width, or 4 | the same |
 | Buttons, chips, search, status, discs | full | full, or 12 with a rectangular family |
 
-- **Nested corners:** inner radius = outer radius − the gap between them, never below 4.
+- **Nested corners:** a shape set into another with a thin rim takes the outer radius − that rim, never below 4. A tile in the
+  padding of a block has its own radius from the table.
   `border-radius: calc(var(--r-block) - var(--rim));`
 - **One family per product** (the style picks it). Full pills with round blocks, or rounded rectangles for everything (radius 12
   to 16 on controls), or square for everything. The second family exists in the references for finance, AI

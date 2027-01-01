@@ -14,7 +14,7 @@ default shape with `--r-full: 12px` for its buttons (12.5 in the median).
   corner (66 % against 17 %) and fades within one block's width.
 - **Cards almost vanish:** one small step lighter, a hairline at 8 to 14 % white, brighter on the side of the light. Or they are
   **lit from the rim:** the light runs along the edge and leaves a black core that carries the text, one hue per card (W, 3
-  designers).
+  designers; that bends core rule 14).
 - **Panels let a little through** (71 % against 26 % use glass in places): bars and floating parts, not
   every card.
 - **The accent commits** (68 % against 32 %), with near-black text; black or white seldom

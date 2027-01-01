@@ -86,7 +86,7 @@ One brief, built five times. What changed is where it runs and how it should loo
 <details>
 <summary><b>What it has learned so far</b></summary>
 
-One person picked 230 designs by 143 designers: 213 interfaces, five identity boards and twelve single parts such as a card or a widget. Each was analysed and coded, and every designer had one vote. Some of the findings of version 4.1.0, by share of the designers:
+One person picked 230 designs by 143 designers: 213 interfaces, five identity boards and twelve single parts such as a card or a widget. Each was analysed and coded, and every designer had one vote. Some of the findings of version 5.0.0, by share of the designers:
 
 - **95 %** let one thing lead each view: a figure, a chart, a picture or a sentence. Probably a little less, because the coding had no way to say "not visible" here.
 - **88 %** use no clear shadow. Most part blocks by a step in tone instead.

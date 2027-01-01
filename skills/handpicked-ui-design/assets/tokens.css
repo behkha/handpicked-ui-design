@@ -17,7 +17,9 @@
    (obs) = median or cluster of the references. (def) = recommended default, check it on the real product.
    Text colours reach 4.5:1 on --ground, --block and --inset; --field-line and --data-quiet reach 3:1 on --block. */
 
-:root, [data-ground="neutral"] {
+/* A light section inside anything dark starts from here too and brings all it needs; on a light page it keeps what the page has */
+:root, [data-ground="neutral"],
+:where([data-ground="dark"], [data-ground="ink"], [data-ground="air-dark"], [data-ground="accent"]) :is([data-ground="warm"], [data-ground="cool"], [data-ground="air"]) {
   color-scheme: light;
 
   /* Ground and blocks (obs: 72 % of light references avoid a pure white page) */
@@ -269,13 +271,13 @@
 [data-ground="dark"][data-accent="blue"]   { --accent: #5B8CFF; --on-accent: #0B0B0C; }
 [data-ground="dark"][data-accent="violet"] { --accent: #9C86FF; --on-accent: #0B0B0C; }
 [data-ground="dark"][data-accent="red"]    { --accent: #FF5A4D; --on-accent: #0B0B0C; }
-/* and on a light block inside a dark page or inside the accent the dark one */
-[data-ground="dark"] [data-ground="neutral"], [data-ground="air-dark"] [data-ground="neutral"], [data-ground="accent"] :is([data-ground="neutral"], [data-ground="warm"], [data-ground="cool"]) { --accent-ink: color-mix(in oklab, var(--accent) 48%, #000000); }
+/* and on a light block or section inside anything dark, or inside the accent, the dark one */
+:is([data-ground="dark"], [data-ground="ink"], [data-ground="air-dark"], [data-ground="accent"]) :is([data-ground="neutral"], [data-ground="warm"], [data-ground="cool"], [data-ground="air"]) { --accent-ink: color-mix(in oklab, var(--accent) 48%, #000000); }
 
 /* ---- Small rules the tokens rely on ---- */
 
 body { margin: 0; font-family: var(--font, inherit); }   /* without --font a font set on <html> stays */
-body, [data-size]:not(:root) { font-size: var(--text-body); }   /* never on the root: it would stretch every rem of the page */
+body, [data-size]:where(:not(:root)) { font-size: var(--text-body); }   /* never on the root: it would stretch every rem of the page */
 body, [data-size], [lang] { line-height: var(--lead-body); }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

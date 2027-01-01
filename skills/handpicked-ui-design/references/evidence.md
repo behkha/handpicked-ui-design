@@ -17,7 +17,7 @@ it to build a screen.
 230 analysed references from 143 designers, picked by one person: 213
 interfaces, 5 identity boards and 12 single parts (a card, a widget, a bar, a carousel). Boards and parts are kept for
 their ideas and count in no share, because they cannot show a page. The analyses are not published: they describe other
-people's work, and several of their single rules contradict this skill. This is version 4.1.0. 
+people's work, and several of their single rules contradict this skill. This is version 5.0.0. 
 
 - **Every designer counts once.** A share is the mean of the designers' own shares, so nobody's house style wins by volume. A product that
   came twice in the same design is one voice.

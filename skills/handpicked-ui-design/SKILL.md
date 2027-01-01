@@ -3,7 +3,7 @@ name: handpicked-ui-design
 description: Open this first whenever the result is something people see on a screen - a page, dashboard, overview, settings, form, table, component or app, in HTML, CSS, React, Vue, SwiftUI, Compose or anything else - before the first line is written, however small the request. A request that lists what to show still leaves open how it looks, and this decides it - what comes first, layout, type, colour, spacing and tokens, as buildable rules learned from 213 hand-picked interfaces, with separate directions for 15 kinds of product, 7 platforms and 15 styles. Use it too for "make it look better", "this looks generic" and design reviews. Load it as well when another skill does a part of the work, such as dataviz for the charts of a dashboard or frontend-design for the process. Not for work without an interface.
 license: MIT
 metadata:
-  version: "4.1.0"
+  version: "5.0.0"
 ---
 
 # Handpicked
@@ -194,18 +194,19 @@ those options. It does not replace the approval.
 
 1. **One thing dominates** (S 95 %). It need not be a number. A large figure is in view on
    74 % of the desktop and 64 % of the phone screens, but it is the loudest
-   thing on only 20 % and 33 %. A chart, the subject's picture or the
-   case leads as often. The median jump from the largest type to body size is 2.9 : 1 on phones, 3.4 : 1 on desktop and
-   5 : 1 on landing pages, and more where type is the loud thing. Most generic screens fail here: four things at the same
-   medium size.
+   thing on only 20 % and 33 %. Otherwise the subject's picture leads there, or
+   one card; a chart does so on desktop (17 %), on phones at most on a screen of statistics (W). The
+   median jump from the largest type to body size is 2.9 : 1 on phones, 3.4 : 1 on
+   desktop and 6 : 1 on landing pages, and more where type is the loud thing. Most generic screens
+   fail here: four things at the same medium size.
 2. **Size makes the hierarchy, weight stays quiet** (C 54 %: desktop 70 %,
    phones and landing pages about half; large figures S 63 %). Where the counts are even, this decides: **loud only when it fits.** Large figures and headlines in regular to medium (400–500). Block titles 500–600.
    Bold only as the voice of a sporty, playful or poster-like product, and then for the loud thing alone.
-3. **Black commits, colour means.** On light ground the button that changes something is near-black
-   (C 73 %). The accent marks the choice, the data, the status or the AI. On near-black ground it
-   turns around: the accent commits (C 58 %); without an accent white does (D). On photos
-   and colour, commit in solid black or white (C: three of four buttons that stand on one,
-   60 % of such pages). Two exceptions: a shop may colour the buy button on light ground, and
+3. **Black commits, colour means.** On light ground the button that changes something has no colour
+   (C 73 %; 53 % of all are dark): make it near-black. The accent marks the choice, the
+   data, the status or the AI. On near-black ground it turns around: the accent commits (C 58 %);
+   without an accent white does (D). On a photo or a colour the button has no colour either
+   (C 72 %): solid black or white. Two exceptions: a shop may colour the buy button on light ground, and
    a dark landing page commits in white (D: the few there are split), so that the accent belongs to the scene. Actions
    repeated in rows stay quiet, white or outlined.
 4. **One accent, two or three jobs** (S 79 % have one at most). If it marks gain, selection, links
@@ -217,9 +218,10 @@ those options. It does not replace the approval.
    chosen segment or a floating bar. Drawn or photographed objects keep their own light and shadow (D).
 6. **Tight outside, roomy inside** (S 66 %). Padding is 1.25 to 2 × the gap between blocks:
    16 against 12 on phones, 24 against 14 on desktop. Parts of one object sit 4 apart. Generic layouts do the opposite.
-7. **Round by size, nest by rule** (C 79 %; shops and the technical style go their own way). Blocks
-   24, inner tiles 16, small parts 12 to 8, controls full. An inner shape takes the outer radius minus the gap, with the
-   same gap on all sides.
+7. **Round by size, nest by rule.** Blocks 24 (C 79 % have 16 or more; shops and the technical style
+   go their own way), inner tiles 16, small parts 12 to 8, controls full. A shape set into another, such as a disc in a
+   pill, keeps the same thin rim on all sides (C: phones 81 %, desktop 81 %, landing
+   pages 54 %) and takes the outer radius minus that rim.
 8. **Off-white, not white** (S 72 % of light grounds), and tint greys towards the ground.
 9. **Pictures and interface share one palette** (S 85 %). Take the colours from the picture, or choose
    and grade pictures to match.
@@ -237,8 +239,9 @@ those options. It does not replace the approval.
     pages (43 % start left) and on a photo or strong colour
     (39 %). Text that explains stays left.
 13. **Outline icons** of one weight (S 62 %), 20–22 (24 on Android), in a plain disc when they can be pressed.
-14. **One light, if any** (O). A glow or wash lies behind the loud thing and means something (heat, status, the product's
-    own light). Never spread several over a page.
+14. **One light to a view, if any** (O). A glow or wash lies behind or beside the loud thing and means something (heat,
+    status, the product's own light). Further down the page the same light may return (W, 6 designers),
+    never one of another colour.
 
 ## Signature moves: choose one or two
 

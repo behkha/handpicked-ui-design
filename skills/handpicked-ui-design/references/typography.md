@@ -68,8 +68,8 @@ may have a single weight), and the languages of the product.
 ## Figures
 
 A large figure stands on 74 % of desktop and 64 % of phone screens. It is the
-loudest thing on fewer: 20 % and 33 %. Where a chart, a picture or the
-case leads, the figure takes the title size.
+loudest thing on fewer: 20 % and 33 %. Where a picture, a card or a
+chart leads, the figure takes the title size.
 
 - Weight 400 to 500, tight, proportional digits (D). Finance keeps large figures quiet in 69 %.
 - Tabular digits (`.num`) are for columns, and for a loud figure only while it counts up (`.figure.counting`).
