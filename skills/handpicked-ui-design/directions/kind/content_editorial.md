@@ -7,13 +7,13 @@ with it, most often first: soft (5), bold_graphic (3), cinematic (3), editorial 
 
 ## What sets it apart
 
-- **Solid labels** on covers (83 % against 19 %): length, level, "New".
+- **Solid labels** on covers (83 % against 18 %): length, level, "New".
 
 Leads, not proven:
 
 - **A photo is the loud thing** in 40 %.
 - **How far you are** (80 % show progress): a page count, a bar, a streak.
-- Pieces lie in a wall with narrow joints (30 %), or one large cover leads and
+- Pieces lie in a wall (30 %), or one large cover leads and
   its neighbours peek in.
 
 ## Build: two states

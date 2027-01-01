@@ -41,7 +41,7 @@ Ask what the person came to do. The answer picks the structure; the product cate
 
 ## Maps and models (Canvas)
 
-Evidence: 11 references by 10 designers: travel, cycling, a clinic, a ship, a shop, a music
+Evidence: 12 references by 11 designers: travel, cycling, a clinic, a ship, a shop, a music
 player, two games.
 
 - The map or model fills the view, reduced to two or three pale tones, so that pins, route and photos carry the colour.
@@ -89,7 +89,7 @@ Built from the few fields the references show (D).
 
 ## More than one platform
 
-Only seventeen references show the same product at more than one width, so this is a default (D). The rule behind it is a house rule: do not scale
+Only 19 references show the same product at more than one width, so this is a default (D). The rule behind it is a house rule: do not scale
 one design to another size (B). **For each platform ask again what the loud thing is.**
 
 What stays the same everywhere: the loud thing's meaning, ground, accent and its jobs, type family, names, the shape of the
@@ -106,7 +106,7 @@ see its file under `directions/platform/`. Design the one that carries the main 
 | table | rows with picture, name, one fact, value; everything else and the action by opening the row |
 | three columns | one column at a time: queue, then case, then a sheet for the decision |
 | hero with text beside the object | line, action, object cropped by the lower edge; or object above, half out of view |
-| stepped lines | all lines at the left edge, sized so that the longest word fills the column |
+| stepped lines | all lines at the left edge, sized so that the longest word fills the column, between 44 and 64 |
 | hover | always visible, or one tap |
 | button that finishes the task | full width at the foot, in place of the dock |
 | button that creates something | the disc beside the dock |
@@ -115,7 +115,7 @@ see its file under `directions/platform/`. Design the one that carries the main 
   one around 600 px is usually enough.
 - Between 600 and 900 keep the desktop order with the sidebar as a rail or a dock.
 - Above 1600 let margins grow. Text columns stay under 65 characters.
-- Targets are 44 or more on touch, with 8 between neighbours.
+- Targets are 44 or more on touch, with 8 between neighbours, about 12 on iOS.
 
 ## Right-to-left
 

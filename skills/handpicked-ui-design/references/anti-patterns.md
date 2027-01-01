@@ -4,9 +4,10 @@ Use this for reviews and whenever a screen looks like anyone's. Each entry has i
 where it comes from:
 
 - **T** seen in test builds of four screens made without this skill
-- **R** rare or absent in the 189 interfaces of the collection
+- **R** rare or absent in the 213 interfaces of the collection
 - **F** present in the references, but flagged as a weakness there; do not copy it
 - **B** a house rule
+- **D** a default of this skill; the references do it too
 
 - [The generic look](#the-generic-look)
 - [Hierarchy](#hierarchy)
@@ -51,9 +52,9 @@ where it comes from:
 |---|---|---|
 | Brand colour on every button on a light screen | Near-black commits; the accent marks choice, data or status | T R |
 | One accent for gain, link, selection, AI and action | Two or three jobs; the rest is ink | F |
-| Pale grey text because it looks refined | `--ink-3` at the least: it is quiet and passes | F (171 references have a contrast weakness) |
+| Pale grey text because it looks refined | `--ink-3` at the least: it is quiet and passes | F (190 references have a contrast weakness) |
 | White text on orange or lime | Near-black text | F |
-| White cards on a white page, held together by a grey outline alone | Off-white ground and white blocks. A faint edge may join the tone step, it does not replace it | T R (2 references) |
+| White cards on a white page, held together by a grey outline alone | Off-white ground and white blocks. A faint edge may join the tone step, it does not replace it | T R |
 | Meaning carried by colour alone | Add a word, a shape or a position | F (36) |
 | Red for money that was spent as planned | Ink with a minus sign | R |
 | Every category in a bright colour of its own | Shades of one hue, or up to five fixed pastels in content | R |
@@ -75,13 +76,13 @@ where it comes from:
 
 | You see | Do instead | From |
 |---|---|---|
-| Text at 9 to 11 px in tables, charts, tab bars | 12 at the least; leave something out | F (65) |
+| Text at 9 to 11 px in tables, charts, tab bars | 12 at the least; leave something out | F (73) |
 | Capitals with wide spacing as a style | Sentence case. Capitals only for tiny machine facts, for the small labels of the technical style, or for the one loud line of a landing page | T R |
-| Cents and units as loud as the figure | Half size, or `--ink-3`. Not for the price in a web shop, which stands in one size | R |
-| "Submit", "Learn more", "Get started" on every button | Verb plus object or amount | R |
+| Cents and units as loud as the figure | Half size, or `--ink-3`. Not for a price in a web shop or a figure on a landing page, which mostly stand in one size | core rule 10 |
+| "Submit", "Learn more", "Get started" on every button | Verb plus object or amount | D |
 | Lorem ipsum, "John Doe", round numbers | The product's real words; numbers that add up | B |
-| Sample data that contradicts itself | Check names, sums, dates and shares across the whole screen | F (114) |
-| A middle dot between any two words, three of them in one line | Place or a quieter tone parts facts; one dot per line on a dense desktop screen, none on a landing page | R (landing pages 19 %) |
+| Sample data that contradicts itself | Check names, sums, dates and shares across the whole screen | F (132) |
+| A middle dot between any two words, three of them in one line | Place or a quieter tone parts facts; one dot per line on a dense desktop screen, none on a landing page | R (landing pages 20 %) |
 
 ## Data
 
@@ -97,11 +98,11 @@ where it comes from:
 
 | You see | Do instead | From |
 |---|---|---|
-| Tab bars and rails with icons only | Name all places; an icon alone only for home, search and the person; spoken names always | F (66) |
-| Controls that look like decoration, or the reverse | Everything that can be pressed is a pill, a disc or a row with a chevron; nothing else has those shapes | F (91) |
-| Targets under 44 on phones | Enlarge the target even when the drawing stays small | F (41) |
+| Tab bars and rails with icons only | Name all places; an icon alone only for home, search and the person; spoken names always | F (72 flagged for icons without a name) |
+| Controls that look like decoration, or the reverse | Everything that can be pressed is a pill, a disc or a row with a chevron; nothing else has those shapes | F (108) |
+| Targets under 44 on phones | Enlarge the target even when the drawing stays small | F (24) |
 | Focus outline removed | 2 px ink outline with an offset of 2 | B |
-| No empty, loading or error state | Build them with the screen, see `components.md` | F (58) |
+| No empty, loading or error state | Build them with the screen, see `components.md` | F |
 | A carousel or deck that only the mouse can turn, or that turns by itself | Arrow keys, visible previous and next, a counter, a plain list with reduced motion | F |
 | Entrance animation on every visit to a tool | Once, under a second, off with reduced motion | F |
 | Desktop squeezed into 390 px | Decide the loud thing again and rebuild the order | B |
@@ -114,7 +115,7 @@ The taste itself can be overdone. These are its own failure modes:
 - **A near-black block in each corner.** One per view, on a landing page one per page. Two compete with the main button.
 - **A giant figure that nobody asked about.** The loud thing answers the question people came with.
 - **All signature moves at once.** One or two.
-- **Lime as a reflex.** It leads more references than any other hue, and it is still only right when the product
+- **Lime as a reflex.** Green, mostly lime, leads 44 references, and it is still only right when the product
   allows it.
 - **So quiet that it is empty.** Cutting text is half of the work. The other half is making the loud thing worth
   looking at.
@@ -122,7 +123,8 @@ The taste itself can be overdone. These are its own failure modes:
 ## Review in five minutes
 
 1. Blur the screenshot or step back three metres. Name the loud thing. If you need a second, note "hierarchy".
-2. Count font weights, text sizes, greys, accent jobs and shape families. More than 3, 5, 3, 3 and 1 is a finding.
+2. Count font weights, text sizes, greys, accent jobs and shape families. More than 3, 5, 3, 3 and 1 is a finding;
+   the loud line of a bold or playful style may bring a fourth weight, and 12 as the rare smallest size is a sixth.
 3. Compare the space inside and between blocks.
 4. Read all words aloud. Mark every line that explains the interface instead of the subject.
 5. Check contrast of the palest text and the focus outline with the keyboard.

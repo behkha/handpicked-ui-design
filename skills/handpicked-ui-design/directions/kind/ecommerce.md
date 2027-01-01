@@ -1,16 +1,16 @@
 # E-commerce
 
-People choose and buy goods. Known from 35 references by 28 designers: web shops, and phone apps for food, coffee, fashion and
-care. Styles seen with it, most often first: bold_graphic (10), soft (10), cinematic (7), luxury (7). **Default style:** none, take ground, colour
+People choose and buy goods. Known from 37 references by 28 designers: web shops, and phone apps for food, coffee, fashion and
+care. Styles seen with it most often: bold_graphic (10), soft (10), cinematic (8), luxury (7). **Default style:** none, take ground, colour
 and corners from the product.
 
 ## What sets it apart
 
-- **The product is the loud thing,** cut out and standing free (57 % against 6 %) or
+- **The product is the loud thing,** cut out and standing free (58 % against 6 %) or
   photographed. A figure almost never is.
-- **How many is set in place** (55 % against 16 %): a stepper beside the button, not in the
-  cart only.
-- **A wall of products** (28 % against 1 %) with narrow joints and mixed sizes.
+- **Something is set in place** (55 % against 14 %): how many, by a stepper beside the button and
+  not in the cart only (6 references), a rail, a pager.
+- **A wall of products** (28 % against 1 %) in mixed sizes.
 - Labels such as "New" or "−20 %" are solid pills in 60 %.
 - **The goods bring the colour.** 43 % of the web shops have no colour of their own: black, white, grey, and
   the product.
@@ -34,7 +34,7 @@ The product page and the story around it share nothing but the palette.
   a counter says how small the collection is: "7 / 10". Name and price stand small under each thing and large for the one in
   front. It suits exactly such shops. How to build it:
   [decks, wheels and rails](../../references/components.md#decks-wheels-and-rails).
-- **One product at a time:** it stands in the light, its neighbours wait small and blurred at the edges (W, 4 designers).
+- **One product at a time:** it stands in the light, its neighbours wait small and blurred at the edges (W, 5 designers).
 - **The ground may take the product's colour** and change with the variant (W: groceries, sneakers, cars, jackets). Then text
   and controls stay still and keep white or black, only ground and product change.
 - The price stands in one size, cents and currency included (core rule 10).

@@ -11,6 +11,7 @@
                 data-size="app"     a phone app screen drawn inside a landing page: work sizes, not page sizes
                 data-size="mac | windows | android | watch"   mock-ups of native apps, see directions/platform/
    On a block:  data-ground="ink"       a near-black block inside a light page
+                data-ground="accent"    a block, a section or a first view filled with the accent
                 data-ground="neutral"   a white work block over a photo or a dark page
 
    (obs) = median or cluster of the references. (def) = recommended default, check it on the real product.
@@ -19,7 +20,7 @@
 :root, [data-ground="neutral"] {
   color-scheme: light;
 
-  /* Ground and blocks (obs: 73 % of light references avoid a pure white page) */
+  /* Ground and blocks (obs: 72 % of light references avoid a pure white page) */
   --ground: #F3F3F1;
   --block: #FFFFFF;
   --inset: #E9E9E6;            /* tracks, idle discs, tiles inside a block */
@@ -54,7 +55,7 @@
   --accent-ink: #4A6A00;       /* the accent as text, dot or thin line on light */
   --accent-tint: color-mix(in oklab, var(--accent) 16%, var(--block));   /* a pale field; ink text on it */
 
-  /* Space. Outside is tight, inside is roomy: --pad stays at least 1.25 x --seam (obs median 1.5) */
+  /* Space. Outside is tight, inside is roomy: --pad stays at least 1.25 x --seam (obs 1.5 in the median) */
   --joint: 4px;                /* between parts that read as one object (obs) */
 
   /* Radius falls with size; an inner shape takes outer radius minus the rim */
@@ -66,11 +67,9 @@
   --rim: 4px;                  /* even gap around a shape inside a shape (obs 4 to 8) */
 
   /* Controls */
-  --h-dock: 66px;              /* floating tab bar (obs 66) */
+  --h-dock: 66px;              /* floating tab bar (obs 65.5) */
 
   /* Type sizes in rem, so they follow the reader's setting. Set --font to the chosen font, loaded with weights 400 to 600 */
-  --text-block: 1.0625rem;     /* 17, title of a block (def) */
-  --text-label: .8125rem;      /* 13 (obs 13) */
   --text-min: .75rem;          /* 12: nothing smaller (obs 11, too small) */
   --weight-loud: 450;          /* the loud figure or line; bold and graphic: 700 to 900 */
   --lead-body: 1.45;           /* (def) */
@@ -83,10 +82,12 @@
   --stagger: 60ms;
 }
 
-/* Large text on work screens, also inside a frame on a landing page */
+/* Text on work screens, also inside a frame on a landing page */
 :root, [data-size="phone"], [data-size="app"], [data-size="mac"], [data-size="windows"], [data-size="android"], [data-size="watch"] {
   --track-large: -.02em;       /* (def value; 36 % of phone apps set large text visibly tight). A shop sets this on its root too */
   --lead-large: 1.05;
+  --text-block: 1.0625rem;     /* 17, title of a block (def) */
+  --text-label: .8125rem;      /* 13 (obs 13) */
 }
 
 /* Sizes that change with the screen. A phone mock-up on a wide page takes data-size="phone" on its frame. */
@@ -99,7 +100,7 @@
   --h-commit: 56px;            /* (obs 56) */
   --h-field: 52px;             /* (obs 51) */
   --h-control: 48px;           /* icon discs, switches (obs 48) */
-  --icon: 22px;                /* (obs 21) */
+  --icon: 22px;                /* (obs 21.5) */
   --text-figure: 2.8125rem;    /* 45 (obs 45): the loud thing */
   --text-title: 1.5rem;        /* 24 (obs 24) */
   --text-body: 1rem;           /* 16 (obs 15) */
@@ -112,8 +113,8 @@
     --pad: 24px;               /* (obs 24) */
     --margin: 24px;            /* (obs 25) */
     --group: 32px;             /* (obs 32) */
-    --section: 132px;          /* (obs 141, middle half 125 to 180) */
-    --h-commit: 44px;          /* (obs 40, raised for touch laptops) */
+    --section: 132px;          /* (obs 141, middle half 120–174) */
+    --h-commit: 44px;          /* (obs 41, raised for touch laptops) */
     --h-field: 44px;           /* (def) */
     --h-control: 40px;         /* (obs 44) */
     --icon: 20px;              /* (obs 18) */
@@ -124,14 +125,16 @@
 
 /* Landing pages and shops */
 [data-size="page"] {
-  --text-figure: clamp(3.25rem, 1rem + 6.2vw, 8rem);   /* 52 to 128, 105 at 1440: the loud line. On a phone set it so that the longest word fills the column */
+  --text-figure: clamp(3.25rem, 1rem + 6.2vw, 8rem);   /* 52 to 128, 105 at 1440: the loud line. On a phone set it so that the longest word fills the column, between 44 and 64 */
   --text-title: clamp(2rem, 1.2rem + 2.6vw, 2.75rem);  /* 32 to 44: claims of later scenes; one full scene may use 64 */
   --text-body: 1.0625rem;      /* 17 (obs 16.5) */
-  --track-large: -.035em;      /* (def value; 57 % of landing pages are visibly tight) */
-  --lead-large: 1;             /* (obs 1.0) */
+  --text-block: 1.25rem;       /* 20, up to 24 (def) */
+  --text-label: .875rem;       /* 14 (obs 14) */
+  --track-large: -.035em;      /* (def value; 68 % of landing pages are visibly tight) */
+  --lead-large: 1;             /* (obs 1) */
 }
 @media (min-width: 900px) {
-  [data-size="page"] { --margin: 56px; --h-commit: 52px; }   /* margin obs 64 */
+  [data-size="page"] { --margin: 56px; --h-commit: 52px; }   /* margin obs 59.5 */
 }
 [data-size="page"] [data-size="phone"] { --text-figure: 3.25rem; --text-title: 2rem; --margin: 20px; --h-commit: 56px; }
 
@@ -163,7 +166,7 @@
 }
 
 /* Shape: one family per product, chosen by the style. It beats the sizes of a platform, also when those sit on a frame inside */
-[data-shape="tight"], [data-shape="tight"] [data-size] { --r-block: 10px; --r-inner: 7px; --r-small: 6px; --r-chip: 4px; --r-full: 7px; --rim: 3px; }   /* technical, signs, hard goods (obs 10 and 7) */
+[data-shape="tight"], [data-shape="tight"] [data-size] { --r-block: 10px; --r-inner: 7px; --r-small: 6px; --r-chip: 4px; --r-full: 7px; --rim: 3px; }   /* technical, signs, hard goods (obs 10 and 6.5 in the technical style) */
 [data-shape="square"], [data-shape="square"] [data-size] { --r-block: 0px; --r-inner: 0px; --r-small: 0px; --r-chip: 0px; --r-full: 0px; }
 
 /* Persian and Arabic script: no negative tracking (it breaks the joins), more height */
@@ -192,7 +195,7 @@
   --ground: #0B0B0C;  --block: #17181A;  --inset: #242528;   /* (obs) */
   --ink: #FFFFFF;  --ink-2: #B6B6B9;  --ink-3: #97979B;
   --hairline: rgb(255 255 255 / .09);  --field-line: #77777C;  --data-quiet: #77777C;
-  --commit: var(--accent);  --on-commit: var(--on-accent);   /* on dark the accent commits (obs 59 %) */
+  --commit: var(--accent);  --on-commit: var(--on-accent);   /* on dark the accent commits (obs 58 %) */
   --accent-ink: var(--accent);
 }
 [data-size="page"][data-ground="dark"] { --commit: #FFFFFF;  --on-commit: #0B0B0C; }   /* leaves the accent to the scene */
@@ -204,6 +207,17 @@
   --hairline: rgb(255 255 255 / .14);  --field-line: #7F7F7A;  --data-quiet: #7F7F7A;
   --commit: #FFFFFF;  --on-commit: #141413;
   --accent-ink: color-mix(in oklab, var(--accent) 62%, #FFFFFF);
+}
+
+/* Filled with the accent. Tracks and discs on it are a deeper step of its own hue, never grey; a chart on it lights its part in ink: .bars.in-ink (def) */
+[data-ground="accent"] {
+  --ground: var(--accent);  --block: var(--accent);  --inset: color-mix(in oklab, var(--accent) 92%, #000000);
+  --ink: var(--on-accent);  --ink-2: var(--on-accent);  --ink-3: var(--on-accent);
+  --hairline: color-mix(in oklab, var(--on-accent) 22%, transparent);  --field-line: var(--on-accent);  --data-quiet: color-mix(in oklab, var(--on-accent) 68%, var(--accent));
+  --commit: var(--on-accent);  --on-commit: var(--accent);  --accent-ink: var(--on-accent);
+}
+:is([data-accent="lime"], [data-accent="yellow"], [data-accent="green"]) [data-ground="accent"] {   /* light hues leave room for quiet text in their own tone */
+  --ink-2: color-mix(in oklab, var(--on-accent) 80%, var(--accent));  --ink-3: color-mix(in oklab, var(--on-accent) 80%, var(--accent));
 }
 
 /* Over a photo, a wash or a saturated colour: the page supplies the ground (all def) */
@@ -245,24 +259,27 @@
 [data-accent="red"]    { --accent: #D92D20; --on-accent: #FFFFFF; --accent-ink: #B3241B; }
 
 /* No colour at all: goods, photos or art bring it. Every block takes the ink of its own ground */
-[data-accent="none"], [data-accent="none"] [data-ground] { --accent: var(--ink); --on-accent: #FFFFFF; --accent-ink: var(--ink); }
+[data-accent="none"], [data-accent="none"] [data-ground]:where(:not([data-ground="accent"])) { --accent: var(--ink); --on-accent: #FFFFFF; --accent-ink: var(--ink); }
 [data-accent="none"]:is([data-ground="dark"], [data-ground="air-dark"]), [data-accent="none"] :is([data-ground="dark"], [data-ground="ink"], [data-ground="air-dark"]) { --on-accent: #0B0B0C; }
+:where([data-accent="none"]) [data-ground="accent"] { --accent: #141413; --on-accent: #FFFFFF; --inset: color-mix(in oklab, var(--accent) 88%, var(--on-accent)); }   /* near-black, unless the block brings its own --accent and --on-accent, in its style or in a class that comes after this file */
+:where([data-accent="none"]:is([data-ground="dark"], [data-ground="air-dark"]), [data-accent="none"] :is([data-ground="dark"], [data-ground="ink"], [data-ground="air-dark"])) [data-ground="accent"] { --accent: #FFFFFF; --on-accent: #0B0B0C; }   /* white on dark ground */
 
 /* On dark ground a thin accent mark must be the bright one */
 [data-ground="dark"][data-accent] { --accent-ink: var(--accent); }
 [data-ground="dark"][data-accent="blue"]   { --accent: #5B8CFF; --on-accent: #0B0B0C; }
 [data-ground="dark"][data-accent="violet"] { --accent: #9C86FF; --on-accent: #0B0B0C; }
 [data-ground="dark"][data-accent="red"]    { --accent: #FF5A4D; --on-accent: #0B0B0C; }
-/* and on a white block inside a dark page the dark one */
-[data-ground="dark"] [data-ground="neutral"], [data-ground="air-dark"] [data-ground="neutral"] { --accent-ink: color-mix(in oklab, var(--accent) 48%, #000000); }
+/* and on a light block inside a dark page or inside the accent the dark one */
+[data-ground="dark"] [data-ground="neutral"], [data-ground="air-dark"] [data-ground="neutral"], [data-ground="accent"] :is([data-ground="neutral"], [data-ground="warm"], [data-ground="cool"]) { --accent-ink: color-mix(in oklab, var(--accent) 48%, #000000); }
 
 /* ---- Small rules the tokens rely on ---- */
 
 body { margin: 0; font-family: var(--font, inherit); }   /* without --font a font set on <html> stays */
-body, [data-size] { font-size: var(--text-body); }
+body, [data-size]:not(:root) { font-size: var(--text-body); }   /* never on the root: it would stretch every rem of the page */
 body, [data-size], [lang] { line-height: var(--lead-body); }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[data-ground]:focus-visible { box-shadow: 0 0 0 5px var(--ground); }   /* a control with a ground of its own keeps a rim of it around the ring: white on near-black would vanish on a light page */
 .figure, .headline { font-size: var(--text-figure); font-weight: var(--weight-loud); letter-spacing: var(--track-large); line-height: var(--lead-large); }
 .figure   { font-variant-numeric: normal; }         /* proportional: a tabular 1 can get slab feet and wide gaps, as in Figtree */
 .num, .figure.counting { font-variant-numeric: tabular-nums; }   /* columns, and a figure while it counts up */

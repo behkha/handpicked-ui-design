@@ -22,7 +22,7 @@ Leads, not proven:
   Its size is a third of the screen's width or more. The state stands in it as shape and words ("Open 6 cm"), the verb below
   that in the same disc ("Close"). What takes a while (a motor, a connection) shows the way there in the shape and in words:
   "Closing, 4 seconds".
-- **The whole screen answers** (W, 5 designers): light, colour or ground changes with the state, once, and stays calm
+- **The whole screen answers** (W): light, colour or ground changes with the state, once, and stays calm
   afterwards. The accent itself may be the state, for example lime, orange and red with the days left, always beside a figure
   or a word that says the same.
 - **A verdict** has three parts: a dot, a word, a tint, and then one sentence with the reason and the next step.

@@ -1,7 +1,7 @@
 # Admin panel
 
 Staff run an operation: they manage records of many people, orders, goods or rights. Known from 10 references by 8 designers:
-clinic, sales, HR, payroll, pharmacy, parcels. Styles seen with it, most often first: soft (5), bold_graphic (4), corporate (1), glassmorphism (1).
+clinic, sales, HR, payroll, pharmacy, parcels. Styles seen with it most often: soft (5), bold_graphic (4), corporate (1), glassmorphism (1).
 **Default style:** [soft](../style/soft.md).
 
 ## What sets it apart
@@ -10,6 +10,9 @@ Compared with the other designs on the same device.
 
 - **The committing button spans its panel** (56 % against 16 %): it closes one case, at the foot
   of the column that holds the case.
+
+Leads, not proven:
+
 - **Rows, filters, search** (list rows 100 %, chips 75 %,
   search 75 %): finding comes before looking.
 - **A face or a number on every record** (100 %), its facts in one quiet line.

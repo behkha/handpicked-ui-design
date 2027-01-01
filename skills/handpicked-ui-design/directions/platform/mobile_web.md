@@ -1,14 +1,14 @@
 # Mobile web
 
-A browser on a phone. Known from 17 references by 16 designers, nearly all of them marketing pages or shops that were also
+A browser on a phone. Known from 19 references by 18 designers, nearly all of them marketing pages or shops that were also
 shown wide. What follows are leads and defaults (D). First decide which of two things it is: **a page people visit, or a tool
-people work in.** Styles seen on it: bold_graphic (8), cinematic (6), technical (4), experimental (3).
+people work in.** Styles most often seen on it: bold_graphic (8), cinematic (7), soft (5), technical (4).
 
 ## A page people visit
 
-- **A page header** with logo and menu, or up to three short links written out (62 % of these), a footer, a long scroll. No dock:
-  the browser has bars of its own at the foot.
-- **Plain, solid controls:** no glass (62 %), corners like on the wide page.
+- **A page header** with logo and menu, or up to three short links written out, a footer, a long scroll. The header may hide on
+  the way down and come back on the way up (seen once). No dock: the browser has bars of its own at the foot.
+- **Plain, solid controls:** no glass (D), corners like on the wide page.
 - **The browser takes height and gives it back.** Size a first view with `svh`, never `vh`; keep the main action out of the
   lowest 100 pt until people scroll.
 
@@ -27,8 +27,9 @@ None of the references shows one, so it follows the phone apps: see [iOS](ios.md
 ## Decide a page again at 390
 
 1. What is loud here? Often the object, cropped by the lower edge, with the line above it.
-2. The line starts at the left edge, set so that its longest word fills the column: mostly 44 to 64, up to 150 for a word of
-   four letters.
+2. The line starts at the left edge, set so that its longest word fills the column, but between 44 and 64, and smaller where a line would else break twice; only a line of one
+   short word goes further, up to 150. Of a line split around an object the longest word of both halves decides, and both
+   halves keep one size (D).
 3. One action at full width, 52 to 56 high, repeated at the end of the page. A buying pill may stand at the foot
    as soon as people have scrolled and the button in the page is out of view.
 4. Three columns become three blocks below each other, not a carousel. A row that does scroll sideways shows the cut-off next

@@ -1,8 +1,8 @@
 # Experimental
 
-It breaks a convention of interfaces on purpose. Known from 12 references by 11 designers: eight scroll-driven pages, a music
-player, a shop on a clothes rail, a grocery list, an outdoor watch app. The core holds; what follows is a way to work (D).
-Kinds seen in it: landing_page (7), brand (4), booking_service (1), content_editorial (1).
+It breaks a convention of interfaces on purpose. Known from 12 references by 11 designers: 7 scroll-driven pages, a music
+player, a shop on a clothes rail, a grocery list, an outdoor watch app, a page that dissolves into mist. The core holds; what follows is a way to work (D).
+Kinds most often seen in it: landing_page (7), brand (4), booking_service (1), content_editorial (1).
 
 ## Break one thing, keep the others
 
@@ -10,9 +10,9 @@ Kinds seen in it: landing_page (7), brand (4), booking_service (1), content_edit
 2. Break it completely, in one dimension: **navigation** (a dial, a map, a line you drag, a
    [wheel or a rail](../../references/components.md#decks-wheels-and-rails)), **layout** (one object the text turns around) or
    **time** (the scene moves with the scroll).
-3. Keep everything else more conventional than usual: quiet type, one accent
-   (100 %), low density (91 %), a plain button
-   in near-black or white (89 %).
+3. Keep everything else more conventional than usual: quiet type (D), one accent at most
+   (100 %), low density (91 %), a neutral
+   button (89 %).
 
 ## It has to work anyway
 

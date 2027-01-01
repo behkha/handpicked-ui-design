@@ -24,7 +24,7 @@ the real product. Tags S, C, O, D, B: see `SKILL.md`.
   `--accent`, `--on-accent` and `--accent-ink` with the product's colour as soon as you know it. An interface without a colour
   takes `data-accent="none"`. Set `--font`.
 - **Mock-ups:** put `data-size="phone"` on each phone frame. Without it a phone screen on a wide page takes desktop
-  sizes. A phone app shown inside a landing page takes `data-size="app"`.
+  sizes. A phone app or a card of it shown inside a landing page takes `data-size="app"`.
 - **Native or another framework:** the roles stay, the format changes (theme object, asset catalogue).
   Phone values are in points at a 402 pt screen.
 
@@ -53,15 +53,15 @@ add a hairline or make the shape larger.
 | `neutral` (default) | tools, finance, data, anything with strong content colours | `#F3F3F1`; references cluster at `#F1F1F1`–`#F7F7F7` (obs) |
 | `warm` | food, craft, wellness, paper, people | `#F4F1EA`; keep inks warm as well |
 | `cool` | travel, health tools, clinical or technical products | `#EFF1F4` |
-| `dark` | pages about AI, trading and money (a third of them), training and breathing (trackers 44 %), media, a page that stands on a dark picture, a dark room or the user's wish; the AI assistants themselves are light or stand on a picture | `#0B0B0C`; blocks one or two steps lighter |
+| `dark` | pages for AI tools (4 of 9), trading and money (a third of them), training and breathing (trackers 41 %), media, a page that stands on a dark picture, a dark room or the user's wish; the AI assistants themselves are light or stand on a picture | `#0B0B0C`; blocks one or two steps lighter |
 | your own | the product's own world gives a better tint | keep the steps: block/ground about 1.1 : 1, inset/block about 1.2 : 1 |
 
-- Pure white is right when photos or drawings need to melt into the page (26 % of light grounds).
+- Pure white is right when photos or drawings need to melt into the page (27 % of light grounds).
 - On a phone light and dark are equal (house rule): decide by the content and name the reason.
-- Elsewhere dark is not a style upgrade. None of the travel, insurance, HR, logistics or education references is dark. Take it
+- Elsewhere dark is not a style upgrade. Of the travel, insurance, HR, logistics and education references 2 of 35 are dark. Take it
   only for a reason from the table, or for code watched for hours. Being open all day is not a reason: a tool for
   operations or office work stays light (D).
-- **A dark brand hue instead of black** (W, 19 references, 5 of them web shops): forest, plum, navy, burgundy or olive
+- **A dark brand hue instead of black** (W, 26 references, 6 of them web shops): forest, plum, navy, burgundy or olive
   may take every place `--ink` has, including the button. Use it for products with one strong brand hue, and then use
   no black at all. It must still read as dark: 12 : 1 or more on the ground.
 - For both themes, keep the same anatomy and swap roles. Do not design the dark one separately.
@@ -69,23 +69,27 @@ add a hairline or make the shape larger.
 ### Near-black blocks, photo grounds, shops
 
 - **A near-black block in a light page:** `data-ground="ink"` on the block itself. It brings its own greys, edges, status
-  colours, white buttons and a white focus outline. A white work block on a dark page or a photo is
+  colours, white buttons and a white focus outline with a near-black rim around it. A white work block on a dark page or a photo is
   `data-ground="neutral"` on that block.
+- **A block, a section or a first view in the accent:** `data-ground="accent"` on it. Text takes `--on-accent`, the button turns
+  round, tracks and discs are a deeper step of the same hue. It counts as the one filled block of the view, on a landing page
+  as its one full scene. With `data-accent="none"` it turns near-black, on dark ground white.
 - **Photo grounds and photo-led landing pages:** `data-ground="air"` for light and mid-tone pictures, `air-dark` for dark ones. You
   supply the picture or wash. The glass values are defaults (D); check the text at the brightest or darkest spot.
 - **A saturated page:** `data-ground="air"` or `air-dark`, whichever ink reaches 4.5 : 1, and `--wash` set to the colour
-  (D). Then measure `--ink-2` and `--ink-3`, with a light or gradient on top at the worst spot. On strong blue, violet,
-  red, orange and pink they fail: set both to `--ink` there and let size make the difference. White work blocks take the
-  class `block` and `data-ground="neutral"`.
+  (D). Then measure `--ink-2`, `--ink-3` and `--accent-ink`, with a light or gradient on top at the worst spot. On strong blue,
+  violet, red, orange and pink they fail: set them to `--ink` there and let size make the difference. White work blocks take
+  the class `block` and `data-ground="neutral"`.
 - **Shops:** `--commit` and `--on-commit` on the buying button may take the strong colour of the product; in the luxury style
   its darkest tone, or black.
 - **Dark landing pages:** the main button is white there (D), the accent stays in the scene.
 
 ## Choosing the accent
 
-1. **From the product:** the drink, the bike, the packaging, the photo's light, the brand mark. This is
-   what most references with pictures do (S 83 %).
-   A thing the name means counts too, when it is drawn on the screen (D).
+1. **From the product:** the drink, the bike, the packaging, the photo's light, the brand mark. In most
+   references with pictures both share one palette (S 85 %), and at least 28 took a colour of the interface from the picture.
+   A thing the name means counts too, when it is drawn on the screen (D). Where you make or choose the picture it works the
+   other way round as well: the subject wears the accent, in its clothes, its package or as a mascot (W, 16 designers).
 2. **From the brand guide.** A brand colour stays, even near a status colour; then show the status by a word or a shape.
 3. **None,** an equal choice (house rule) where goods, photos or art are colourful themselves, or where the subject has no colour and the states already
    need red, amber and green: black, white and grey for the interface, and what the accent
@@ -94,19 +98,20 @@ add a hairline or make the shape larger.
 
 The table counts what the references did. It is a record, not a menu.
 
-| Subject | Led most often by | Also |
+| Subject | Leads most often | Also |
 |---|---|---|
-| Finance, trading | lime or green 13, blue 9 | violet 5, none 4, orange 3 |
-| Health, wellness | green 6, orange 6 | none 4, yellow 2, blue 2 |
-| AI tools | orange 5 | lime 2, pink 2 |
-| Food | green 4, orange 2 | |
-| Shopping | none 13, orange 7 | green 3, blue 2 |
-| Mobility, logistics | orange 5, none 4 | yellow 2, green 2 |
-| Productivity, HR, SaaS | green or lime 5 | orange 3, none 3, violet 2, blue 2 |
+| Finance, trading | lime or green 13, blue 9, none 7, violet 6 | orange 3 |
+| Health, wellness | lime or green 7, orange 7, none 4 | blue 2, yellow 2 |
+| AI tools | orange 5, lime or green 2, pink 2 |  |
+| Food | lime or green 3, none 3 |  |
+| Shopping | none 14, orange 7 | lime or green 4, blue 2 |
+| Mobility, logistics | orange 4, none 4, yellow 2, lime or green 2 |  |
+| Productivity, HR, SaaS | lime or green 8, orange 4 | none 3, violet 3, blue 2 |
 
 Vary it between products (D). Lime and amber yellow are the accents that test builds reached for whatever the product was,
 so ask for a reason in the product before you take one. Check the accent beside the status colours in use: orange next to
-"late" and yellow next to "waiting" read as a status. Check `--accent-tint` too: a red, orange or copper tint is almost
+"late" and yellow next to "waiting" read as a status. Where the product itself is about alarms, the accent may be the alarm,
+and no other state has a colour (D). Check `--accent-tint` too: a red, orange or copper tint is almost
 `--bad-tint`, so a block filled with it reads as an error; keep that block white or near-black.
 
 **Give it two or three jobs and write them down.** Allowed jobs: the choice, the leading data series, a status, the AI
@@ -140,13 +145,14 @@ blue, violet and red that reach 4.5 : 1. The references often put white on orang
 
 ## Light, gradients, glass
 
-About half of the references put a light or a wash behind the content (C: landing pages and photo-led apps
-yes, tools rarely).
+About half of the references put a light or a wash behind the content (landing pages 60 %, phones
+45 %, desktop 41 %).
 
-- One light source per view, behind or beside the loud thing, in the accent or the product's colour. It says
+- One light source, behind or beside the loud thing, in the accent or the product's colour. Further down the page it is the same
+  light, never a second one. It says
   something: heat, charge, progress, the product's own glow.
-- A gradient belongs in a block that holds the key figure, in a picture or in the page ground. Not in text,
-  not in every button.
+- A gradient belongs in a block that holds the key figure, in a picture or in the page ground. Not in text (only a title in the
+  [futuristic](../directions/style/futuristic.md) style may take the light), not in every button.
 - Glass needs something behind it: a photo, a wash, scrolling content. Keep text on it at 4.5 : 1 against the
   worst spot, which usually means more tint than blur.
 - Grain, dots or halftone only as the one texture of a landing page.
@@ -163,10 +169,13 @@ yes, tools rarely).
 | `--section` | 88 | 132 | between sections of a landing page |
 
 Other steps: 8, 20, 40, 56, 72, 96. The proof is the ratio, not the numbers: padding ÷ gap is 1.5 in the
-median reference and at least 1.1 in three of four. A set of tiles may close up to 4 (a joint) while its
-padding stays at 20 or more; it then reads as one instrument (O).
+median reference, 1.1–2 in the middle half. A set of tiles may close up to 4 (a joint) while its
+padding stays at 20 or more; it then reads as one instrument (W, 10 designers).
 
 Desktop does not get looser by growing the gaps. It gets wider blocks and more padding.
+
+On a phone what has an edge may reach further out than the text (W, 3 designers): blocks 8 from the screen, and all text,
+inside a block or on the ground, on one line at 24 (D). So the shared left line holds across both.
 
 ## Radius
 
@@ -186,31 +195,39 @@ Desktop does not get looser by growing the gaps. It gets wider blocks and more p
   to 16 on controls), or square for everything. The second family exists in the references for finance, AI
   and SaaS tools; the third only on landing pages, in shops and in a
   style that asks for it. `data-shape="tight"` and `data-shape="square"` switch the whole set.
-- Smooth corners (`corner-shape: squircle`) appear in 15 references (W). A harmless extra where supported.
+- Smooth corners (`corner-shape: squircle`) appear in 16 references (W). A harmless extra where supported.
 
 ## Depth
 
-No clear shadows (S 88 %). 53 % have none at all, 35 % a barely visible one on a chosen
+No clear shadows (S 88 %). 52 % have none at all, 36 % a barely visible one on a chosen
 segment, a control or a floating bar; something like `0 1px 2px rgb(20 20 19 / .07)` is enough there (D). `--float`
 belongs to parts that lie over moving content: dock, sheet, dialog, menu. If a block seems to need a shadow, the tone
 step is too small or the ground too white.
 
 ## Motion
 
-Seen in 59 references. The order and the feel are observed, the milliseconds are defaults (D).
+Seen in 77 references. The order and the feel are observed, the milliseconds are defaults (D).
 
 - **Order:** the subject first, then its sentence or figure, then the evidence, controls last. A page builds
   itself in reading order, once.
 - **Direction:** every part comes from its nearest edge: header from above, tabs and sheets from below, chips
   from the side.
-- **By nature:** figures count up and slow down, bars rise, lines draw, rings fill, photos open from a smaller
-  frame. No bounce.
+- **By nature:** figures count up and slow down (W, 11 designers), bars rise, lines draw, rings fill, photos open from a smaller
+  frame. No bounce. A line of text need not travel: it sharpens from a blur (W, 7 designers) or appears in its
+  place, letter by letter or from left to right (W, 6), once, within about a second (D).
+- **What is opened grows** (W, 12 designers): the card, photo or tile enlarges into the view it opens, without a cut; the
+  rest comes in around it, and closing runs back the same way (D). On the web the two share a `view-transition-name`, on iOS
+  it is the zoom transition.
+- **A running scene moves only its object** (W, 5 designers): slowly, in a loop without a seam, while text and buttons
+  stand still. It does not end by itself, so it has a pause button (D).
+- **Colour as an event** (W, 6 designers of landing pages): the page is neutral, and the accent comes with the
+  pointer or the movement, on the button, on the card or as a light. For a finger the card in view shows it (D).
 - **Time:** `--t-state` 160 ms for hover, toggles and selection, `--t-move` 320 ms for sheets and pushes,
   `--t-enter` 560 ms per block with 60 ms between blocks. A work screen is usable within a second and does not
   replay its entrance.
 - **One physical answer:** one important action may have a visible consequence, such as an item dropping into
   the bag. The rest stays plain (O).
-- With reduced motion, show the final state at once. Nothing loops beside text people read.
+- With reduced motion, show the final state at once, and every loop stands still. Nothing loops behind text people read.
 
 ## Where the values come from
 
@@ -218,13 +235,13 @@ Seen in 59 references. The order and the feel are observed, the milliseconds are
 |---|---|---|
 | Phone margin / padding / gap | 19 (16–22), 65 / 17 (16–20), 56 / 11 (8–15), 56 | 20 / 16 / 12 |
 | Desktop margin / padding / gap | 25 (20–32), 23 / 24 (19–30), 23 / 15.5 (12–20), 23 | 24 / 24 / 14 |
-| Landing margin / section gap | 64 (41–80), 35 / 141 (125–180), 19 | 56–64 / 132 |
-| Block radius: phone, desktop, landing, shop | 24, 23, 17, 11 (landing pages without the square ones: larger) | 24, 24, 20–28 or 0, 0–12 or 28 |
-| Main button height: phone, desktop | 56 (50–63), 45 references / 40 (32–47), 16 references | 56 / 44 |
+| Landing margin / section gap | 59.5 (42–84), 42 / 141 (120–174), 27 | 56–64 / 132 |
+| Block radius: phone, desktop, landing, shop | 24, 23, 20, 12 (landing pages without the square ones: larger) | 24, 24, 20–28 or 0, 0–12 or 28 |
+| Main button height: phone, desktop | 56 (49–62), 52 / 41 (32–47), 16 | 56 / 44 |
 | Icon disc: phone, desktop | 48 (44–55), 60 / 44 (40–58), 23 | 48 / 40 |
-| Floating dock | 66 (60–70), measured in 30 of the 40 | 66 |
+| Floating dock | 65.5 (59–70), 30 | 66 |
 | Ink on light | cluster `#000000`–`#1F1F1F` | `#141413` |
-| Secondary grey | median about `#707070`; 81 of 168 fail 4.5 : 1 | `#555553`, `#686865` |
+| Secondary grey | median about `#707070`; 95 of 189 fail 4.5 : 1 | `#555553`, `#686865` |
 | Dark ground / block | clusters `#050505`–`#14171C` / `#13151B`–`#202020` | `#0B0B0C` / `#17181A` |
 | Lime | hue 67–86°, for example `#C8F542`, `#D3F36B` | `#C8F24A` |
 | Orange | hue 10–25°, for example `#FF5A1F`, `#FF7022` | `#FF6A1F` |

@@ -1,7 +1,7 @@
 # Finance and wallet
 
 People hold, move, grow or insure their own money and things. Known from 31 references by 24 designers, most of them phone apps.
-Styles seen with it, most often first: soft (17), playful (4), bold_graphic (3), natural (3).
+Styles seen with it most often: soft (17), playful (4), bold_graphic (3), natural (3).
 **Default style:** [soft](../style/soft.md).
 
 ## What sets it apart
@@ -21,9 +21,12 @@ Styles seen with it, most often first: soft (17), playful (4), bold_graphic (3),
 - **The card is an object** when there is one: its own picture or colour, real proportions, the digits it really has.
 - **Sending:** the amount is typed as the loud figure itself, digits still to come wait in `--ink-3`. Who gets it stands
   above with a face. A keypad stands directly on the button, and the button says it all: "Send $240 to Lena". A note takes the system's keyboard.
+- **Logging an expense** (D): what it was stands above, as a row of categories with the likely one already chosen, and the
+  account; how much stands below it in reach of the thumb: amount, keypad, "Save $12.40" (seen once).
 - **Gain in colour, spending in ink** with a minus sign: `--good`, or the accent when "money in" is one of its jobs. Red is
   for something that needs an action.
-- **Insight** is one coloured block with one sentence and the exact step: "Move $320 to savings at 4.1 %".
+- **Insight** is one block with one sentence and the exact step: "Move $320 to savings at 4.1 %". It is filled with the
+  accent, or near-black when that accent is a red, orange or copper, which would read as an error (D).
 - **Budget:** what is left leads, not what was spent; where spending is asked for, it stands with its limit: "4,926 / 7,000". A reserve or a goal: what is already there leads. One bar per
   category, in one hue.
 - **Dark or light:** both are at home here. On dark the accent commits, on light near-black does.

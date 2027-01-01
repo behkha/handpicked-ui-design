@@ -1,7 +1,7 @@
 # Corporate
 
 Sober and institutional: trust before charm. Known from 6 references by 4 designers: investing, a wallet, a pharmacy, shipping.
-Read the shares as leads. Kinds seen in it: dashboard (3), finance (2), admin_panel (1), landing_page (1).
+Read the shares as leads. Kinds most often seen in it: dashboard (3), finance (2), admin_panel (1), landing_page (1).
 
 **Set:** `data-ground="neutral"` or `cool`, light (100 %); the brand's colour as accent;
 `data-shape="tight"` or the project's own radius.
@@ -12,7 +12,7 @@ Read the shares as leads. Kinds seen in it: dashboard (3), finance (2), admin_pa
   (75 %), no device in the headline
   (100 %), no glass, no light.
 - **Order is visible:** one grid, rows of equal height, figures under each other, dates on everything.
-- **The brand's colour chooses** (75 %), black or the brand's darkest tone commits.
+- **The brand's colour chooses** (75 %), and black or the brand's darkest tone commits (D).
 - **Plain sentences** that a lawyer and a customer both accept.
 
 ## Keep it alive

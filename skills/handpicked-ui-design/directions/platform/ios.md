@@ -19,28 +19,28 @@ on it: soft (38), bold_graphic (17), playful (14), cinematic (9).
 
 ## What sets it apart
 
-- **A floating tab bar** (57 % against 0 %; 58 % of all phone bars):
+- **A floating tab bar** (57 % against 0 %; 59 % of all phone bars):
   three to five places, content runs out under it.
-- **The committing button spans the column** (44 % against 7 %), at the foot, 56 high. It replaces
+- **The committing button often spans the column** (44 % against 7 %), at the foot, 56 high. It replaces
   the dock on screens with a task: something is entered, confirmed or repaired there. On a first-level screen it may stand
   inside the lead block instead, as wide as the block and 48 to 56 high; then the dock stays.
 - **Rows instead of tables** (tables: 3 % against 27 %), and **sheets** for details
-  (32 % against 4 %), so the place behind stays known.
+  (31 % against 5 %), so the place behind stays known.
 - **Write the names of all places** into the tab bar. Here the skill is stricter than its references, which often leave them
   out (34 % against 74 % name them all) and are faulted for it more than for most things. Icons alone
   only for home, search and the person.
 - **Neither light nor dark is the default** (house rule;  33 % are dark). The content
   decides, and the report names why. Training, breathing, media, staged goods and use at night speak for dark; documents,
-  food, care, planning and use in daylight for light (D). What people open by day and in bed ships both and follows the phone
-  (D).
+  food, care, planning and use in daylight for light (D). A native app ships both and follows the phone, money apps included;
+  a mock-up shows the one the content asks for, and both only when the brief speaks of day and night (D).
 
 ## Build
 
 - One question per screen. The first third answers it without scrolling.
 - The figure stands on the ground or in one coloured block; the blocks below share one width.
 - A keypad stands directly on the committing pill, 12 above it. Spare height goes between the amount and the fields, never
-  between keypad and button. When height is short (D), first fold optional fields into one row, then lower the keys to 56;
-  the button keeps its height.
+  between keypad and button. On a screen lower than about 780 pt (D) first fold optional fields into one row, then lower the
+  keys to 56; the button keeps its height.
 - More than five places: the four daily ones in the dock, the rest as rows in a sheet behind the user disc.
 - Three to five blocks per screen. Lists run under the dock and fade; below the last block stays room for the dock plus 24,
   so that it can be read whole.
@@ -57,8 +57,8 @@ Figure 46, title 24, body
 
 ## The system today
 
-(Apple's guidance, checked December 2026, iOS 27. In a native app take the system's own bars, sheets and menus; in a mock-up
-draw them like this.)
+(Apple's guidance, checked December 2026, iOS 27. In a native app take the system's own bars, sheets and menus. A mock-up
+follows their places and their behaviour; what they are made of may be the style's, such as the near-black dock.)
 
 - **Liquid Glass belongs to bars and controls, never to content,** and sparingly. Blocks, rows and charts stay opaque. The
   tab bar floats by itself, may shrink while people scroll, and can end in a search tab.

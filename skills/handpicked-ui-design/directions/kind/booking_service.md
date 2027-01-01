@@ -1,8 +1,8 @@
 # Booking, travel and delivery
 
-People find a service, book it and follow it. Known from 18 references by 14 designers: flights, maps, treks, couriers,
+People find a service, book it and follow it. Known from 20 references by 15 designers: flights, maps, treks, couriers,
 parcels, workers, concerts, a cinema, a restaurant, a clinic, a cable car. They are too different to share a look, so the
-core holds. Styles seen with it, most often first: bold_graphic (6), playful (5), cinematic (4), soft (3).
+core holds. Styles seen with it most often: bold_graphic (6), cinematic (5), playful (5), soft (4).
 **Default style:** [soft](../style/soft.md) (no style leads here, so the one of the whole collection).
 
 ## Leads, not proven

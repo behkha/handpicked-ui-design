@@ -1,19 +1,19 @@
 # Soft and tactile
 
 Rounded, gentle and calm; shapes nest into each other. **The default style** for most things people work with, because the
-collection shows nothing more often: 82 references by 64 designers. Kinds seen in it: dashboard (29), finance (17), web_app (14), landing_page (11).
+collection shows nothing more often: 91 references by 69 designers. Kinds most often seen in it: dashboard (29), finance (17), landing_page (17), web_app (14).
 
-**Set:** `data-ground="neutral"`, `warm` or `cool`; default shape; one accent. Dark is less usual here
-than in other styles (20 % against 37 %).
+**Set:** `data-ground="neutral"`, `warm` or `cool`; default shape; one accent. On a wide screen fewer are
+dark than in other styles (20 % against 36 %).
 
 ## What makes it
 
-- **Large radii on everything** (95 % against 64 %): blocks 24 to 28, tiles 16, controls full.
+- **Large radii on everything** (94 % against 66 %): blocks 24 to 28, tiles 16, controls full.
 - **Tone, not lines.** White on off-white, a pale inset inside the white. Hairlines are few, or there are none at all.
 - **One rim everywhere:** a disc in a pill, a tile in a strip, a card in a tray sit with the same gap of 4 to 8 on all sides
-  (76 % where it can be seen).
+  (84 % where it can be seen).
 - **Quiet type:** one geometric or neutral sans, regular to medium, the figure large and light.
-- **Near-black commits** (65 %), the accent marks.
+- **A neutral button commits** (63 %), mostly near-black, the accent marks.
 
 ## Touches that belong to it
 
@@ -21,7 +21,7 @@ than in other styles (20 % against 37 %).
   milk; if one is, do not add a second block. Dock and main button are controls and may both be near-black.
 - Objects may look touchable: a leather wallet, a coin, a capsule, with their own soft light.
 - One wash of the accent behind the lead block, fading out before the next one.
-- **Relief** (W, 7 designers): a part in the ground's own grey, with a light upper edge and a barely visible shade below, is
+- **Relief** (W, 6 designers): a part in the ground's own grey, with a light upper edge and a barely visible shade below, is
   raised and can be pressed or is chosen; the same turned inwards takes input. One direction of light for the whole screen.
   It is no substitute for an edge: the main action stays solid black, and lines that carry meaning keep 3 : 1.
 

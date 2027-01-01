@@ -1,7 +1,7 @@
 # Data application
 
 People explore or watch data; the chart, table or map is the work itself. Known from 7 references by 7 designers: racing
-telemetry, energy trading, stocks, forex, AI agents, research. Styles seen with it, most often first:
+telemetry, energy trading, stocks, forex, AI agents, research. Styles seen with it most often:
 technical (3), bold_graphic (2), editorial (2), futuristic (2).
 **Default style:** [technical](../style/technical.md) (on a wide screen; on a phone soft).
 

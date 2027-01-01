@@ -1,8 +1,9 @@
 # Dashboard
 
-People see how things stand at a glance. Known from 52 references by 44 designers, about half on desktop and half on phones. Styles
-seen with it, most often first: soft (29), technical (10), bold_graphic (8), futuristic (6).
-**Default style:** [soft](../style/soft.md).
+People see how things stand at a glance. Known from 53 references by 44 designers, about half on desktop and half on phones. Styles
+seen with it, most often first: soft (29), technical (10), bold_graphic (8), futuristic (7).
+**Default style:** [soft](../style/soft.md); [technical](../style/technical.md) when people read it like an instrument:
+machines, networks, measurements (D).
 
 - [What sets it apart](#what-sets-it-apart)
 - [Recipe 1: the day in one block](#recipe-1-the-day-in-one-block)
@@ -15,18 +16,18 @@ seen with it, most often first: soft (29), technical (10), bold_graphic (8), fut
 
 Compared with other phone apps, and on a wide screen mostly with websites and shops.
 
-- **A large figure is in view** (89 % against 39 %). It is the loudest thing where the dashboard is about
+- **A large figure is in view** (89 % against 40 %). It is the loudest thing where the dashboard is about
   money (65 %) and seldom elsewhere
-  (16 %): there a chart, the subject's picture or one card leads.
-- **Medium density** (75 % against 38 %): three to five blocks on a phone, five to eight on desktop
+  (19 %): there a chart, the subject's picture or one card leads.
+- **Medium density,** above all on a wide screen (74 % against 38 %): three to five blocks on a phone, five to eight on desktop
   (D).
-- **One switch** for the period or the view (62 % against 27 %), beside what it changes.
-- **Plain charts:** a line (29 % against 4 %), bars (26 % against 7 %),
-  or a bar or ring cut into pieces (29 % against 5 %). One part is lit in
+- **One switch** for the period or the view (61 % against 29 %), beside what it changes.
+- **Plain charts:** a line (28 % against 5 %), bars (25 % against 7 %; with round
+  ends 28 %), a ring (28 %), or a bar or ring cut into pieces (30 % against 4 %). One part is lit in
   67 %.
-- **Faces where a person is meant** (85 % against 55 %): whose card, whose delivery.
-- **Less often a sentence under the title** (21 % against 59 %), and everything starts at the left edge
-  (90 % against 64 %).
+- **Faces where a person is meant,** on a wide screen above all (85 % against 56 %): whose card, whose delivery.
+- **Less often a sentence under the title** (21 % against 66 %), and everything starts at the left edge
+  (90 % against 63 %).
 
 Choose the recipe by what the product is about, and do not give every product the same grid.
 
@@ -58,7 +59,7 @@ user     ┌ table: what is moving now ─────────────�
 
 ## Recipe 2: the subject in the open
 
-(O, 7 references by 7 designers.) For products about one thing you can see: a patient, a building, a vehicle, a product, a
+(W, 5 references by 5 designers.) For products about one thing you can see: a patient, a building, a vehicle, a product, a
 team.
 
 ```
@@ -84,7 +85,7 @@ team.
 
 ## Recipe 3: frame and panel
 
-(Three references.) For documents, tables, prescriptions, briefs. An off-white frame carries the sidebar; one large white
+(3 references by 2 designers.) For documents, tables, prescriptions, briefs. An off-white frame carries the sidebar; one large white
 panel, inset 12 to 13 from the window, radius about 20, carries the work. Inside it blocks are white too, so they part by a
 faint edge, radius 13 to 17, and by hairline rows.
 
@@ -92,12 +93,15 @@ faint edge, radius 13 to 17, and by hairline rows.
 
 - **Blocks end where their content ends.** When neighbours differ in height, let the graphic grow, or stack two blocks
   beside the tall one. Never stretch a block around empty space.
-- Never a first row of four equal figures. If they really are equals, one is inverted (O: desktop
-  66 %) and the rest stay small.
-- **A figure that has a limit shows it** (W, 11 designers): "29 /30", "7.2 / 9 h", the limit small and grey on the same
+- Never a first row of four equal figures. If they really are equals, one is inverted (C: desktop
+  64 %) and the rest stay small.
+- **A figure that has a limit shows it** (W, 12 designers in all): "29 /30", "7.2 / 9 h", the limit small and grey on the same
   baseline. In a bar the limit or the reorder point is a tick.
 - The page title is a name at 24, without a greeting unless the product speaks to one person every day.
 - On desktop the sidebar stands on the ground. Recipe 2 takes the top pill, because the subject needs the width.
+- **Dark stage, light sheet** (W, 5 designers): the picture, the summary or the assistant stands on a near-black
+  part of the page, the work on a light sheet that lies on it or beside it. The change of ground says where to work. The
+  stage is then the view's one near-black block.
 
 ## On a phone
 

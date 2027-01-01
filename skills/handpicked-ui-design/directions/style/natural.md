@@ -1,22 +1,22 @@
 # Natural and warm
 
-Earth, paper, plants, skin, craft. Known from 12 references by 11 designers. Kinds seen in it: ecommerce (3), finance (3), landing_page (3), dashboard (2).
+Earth, paper, plants, skin, craft. Known from 14 references by 13 designers. Kinds most often seen in it: landing_page (5), ecommerce (4), finance (3), dashboard (2).
 
-**Set:** `data-ground="warm"` (59 % against 7 %), and a dark brand hue as `--ink` and `--commit`. Where the platform asks for a dark or black
+**Set:** `data-ground="warm"` (58 % against 6 %), and a dark brand hue as `--ink` and `--commit`. Where the platform asks for a dark or black
 ground, the warmth moves into the light tones: warm white for text, a tan or leaf tone for marks, a trace of brown in the
 blocks.
 
 ## What makes it
 
-- **No black at all** (59 % against 9 %): forest, plum, olive or brown stands wherever ink would,
-  the button included, at 12 : 1 on the ground.
+- **No black at all** (58 % against 10 %): forest, plum, olive or brown stands wherever ink would,
+  at 12 : 1 on the ground.
 - **The palette is a material.** Two or three tones you could find on one plant, one shelf or one packet. Take them from the
   photo of the product.
-- **One soft irregular line:** a wavy edge, a leaf cut out, a notch (68 % break the
+- **One soft irregular line:** a wavy edge, a leaf cut out, a notch (65 % break the
   rectangle once).
 - **Photographs in daylight,** skin, leaves, cloth, food, or drawings by one hand
-  (36 % against 6 %).
-- Colour fills surfaces (68 %), not lines.
+  (31 % against 7 %).
+- Colour fills surfaces (58 %), not lines.
 
 ## Touches that belong to it
 
