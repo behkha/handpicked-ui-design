@@ -1,0 +1,56 @@
+/* The list of all pairs. Colours, type, header and footer come from ../style.css. */
+
+html { scroll-behavior: auto; } /* who comes for one brief is there at once */
+:root { --mark: var(--ripe); --block: #fff; }
+.night { --mark: #FF8075; --block: #20222C; }
+
+.intro { padding: 128px var(--side) 0; }
+h1 { font-size: clamp(56px, 8.6vw, 128px); }
+.intro p { max-width: 62ch; margin-top: 18px; }
+.intro h1 + p { margin-top: 40px; }
+
+details { max-width: 80ch; margin-top: 18px; }
+summary { min-height: 44px; font-weight: 500; line-height: 44px; cursor: pointer; }
+pre { margin-top: 6px; padding: 24px 28px; border-radius: 20px; background: var(--block); font: 400 15px/1.6 var(--code); white-space: pre-wrap; }
+
+/* One pair: name, the page without, the page with, and the brief */
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: 14px 24px;
+  margin-top: 104px;
+  scroll-margin-top: 140px; /* clear of the header, also when the fonts come late and the text above gets shorter */
+}
+section:last-child { margin-bottom: 104px; }
+
+section h2 { grid-area: 1 / 1; font-size: 36px; line-height: 1.1; letter-spacing: -.03em; }
+section h2 span { display: block; margin-top: 6px; font: 400 18px/1.45 var(--text); letter-spacing: 0; opacity: .7; }
+section:target h2 { color: var(--mark); } /* the one the visitor came for */
+
+.brief { grid-area: 2 / 1; font-size: 16px; }
+.brief p { max-width: 62ch; overflow-wrap: anywhere; }
+.brief p + p { margin-top: 10px; }
+
+section > a { grid-row: 1 / span 2; text-decoration: none; }
+section > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+section > a.app { max-width: 300px; }
+section img { width: 100%; height: auto; border-radius: 20px; }
+section > a > span { display: block; padding-top: 8px; font-size: 17px; }
+
+@media (max-width: 960px) { /* name, both pages side by side, brief */
+  section { grid-template: auto auto auto / 1fr 1fr; gap: 12px 14px; margin-top: 72px; }
+  section h2 { grid-area: 1 / 1 / auto / -1; }
+  section > a { grid-row: 2; }
+  .brief { grid-area: 3 / 1 / auto / -1; margin-top: 6px; }
+  section img { border-radius: 14px; }
+}
+@media (max-width: 700px) {
+  .intro { padding-top: 88px; }
+  h1 { font-size: min(15vw, 74px); }
+  .intro h1 + p { margin-top: 26px; }
+  section h2 { font-size: 30px; }
+  section h2 span { font-size: 16px; }
+  section img { border-radius: 10px; }
+  pre { padding: 18px 20px; font-size: 13px; }
+}
