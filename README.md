@@ -1,10 +1,10 @@
-<a href="https://behkha.github.io/handpicked-ui-design/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/still.webp"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/line.webp" width="100%" alt="A line with two cherries sweeps over three pages. Left of it each page as the model builds it by itself, right of it the same page with this skill."></picture></a>
+<a href="https://behkha.github.io/handpicked-ui-design/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/orchard-still.webp"><img src="https://raw.githubusercontent.com/behkha/handpicked-ui-design/gh-pages/readme/orchard.webp" width="100%" alt="An orchard in morning mist. Red switches hang on the trees like fruit. Night falls, they light up, and the morning comes back. The picking is done."></picture></a>
 
 # Handpicked
 
 A UI design skill for Claude Code, Codex and other coding agents. Its rules are learned from designs picked by hand, and they change when the collection does.
 
-**[Grab the line yourself →](https://behkha.github.io/handpicked-ui-design/)**
+**[Walk into the orchard →](https://behkha.github.io/handpicked-ui-design/)**
 
 ## Before and after
 
