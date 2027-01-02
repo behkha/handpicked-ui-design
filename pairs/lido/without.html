@@ -4,199 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lido · Book a swim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b2b3c;--mute:#587180;--bg:#f3f6f4;--card:#fff;--pool:#0d86b8;--deep:#075d86;--sun:#ffc83d;--coral:#e4572e}
+:root{--ink:#0b2d3a;--mute:#5b747d;--paper:#f6f3ec;--line:#e2ddd0;--pool:#0f8fb0;--deep:#086a87;--sun:#ffd34e;--coral:#e4572e}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;background:#d9dcda;font-family:Figtree,system-ui,sans-serif;color:var(--ink)}
+body{min-height:100vh;display:grid;place-items:center;background:#d9dcdb;font-family:Figtree,-apple-system,sans-serif;color:var(--ink)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 button:disabled{cursor:default}
 button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.app{width:402px;height:874px;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
-h1,h2,.disp{font-family:'Bricolage Grotesque',Figtree,sans-serif}
-.status{height:50px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 36px;font-weight:700;font-size:16px}
-.view{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 16px}
-.view[hidden]{display:none}
-header{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 0 12px}
-h1{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1}
-header p{color:var(--mute);font-weight:500;margin-top:5px;font-size:14px}
+.app{width:402px;height:874px;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px #0b2d3a26}
+.status{height:54px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 44px;font-weight:700;font-size:17px}
+.view{flex:1;min-height:0;display:none;flex-direction:column;padding:0 20px}
+.view.on{display:flex}
+header{display:flex;justify-content:space-between;align-items:center;height:58px}
+h1{font:800 38px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-1.5px}
 .temps{display:flex;gap:6px}
-.temp{background:var(--card);border-radius:14px;padding:6px 10px;text-align:center;min-width:58px}
-.temp b{display:block;font-size:18px;line-height:1.15}
-.temp span{font-size:11px;color:var(--mute);font-weight:600}
-.temp.water{background:#d6eff7}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.day{height:58px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-.day small{font-size:11px;font-weight:600;color:var(--mute)}
-.day b{font-size:19px;line-height:1.2}
-.day[aria-pressed=true]{background:var(--ink);color:#fff}
-.day[aria-pressed=true] small{color:#b9d3df}
-.day.mine::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--coral)}
-.times{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 12px}
-.time{height:44px;border-radius:22px;border:1.5px solid #cbd8d8;font-weight:700;font-size:14px;line-height:1.05}
-.time[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
-.time:disabled{color:#8b9ca5;border-style:dashed}
-.time small{display:block;font-size:10px;font-weight:600}
-/* pool */
-.deck{flex:1;min-height:0;background:#e6dccb;border-radius:24px;padding:8px;display:flex;flex-direction:column}
-.speeds{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-bottom:6px;text-align:center;font-size:12px;font-weight:700;color:#6a5b41}
-.speeds span{border-bottom:2px solid #b7a584;padding-bottom:2px;margin:0 6px}
-.water-area{flex:1;display:grid;grid-template-columns:repeat(6,1fr);border-radius:16px;overflow:hidden;background:var(--pool);border:3px solid #fff;position:relative}
-.lane{position:relative;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0 9px;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34'%3E%3Cpath d='M0 17q15-7 30 0t30 0' fill='none' stroke='white' stroke-opacity='.11' stroke-width='2'/%3E%3C/svg%3E")}
-.lane+.lane::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:6px;z-index:1;background:repeating-linear-gradient(#fff 0 9px,var(--coral) 9px 18px);border-radius:3px}
-.num{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--deep);display:grid;place-items:center;font-weight:800;font-size:16px}
-.places{display:flex;flex-direction:column;gap:6px}
-.places i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
-.places i.taken{border:0;background:rgba(3,38,58,.42)}
-.count{text-align:center;line-height:1.05}
-.count b{font-size:24px;display:block;font-family:'Bricolage Grotesque',sans-serif}
-.count span{font-size:11px;font-weight:600;display:block}
-.lane.full{background:repeating-linear-gradient(135deg,#557b8d 0 7px,#4d7183 7px 14px)}
-.lane.full .count b{font-size:15px;line-height:24px}
-.lane[aria-pressed=true]{background-color:var(--sun);color:var(--ink)}
-.lane[aria-pressed=true] .num{background:var(--ink);color:#fff}
-.lane[aria-pressed=true] .places i{border-color:var(--ink)}
-.lane[aria-pressed=true] .places i.taken{background:rgba(11,43,60,.28)}
-.lane[aria-pressed=true] .places i.you{background:var(--ink)}
-.lane.yours{box-shadow:inset 0 0 0 3px var(--coral)}
-.next{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;margin-top:10px;padding:10px 14px;font-size:14px;width:100%;text-align:left}
-.next i{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none}
-.next em{margin-left:auto;font-style:normal;color:var(--deep);font-weight:700}
-.book{display:flex;align-items:center;gap:14px;padding:10px 0}
-.sum{flex:1;line-height:1.3}
-.sum b{font-size:22px;display:block}
-.sum span{font-size:13px;color:var(--mute);font-weight:500}
-.cta{height:54px;width:184px;border-radius:27px;background:var(--ink);color:#fff;font-weight:700;font-size:17px}
-.cta:disabled{background:#cbd6d8;color:#526873}
-nav{flex:none;height:84px;background:var(--card);border-top:1px solid #dde5e4;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:22px;position:relative}
-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:#718791}
-nav button[aria-current=page]{color:var(--deep)}
-nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.home{position:absolute;bottom:8px;left:134px;width:134px;height:5px;border-radius:3px;background:#0b1820;pointer-events:none}
-.scroll{overflow:auto;padding-top:4px}
-.scroll h1{margin-bottom:16px}
-.scroll h2{font-size:17px;margin:18px 0 8px}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:13px 16px;margin-bottom:8px}
-.row span{color:var(--mute);font-size:13px;display:block;margin-top:2px}
-.row strong{white-space:nowrap}
-.me{display:flex;gap:14px;align-items:center}
-.me svg{width:64px;height:64px;flex:none}
-.toast{position:absolute;left:16px;right:16px;top:52px;background:#12684a;color:#fff;border-radius:18px;padding:14px 18px;font-weight:600;z-index:5;transform:translateY(-140px);visibility:hidden;transition:.3s}
-.toast.on{transform:none;visibility:visible}
-@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.temp{display:flex;align-items:center;gap:6px;padding:6px 11px 6px 8px;border-radius:20px;background:#fff;font-size:13px;color:var(--mute)}
+.temp b{color:var(--ink);font-size:15px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+.day{height:58px;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:12px;color:var(--mute)}
+.day b{font:800 20px/1.1 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.day.on{background:var(--ink);color:#b9d3db}.day.on b{color:#fff}
+.day.mine::after{content:"";position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.time{height:44px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:14px;line-height:1.1}
+.time.on{background:var(--pool);border-color:var(--pool);color:#fff}
+.time:disabled{color:#9aa8ab;background:#ebe7dd;border-color:#ebe7dd}
+.time small{display:block;font-size:10.5px;font-weight:600}
+.sub{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 8px;font-size:13px;color:var(--mute)}
+.sub h2{font:600 18px "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.pool{background:#f1ead8;border-radius:22px;padding:7px;box-shadow:inset 0 0 0 1px var(--line)}
+.water{border-radius:16px;overflow:hidden;background:var(--pool)}
+.lane{display:grid;grid-template-columns:44px 1fr auto;align-items:center;width:100%;height:57px;color:#fff;text-align:left;position:relative;padding-right:12px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='57'%3E%3Cpath d='M4 16q11-7 22 0t22 0M46 38q10-6 20 0t20 0' fill='none' stroke='%23fff' stroke-opacity='.13' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lane+.lane::before{content:"";position:absolute;left:0;right:0;top:-3px;height:6px;z-index:2;background:repeating-linear-gradient(90deg,#fff 0 7px,#fff0 7px 9px,var(--coral) 9px 16px,#fff0 16px 18px);border-radius:3px}
+.no{font:800 24px "Bricolage Grotesque",sans-serif;text-align:center}
+.speed{font-weight:700;font-size:15px;line-height:1.2}
+.speed span{display:block;font-weight:500;font-size:12.5px;opacity:.9}
+.places{display:flex;gap:4px}
+.places i{width:10px;height:10px;border-radius:50%;background:#fff}
+.places i.taken{background:none;box-shadow:inset 0 0 0 1.5px #ffffff80}
+.lane.on{background-color:var(--sun);color:var(--ink)}
+.lane.on .places i{background:var(--ink)}
+.lane.on .places i.taken{background:none;box-shadow:inset 0 0 0 1.5px #0b2d3a66}
+.lane:disabled{background:repeating-linear-gradient(135deg,#5d8793 0 8px,#557f8b 8px 16px);color:#eef4f5}
+.lane:focus-visible{outline-offset:-5px}
+.mine-card{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:0 14px;height:46px;border-radius:14px;background:#fff;text-align:left;font-size:14px}
+.mine-card i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.mine-card span{flex:1}.mine-card em{font-style:normal;color:var(--deep);font-weight:700}
+.book{margin-top:auto;margin-bottom:10px;display:flex;align-items:center;gap:16px}
+.price b{display:block;font:800 26px/1 "Bricolage Grotesque",sans-serif}
+.price span{font-size:12.5px;color:var(--mute)}
+.cta{flex:1;height:56px;border-radius:18px;background:var(--ink);color:#fff;font-weight:700;font-size:17px}
+.cta:disabled{background:#c9c6bc;color:#49606a}
+.cta.done{background:#1c7a55;color:#fff}
+nav{height:84px;flex:none;border-top:1px solid var(--line);background:#fff;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 16px 26px;position:relative}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:600;color:#6d8289}
+nav button.on{color:var(--deep)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home{position:absolute;bottom:8px;left:134px;width:134px;height:5px;border-radius:3px;background:#000}
+.card{background:#fff;border-radius:18px;padding:16px;margin-top:10px;display:flex;gap:14px;align-items:center}
+.card .d{width:54px;text-align:center;font-size:12px;color:var(--mute)}
+.card .d b{display:block;font:800 26px/1 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.card strong{display:block;font-size:16px}.card p{font-size:13.5px;color:var(--mute)}
+.avatar{width:64px;height:64px;flex:none;border-radius:50%}
+.rows{background:#fff;border-radius:18px;margin-top:16px;padding:0 16px}
+.rows div{display:flex;justify-content:space-between;padding:15px 0;font-size:15px}
+.rows div+div{border-top:1px solid var(--line)}
+.rows span{color:var(--mute)}
 </style>
 </head>
 <body>
 <main class="app">
-  <div class="status"><span>9:41</span>
-    <svg width="68" height="13" viewBox="0 0 68 13" fill="#0b2b3c" aria-hidden="true"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3zM31 13l-3-3.5a4.5 4.5 0 016 0zM25 6a9 9 0 0112 0l-1.7 2a6.5 6.5 0 00-8.6 0z"/><rect x="43" y="1" width="21" height="11" rx="3" fill="none" stroke="#0b2b3c" opacity=".4"/><rect x="45" y="3" width="15" height="7" rx="1.5"/><path d="M66 4.5v4q2-.5 2-2t-2-2z" opacity=".4"/></svg>
+ <div class="status"><span>9:41</span>
+  <svg width="72" height="13" viewBox="0 0 72 13" fill="#0b2d3a" aria-hidden="true"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M33 13l-3-3.500a4.500 4.500 0 016 0zM26 5.500a10 10 0 0114 0l-2 2.300a7 7 0 00-10 0z"/><rect x="46.500" y=".5" width="22" height="12" rx="3.500" fill="none" stroke="#0b2d3a" opacity=".4"/><rect x="48.500" y="2.500" width="17" height="8" rx="2"/><path d="M70 4.500v4q2-.5 2-2t-2-2z"/></svg>
+ </div>
+
+ <section class="view on" id="book">
+  <header>
+   <h1>Lido</h1>
+   <div class="temps">
+    <div class="temp"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0f8fb0" stroke-width="2" stroke-linecap="round"><path d="M1 7q2-2.500 4 0t4 0 4 0 4 0M1 13q2-2.500 4 0t4 0 4 0 4 0"/></svg>Water <b>19°</b></div>
+    <div class="temp"><svg width="18" height="18" viewBox="0 0 18 18" stroke="#e9a800" stroke-width="1.800" stroke-linecap="round"><circle cx="9" cy="9" r="3.500" fill="#ffd34e"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.300 3.300l1.400 1.400M13.300 13.300l1.400 1.400M3.300 14.700l1.400-1.400M13.300 4.700l1.400-1.400"/></svg>Air <b>22°</b></div>
+   </div>
+  </header>
+  <div class="days" id="days"></div>
+  <div class="times" id="times"></div>
+  <div class="sub"><h2>Pick a lane</h2><span>Dots show free places</span></div>
+  <div class="pool"><div class="water" id="lanes"></div></div>
+  <button class="mine-card" data-go="swims"><i></i><span>Your swim: <b>Sun 09:00</b>, lane 4</span><em>View</em></button>
+  <div class="book">
+   <div class="price"><b>€4.50</b><span>per swim</span></div>
+   <button class="cta" id="cta"></button>
   </div>
+ </section>
 
-  <section class="view" id="v-book">
-    <header>
-      <div><h1>Lido</h1><p id="date"></p></div>
-      <div class="temps">
-        <div class="temp water"><b id="tw"></b><span>Water</span></div>
-        <div class="temp"><b id="ta"></b><span>Air</span></div>
-      </div>
-    </header>
-    <div class="days" id="days" role="group" aria-label="Day"></div>
-    <div class="times" id="times" role="group" aria-label="Time"></div>
-    <div class="deck">
-      <div class="speeds"><span>Slow</span><span>Medium</span><span>Fast</span></div>
-      <div class="water-area" id="lanes" role="group" aria-label="Lane"></div>
-    </div>
-    <button class="next" id="next" data-go="swims"></button>
-    <div class="book">
-      <div class="sum" id="sum" aria-live="polite"></div>
-      <button class="cta" id="cta"></button>
-    </div>
-  </section>
+ <section class="view" id="swims">
+  <header><h1>Swims</h1></header>
+  <div id="list"></div>
+ </section>
 
-  <section class="view scroll" id="v-swims" hidden><h1>Swims</h1><div id="list"></div></section>
+ <section class="view" id="profile">
+  <header><h1>Profile</h1></header>
+  <div class="card">
+   <svg class="avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#0f8fb0"/><circle cx="32" cy="34" r="16" fill="#f2c7a2"/><path d="M15 31c0-23 34-23 34 0-11-7-23-7-34 0z" fill="#e4572e"/><path d="M21 34h22" stroke="#0b2d3a" stroke-width="2"/><circle cx="26" cy="34" r="4" fill="#bfe6f0" stroke="#0b2d3a" stroke-width="2"/><circle cx="38" cy="34" r="4" fill="#bfe6f0" stroke="#0b2d3a" stroke-width="2"/><path d="M28 43q4 3 8 0" fill="none" stroke="#0b2d3a" stroke-width="2" stroke-linecap="round"/></svg>
+   <div><strong>Robin Marsh</strong><p>robin.marsh@example.com</p></div>
+  </div>
+  <div class="rows">
+   <div>Usual lane speed<span>Medium</span></div>
+   <div>Payment<span>Card ending 4821</span></div>
+   <div>Swim reminders<span>1 hour before</span></div>
+  </div>
+ </section>
 
-  <section class="view scroll" id="v-profile" hidden>
-    <h1>Profile</h1>
-    <div class="row" style="justify-content:flex-start"><div class="me">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#0d86b8"/><circle cx="32" cy="29" r="13" fill="#f2c4a0"/><path d="M19 27a13 13 0 0126 0q-13-7-26 0z" fill="#e4572e"/><path d="M0 46q8-6 16 0t16 0 16 0 16 0v18H0z" fill="#bfe7f3"/></svg>
-      <div><b>Robin Hartley</b><span>Member since May 2024</span></div></div></div>
-    <h2>This season</h2>
-    <div class="row"><div>Swims<span>Since the pool opened on 2 May</span></div><strong>14</strong></div>
-    <div class="row"><div>Usual lane<span>Medium</span></div><strong>Lane 4</strong></div>
-    <h2>Account</h2>
-    <div class="row"><div>Payment<span>Apple Pay</span></div></div>
-    <div class="row"><div>Free cancellation<span>Up to 2 hours before your swim</span></div></div>
-  </section>
-
-  <nav>
-    <button data-go="book" aria-current="page"><svg viewBox="0 0 24 24"><path d="M2 15q3-3 5 0t5 0 5 0 5 0M2 20q3-3 5 0t5 0 5 0 5 0M8 11l5-4 4 4"/><circle cx="17" cy="5" r="2"/></svg>Book</button>
-    <button data-go="swims"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l3 2 5-4"/></svg>Swims</button>
-    <button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/></svg>Profile</button>
-    <div class="home"></div>
-  </nav>
-  <div class="toast" id="toast" role="status"></div>
+ <nav>
+  <button class="on" data-go="book"><svg viewBox="0 0 24 24"><path d="M2 14q2.500-2.500 5 0t5 0 5 0 5 0M2 20q2.500-2.500 5 0t5 0 5 0 5 0M7 11V5a2 2 0 014 0M15 11V5a2 2 0 014 0M11 8h4"/></svg>Book</button>
+  <button data-go="swims"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8.500 15.500l2.500 2 4.500-4"/></svg>Swims</button>
+  <button data-go="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg>Profile</button>
+  <span class="home"></span>
+ </nav>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-const DAYS=[['Fri',12,'Friday',19,22],['Sat',13,'Saturday',19,21],['Sun',14,'Sunday',20,24],['Mon',15,'Monday',20,25],['Tue',16,'Tuesday',20,23],['Wed',17,'Wednesday',19,18],['Thu',18,'Thursday',19,20]];
-const TIMES=['07:00','08:00','09:00','12:00','17:00','18:00'];
-const CAP=[8,8,8,8,6,6], SPEED=['slow','slow','medium','medium','fast','fast'];
-const BASE={'07:00':[0,0,0,0,0,0],'08:00':[5,3,2,6,1,0],'09:00':[6,4,5,3,2,1],'12:00':[2,1,4,3,3,2],'17:00':[3,2,1,2,0,1],'18:00':[7,5,4,5,4,3]};
-const bookings=[{d:2,t:'09:00',l:3}];
-let day=0,time='08:00',lane=3;
 
-// free places; Friday is the given data, other days are shifted copies
+<script>
+const $=s=>document.querySelector(s);
+const DAYS=[["Fri",12,"Friday"],["Sat",13,"Saturday"],["Sun",14,"Sunday"],["Mon",15,"Monday"],["Tue",16,"Tuesday"],["Wed",17,"Wednesday"]];
+const TIMES=["07:00","08:00","09:00","12:00","17:00","18:00"];
+const LANES=[["Slow",8],["Slow",8],["Medium",8],["Medium",8],["Fast",6],["Fast",6]];
+const BASE=[5,3,2,6,1,0];
+const swims=[{d:2,t:"09:00",l:4}];
+let day=0,time="08:00",lane=4;
+
+// Free places: Friday 08:00 is the real figure; other slots are sample data.
 function free(d,t,l){
-  if(t==='07:00')return 0;
-  let n=BASE[t][l];
-  if(d) n=(n+d*(l+2))%(CAP[l]+1);
-  if(bookings.some(b=>b.d===d&&b.t===t&&b.l===l&&b.fresh)) n--;
+  if(d===0&&t==="07:00")return 0;
+  const i=TIMES.indexOf(t),max=LANES[l-1][1];
+  let n=d===0&&t==="08:00"?BASE[l-1]:(BASE[l-1]+d*2+i*3+l)%(max+1);
+  if(swims.some(s=>s.booked&&s.d===d&&s.t===t&&s.l===l))n--;
   return Math.max(0,n);
 }
-const at=(d,t)=>bookings.find(b=>b.d===d&&b.t===t);
-const label=d=>`${DAYS[d][2]} ${DAYS[d][1]} June`;
+const full=(d,t)=>LANES.every((_,i)=>!free(d,t,i+1));
+const mine=()=>swims.find(s=>s.d===day&&s.t===time);
 
 function render(){
-  const D=DAYS[day], mine=at(day,time);
-  if(mine) lane=mine.l; else if(lane!==null&&!free(day,time,lane)) lane=null;
-  $('date').textContent=label(day);
-  $('tw').textContent=D[3]+' °C'; $('ta').textContent=D[4]+' °C';
-  $('days').innerHTML=DAYS.map((x,i)=>{const m=bookings.some(b=>b.d===i);return `<button class="day${m?' mine':''}" data-day="${i}" aria-pressed="${i===day}" aria-label="${label(i)}${m?', you have a swim':''}"><small>${x[0]}</small><b>${x[1]}</b></button>`}).join('');
-  $('times').innerHTML=TIMES.map(t=>{const full=CAP.every((_,l)=>!free(day,t,l))&&!at(day,t);return `<button class="time" data-time="${t}" aria-pressed="${t===time}" ${full?'disabled':''}>${t}${full?'<small>Full</small>':''}</button>`}).join('');
-  $('lanes').innerHTML=CAP.map((c,l)=>{
-    const n=free(day,time,l), sel=l===lane, yours=mine&&mine.l===l, full=!n&&!yours;
-    const dots=Array.from({length:c},(_,i)=>`<i class="${i<c-n?(yours&&i===c-n-1?'you':'taken'):''}"></i>`).join('');
-    return `<button class="lane${full?' full':''}${yours?' yours':''}" data-lane="${l}" aria-pressed="${sel}" ${full||mine?'disabled':''} aria-label="Lane ${l+1}, ${SPEED[l]}, ${full?'full':n+' of '+c+' places free'}">
-      <span class="num">${l+1}</span><span class="places">${dots}</span>
-      <span class="count">${yours?'<b style="font-size:15px;line-height:24px">You</b><span>booked</span>':full?'<b>Full</b><span>0 of '+c+'</span>':`<b>${n}</b><span>of ${c} free</span>`}</span></button>`}).join('');
-  const up=[...bookings].sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t))[0];
-  $('next').innerHTML=`<i></i><span><b>${DAYS[up.d][2]} ${up.t}</b> · Lane ${up.l+1}</span><em>Your swim ›</em>`;
-  $('sum').innerHTML=mine?`<b class="disp">Booked</b><span>${D[0]} ${time} · Lane ${mine.l+1}</span>`
-    :`<b class="disp">€4.50</b><span>${lane===null?'Pick a free lane':`${D[0]} ${time} · Lane ${lane+1}, ${SPEED[lane]}`}</span>`;
-  const c=$('cta'); c.disabled=!!mine||lane===null;
-  c.textContent=mine?"You're swimming":lane===null?'Choose a lane':'Book lane '+(lane+1);
-  $('list').innerHTML='<h2 style="margin-top:0">Coming up</h2>'+[...bookings].sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t)).map(b=>`<div class="row"><div><b>${label(b.d)}</b><span>${b.t} · Lane ${b.l+1}, ${SPEED[b.l]}</span></div><strong>€4.50</strong></div>`).join('')+
-    '<h2>Past</h2>'+[['Wednesday 10 June','08:00 · Lane 4, medium'],['Sunday 7 June','09:00 · Lane 4, medium'],['Thursday 4 June','18:00 · Lane 3, medium']].map(p=>`<div class="row"><div><b>${p[0]}</b><span>${p[1]}</span></div><strong>€4.50</strong></div>`).join('');
+  $("#days").innerHTML=DAYS.map((d,i)=>{const m=swims.some(s=>s.d===i);
+    return `<button class="day ${i===day?"on":""} ${m?"mine":""}" data-day="${i}" aria-pressed="${i===day}" aria-label="${d[2]} ${d[1]} June${m?", you have a swim":""}">${d[0]}<b>${d[1]}</b></button>`}).join("");
+  $("#times").innerHTML=TIMES.map(t=>{const f=full(day,t);
+    return `<button class="time ${t===time?"on":""}" data-time="${t}" aria-pressed="${t===time}" ${f?"disabled":""}>${t}${f?"<small>Full</small>":""}</button>`}).join("");
+  const m=mine();
+  if(lane&&!free(day,time,lane)&&!(m&&m.l===lane))lane=0;
+  $("#lanes").innerHTML=LANES.map(([speed,max],i)=>{
+    const l=i+1,n=free(day,time,l),yours=m&&m.l===l,on=m?yours:lane===l;
+    return `<button class="lane ${on?"on":""}" data-lane="${l}" aria-pressed="${on}" ${!n&&!yours?"disabled":""}>
+      <span class="no">${l}</span>
+      <span class="speed">${speed}<span>${yours?"Your place":n?`${n} of ${max} free`:"Full"}</span></span>
+      <span class="places" aria-hidden="true">${Array.from({length:max},(_,k)=>`<i class="${k<n?"":"taken"}"></i>`).join("")}</span></button>`}).join("");
+  const c=$("#cta");
+  c.className="cta"+(m?" done":"");
+  c.disabled=!!m||!lane;
+  c.textContent=m?`✓ Booked: lane ${m.l}, ${time}`:lane?`Book lane ${lane}, ${time}`:"Choose a lane";
+  $("#list").innerHTML=[...swims].sort((a,b)=>a.d-b.d||a.t.localeCompare(b.t)).map(s=>
+    `<div class="card"><div class="d">${DAYS[s.d][0]}<b>${DAYS[s.d][1]}</b>June</div><div><strong>${s.t}, lane ${s.l}</strong><p>${LANES[s.l-1][0]} lane · ${DAYS[s.d][2]}</p></div></div>`).join("");
 }
-let timer;
-document.querySelector('.app').addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b||b.disabled)return;
-  const s=b.dataset;
-  if(s.go){
-    ['book','swims','profile'].forEach(v=>$('v-'+v).hidden=v!==s.go);
-    document.querySelectorAll('nav button').forEach(n=>n.dataset.go===s.go?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
-    return;
-  }
-  if(s.day) day=+s.day;
-  if(s.time) time=s.time;
-  if(s.lane) lane=+s.lane;
-  if(b.id==='cta'){
-    bookings.push({d:day,t:time,l:lane,fresh:true});
-    $('toast').textContent=`Lane ${lane+1} is yours, ${DAYS[day][2]} at ${time}.`;
-    $('toast').classList.add('on'); clearTimeout(timer);
-    timer=setTimeout(()=>$('toast').classList.remove('on'),2800);
-  }
+function go(v){
+  document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id===v));
+  document.querySelectorAll("nav button").forEach(e=>e.classList.toggle("on",e.dataset.go===v));
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.go)return go(d.go);
+  if(d.day){day=+d.day;if(full(day,time))time=TIMES.find(t=>!full(day,t))}
+  else if(d.time)time=d.time;
+  else if(d.lane){if(mine())return;lane=+d.lane}
+  else if(b.id==="cta")swims.push({d:day,t:time,l:lane,booked:true});
   render();
 });
 render();

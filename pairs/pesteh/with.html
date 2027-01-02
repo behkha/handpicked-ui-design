@@ -3,300 +3,290 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پسته</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400..600&display=swap" rel="stylesheet">
+<title>پسته | خانه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;450;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ground:#F4F2EC; --block:#FFFFFF; --inset:#ECE9E1;
-  --ink:#171810; --ink-2:#57574C; --ink-3:#696A5E; --hairline:rgb(23 24 16/.09);
-  --accent:#96B53C; --accent-ink:#4C6212; --accent-tint:#EAF0D6;
+  --ground:#F2F3EE; --block:#FFFFFF; --inset:#E9EBE2;
+  --ink:#151710; --ink-2:#53564A; --ink-3:#666A5C;
+  --hairline:rgb(21 23 16/.09);
+  --pista:#B9D46A; --pista-deep:#6F8F23; --pista-ink:#4C6414; --pista-tint:#EEF4D9;
+  --quiet:#CBD0BC; --bad:#A8231B;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;background:#D7D7D5;font-family:Vazirmatn,system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.7}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body{min-height:100vh;display:grid;place-items:center;background:#D9DAD5;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.6}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.screen{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground)}
+.screen{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground);isolation:isolate}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.status{position:absolute;inset:0 0 auto;height:47px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:16px;font-weight:600;background:var(--ground);z-index:3}
-.status svg{width:66px;height:13px;fill:var(--ink);stroke:none}
-.view{position:absolute;inset:47px 0 0;overflow-y:auto;padding:0 20px 116px;scrollbar-width:none}
-.view::-webkit-scrollbar{display:none}
-.top{display:flex;justify-content:space-between;align-items:center;height:56px}
-.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:600}
-.brand svg{width:30px;height:30px;stroke:none}
+.status{position:absolute;inset:0 0 auto;height:50px;direction:ltr;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0;font-weight:600;font-size:16px;z-index:3;background:var(--ground)}
+.view{position:absolute;inset:50px 0 0;overflow-y:auto;padding:0 20px 112px;scrollbar-width:none}
+.view[hidden]{display:none}
+header{height:50px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:600}
 h1{font-size:24px;font-weight:500}
 .disc{width:44px;height:44px;border-radius:99px;background:var(--block);display:grid;place-items:center;flex:none}
-.disc svg{width:22px;height:22px}
 
-.balance{padding-top:8px}
-.label{font-size:13px;color:var(--ink-2)}
-.figure{font-size:48px;font-weight:450;line-height:1.3;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.balance{padding:0 0 8px}
+.balance p{font-size:13px;color:var(--ink-2)}
+.figure{font-size:52px;font-weight:450;line-height:1.3;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .figure small{font-size:18px;font-weight:400;color:var(--ink-3)}
-.commit{width:100%;height:56px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex:none;transition:scale .16s}
-.commit:active{scale:.98}
-.commit:disabled{background:var(--inset);color:var(--ink-3);cursor:default}
-.commit svg{width:20px;height:20px}
+.actions{display:flex;gap:8px}
+.actions button{height:52px;border-radius:99px;font-weight:500;display:flex;align-items:center;gap:10px}
+.send{flex:1;background:var(--ink);color:#fff;padding:0 22px 0 6px;justify-content:space-between}
+.send span{width:40px;height:40px;border-radius:99px;background:var(--pista);color:var(--ink);display:grid;place-items:center}
+.actions .recv{background:var(--block);padding:0 24px}
 
 .block{background:var(--block);border-radius:24px;padding:16px}
-.month{margin-top:16px}
-.row-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-h2{font-size:15px;font-weight:500}
-.spent{font-size:13px;color:var(--ink-3);white-space:nowrap}
-.spent b{font-size:22px;font-weight:500;color:var(--ink);margin-inline-end:2px}
-.meter{display:flex;gap:3px;height:10px;margin-top:8px;direction:rtl}
-.meter i{flex:1;border-radius:3px;background:var(--inset)}
-.meter i.on{background:var(--accent)}
-.week-t{margin-top:16px;padding-top:12px;border-top:1px solid var(--hairline)}
-.week-t span{font-size:13px;color:var(--ink-3)}
-.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
-.day{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--ink-2);border-radius:12px}
-.track{width:100%;height:112px;padding-top:22px}
-.well{height:90px;position:relative;background:var(--inset);border-radius:12px}
-.well i{position:absolute;inset:auto 0 0;height:var(--v);border-radius:12px;background:#C9C6BA;transition:background .16s}
-.well b{position:absolute;inset-inline:-6px;bottom:calc(var(--v) + 2px);text-align:center;font-size:13px;font-weight:600;color:var(--ink);visibility:hidden;white-space:nowrap}
-.day[aria-pressed=true]{color:var(--ink);font-weight:600}
-.day[aria-pressed=true] i{background:var(--accent)}
-.day[aria-pressed=true] b{visibility:visible}
-.day span{margin-top:4px;white-space:nowrap}
+.spend{margin-top:12px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2{font-size:16px;font-weight:500}
+.muted{font-size:13px;color:var(--ink-3)}
+.left{font-size:13px;font-weight:500;color:var(--pista-ink);background:var(--pista-tint);border-radius:99px;padding:1px 10px}
+.total{margin-top:6px;font-size:24px;font-weight:450;line-height:1.5}
+.total small{font-size:13px;color:var(--ink-3);font-weight:400}
+.meter{height:10px;border-radius:99px;background:var(--inset);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:70.4%;border-radius:99px;background:var(--pista-deep)}
+.weekhead{margin-top:12px;padding-top:8px;border-top:1px solid var(--hairline)}
+.weekhead h3{font-size:13px;font-weight:500}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;list-style:none}
+.bars li{display:flex;flex-direction:column;align-items:center}
+.col{height:100px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col b{font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.7}
+.col i{width:30px;height:calc(var(--h)*.9);border-radius:12px;background:var(--quiet)}
+.bars .now i{background:var(--pista-deep)}
+.bars .now b{color:var(--ink);font-weight:600}
+.day{font-size:12px;color:var(--ink-3);margin-top:4px}
+.now .day{color:var(--ink);font-weight:600}
 
-.group{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 6px}
-.group span{font-size:13px;color:var(--ink-3)}
-.list{list-style:none;background:var(--block);border-radius:24px;padding:4px 14px}
-.list li,.list .item{display:flex;align-items:center;gap:12px;min-height:64px}
+.group{margin:10px 4px 4px}
+.list{list-style:none;padding:4px 16px}
+.list li{display:flex;align-items:center;gap:12px;height:58px}
 .list li+li{border-top:1px solid var(--hairline)}
-.ic{width:42px;height:42px;border-radius:99px;background:var(--inset);display:grid;place-items:center;flex:none;font-weight:500}
-.ic svg{width:21px;height:21px}
-.who{flex:1;min-width:0;line-height:1.5;text-align:start}
-.who p{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who small{display:block;font-size:12px;color:var(--ink-3)}
-.amt{font-size:16px;white-space:nowrap}
-.in .amt{color:var(--accent-ink);font-weight:600}
-.in .ic{background:var(--accent-tint);color:var(--accent-ink)}
+.ic{width:42px;height:42px;border-radius:99px;background:var(--inset);display:grid;place-items:center;flex:none}
+.name{flex:1;min-width:0;line-height:1.5}
+.name b{display:block;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name span{font-size:12px;color:var(--ink-3)}
+.amt{font-size:15px;font-weight:500;white-space:nowrap}
+.amt.in{color:var(--pista-ink);background:var(--pista-tint);border-radius:99px;padding:0 10px}
 
-.dock{position:absolute;bottom:20px;inset-inline:36px;height:66px;border-radius:99px;background:var(--ink);display:flex;padding:5px;gap:4px;z-index:4}
-.dock button{flex:1;border-radius:99px;color:#C9CABD;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.5}
-.dock svg{width:22px;height:22px}
-.dock button[aria-current=page]{background:var(--accent);color:var(--ink);font-weight:600}
-.dock :focus-visible{outline-color:#fff;outline-offset:-4px}
-.fade{position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,var(--ground) 80%);pointer-events:none;z-index:2}
+nav{position:absolute;z-index:4;inset:auto 20px 20px;height:66px;border-radius:99px;background:var(--ink);display:grid;grid-template-columns:repeat(3,1fr);padding:5px;gap:4px}
+nav button{color:#D5D8CC;border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.5;gap:1px}
+nav button[aria-current]{background:var(--pista);color:var(--ink);font-weight:600}
+.fade{position:absolute;z-index:2;inset:auto 0 0;height:104px;background:linear-gradient(transparent,var(--ground) 80%);pointer-events:none}
 
-.bank{height:206px;border-radius:24px;padding:20px 22px;margin-top:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);color:var(--f)}
-.bank svg.art{position:absolute;left:-30px;bottom:-46px;width:170px;height:170px;stroke:none;opacity:.2;rotate:-24deg}
-.bank .row-t{position:relative}
-.bank .no{direction:ltr;font-size:22px;letter-spacing:2px;text-align:center;position:relative;white-space:nowrap}
-.bank small{font-size:13px}
-.rows{margin-top:16px}
-.rows button.item{width:100%}
-.rows .chev{width:18px;height:18px;color:var(--ink-3)}
-.me{display:flex;flex-direction:column;align-items:center;margin:8px 0 4px}
-.me .ic{width:84px;height:84px;font-size:30px;background:var(--accent-tint)}
-.me p{font-size:20px;font-weight:500;margin-top:8px}
+/* cards */
+.card{height:212px;border-radius:24px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:12px;position:relative;overflow:hidden}
+.card.a{background:var(--pista)}
+.card.b{background:var(--ink);color:#fff}
+.card svg.deco{position:absolute;left:-26px;bottom:-34px;width:150px;height:150px;opacity:.35}
+.card .num{direction:ltr;text-align:right;font-size:22px;letter-spacing:.06em}
+.chip{width:38px;height:28px;border-radius:7px;background:linear-gradient(90deg,transparent 48%,rgb(0 0 0/.25) 48% 52%,transparent 52%),#E4CF85}
+.list a,.list button.li{color:inherit}
+.who{display:flex;flex-direction:column;align-items:center;padding:12px 0 20px}
+.who .av{width:80px;height:80px;border-radius:99px;background:var(--pista);display:grid;place-items:center;font-size:30px;margin-bottom:8px}
+.who span{font-size:13px;color:var(--ink-3)}
 
-.veil{position:absolute;inset:0;background:rgb(23 24 16/.4);z-index:5}
-.sheet{position:absolute;inset:auto 0 0;background:var(--ground);border-radius:32px 32px 0 0;padding:8px 20px 24px;z-index:6;animation:up .32s var(--ease)}
-@keyframes up{from{translate:0 100%}}
-.grab{width:40px;height:5px;border-radius:9px;background:#C9C6BA;margin:0 auto 6px}
-.people{display:flex;justify-content:space-between;margin:12px 0}
-.people button{width:80px;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:16px;padding:4px 0}
-.people .ic{width:52px;height:52px;background:var(--block);border:2px solid transparent}
-.people [aria-pressed=true]{color:var(--ink);font-weight:600}
-.people [aria-pressed=true] .ic{border-color:var(--ink)}
-.amount{justify-content:center;min-height:66px;margin-top:4px}
-.amount.zero span{color:var(--ink-3)}
-.note{text-align:center;font-size:13px;color:var(--ink-2);min-height:22px}
-.note.bad{color:#A8231B}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr;margin-top:10px}
-.keys button{height:54px;border-radius:16px;background:var(--block);font-size:24px;display:grid;place-items:center}
-.keys svg{width:26px;height:26px}
-.toast{position:absolute;bottom:100px;inset-inline:20px;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-size:14px;text-align:center;z-index:4}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* sheet */
+.scrim{position:absolute;inset:0;z-index:5;background:rgb(21 23 16/.4)}
+.sheet{position:absolute;z-index:6;inset:auto 8px 8px;background:var(--ground);border-radius:32px;padding:12px 16px 16px}
+.scrim[hidden],.sheet[hidden],.toast[hidden]{display:none}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheethead button{min-width:60px;height:44px;text-align:right}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:0}
+.people label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;padding:8px 0;border-radius:16px;cursor:pointer;position:relative}
+.people input{position:absolute;opacity:0}
+.people i{width:48px;height:48px;border-radius:99px;background:var(--inset);display:grid;place-items:center;font-style:normal;font-size:18px}
+.people label:has(:checked){background:var(--block)}
+.people label:has(:checked) i{background:var(--pista)}
+.people label:has(:focus-visible){outline:2px solid var(--ink)}
+.field{margin-top:12px;text-align:center}
+.field label{font-size:13px;color:var(--ink-2)}
+.field input{width:100%;border:0;background:none;text-align:center;font-size:45px;line-height:1.4;outline-offset:0;border-radius:16px}
+.field input::placeholder{color:#8B8F80}
+.note{text-align:center;font-size:13px;color:var(--ink-2);min-height:22px;margin-bottom:10px}
+.note.err{color:var(--bad)}
+.go{width:100%;height:56px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500}
+.toast{position:absolute;z-index:7;inset:auto 20px 96px;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-size:14px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.sheet:not([hidden]){animation:up .32s var(--ease)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="pista" viewBox="0 0 32 32"><g transform="rotate(32 16 16)"><ellipse cx="16" cy="16" rx="9.5" ry="14" fill="#D9BF92"/><path d="M16 3.5C9.5 8 9.5 24 16 28.500C23.500 24 23.500 8 16 3.500Z" fill="#96B53C"/><path d="M16 6c-3 5-3 15 0 20" stroke="#7A3F55" stroke-width="1.600" fill="none"/></g></symbol>
-  <symbol id="home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
-  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.800"/><path d="M5 20c.8-4 3.600-5.500 7-5.500s6.200 1.500 7 5.500"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
-  <symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 10c2 3 5.200 5 9 5s7-2 9-5M12 15v3M6.500 13.500 5 16M17.500 13.500 19 16"/></symbol>
-  <symbol id="send" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></symbol>
-  <symbol id="recv" viewBox="0 0 24 24"><path d="M7 7l10 10M17 8v9H8"/></symbol>
-  <symbol id="basket" viewBox="0 0 24 24"><path d="M3.500 10h17l-1.700 8.500a2 2 0 0 1-2 1.500H7.200a2 2 0 0 1-2-1.500zM8 10l3-6M16 10l-3-6M9.500 14v2M14.500 14v2"/></symbol>
-  <symbol id="bread" viewBox="0 0 24 24"><path d="M4 17C3 12 7 6 13 4.500c5-1 8 2 7 6-1.500 5-7 9.500-12 9.500-2.500 0-3.700-1-4-3z"/><path d="M9 11h.01M13 9h.01M12 14h.01M16 11h.01M8 16h.01"/></symbol>
-  <symbol id="cake" viewBox="0 0 24 24"><path d="M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M3.500 20h17M5 15c2.300 2.200 4.700 2.200 7 0 2.300 2.200 4.700 2.200 7 0M12 11V8M12 5v.01"/></symbol>
-  <symbol id="pharm" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></symbol>
-  <symbol id="car" viewBox="0 0 24 24"><path d="M4 17v-5l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v5zM4 12h16M7 17v2M17 17v2M7.500 14.500h.01M16.500 14.500h.01"/></symbol>
-  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zm0 0v13"/></symbol>
-  <symbol id="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
-  <symbol id="del" viewBox="0 0 24 24"><path d="M9 6h10a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 19 18H9l-6-6zM11.500 9.500l5 5M16.500 9.500l-5 5"/></symbol>
+  <symbol id="pista" viewBox="0 0 32 32">
+    <g transform="rotate(35 16 16)">
+      <ellipse cx="16" cy="16" rx="10" ry="14" fill="#E6CF9F"/>
+      <path d="M16 3C9.500 10 9.500 22 16 29C22.500 22 22.500 10 16 3Z" fill="#7E9E2B"/>
+      <path d="M16 5c-2 7-2 15 0 22" fill="none" stroke="#C4DC72" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 3C11.500 10 11.500 16 13.500 20" fill="none" stroke="#8C5A6B" stroke-width="1.800" stroke-linecap="round"/>
+    </g>
+  </symbol>
 </svg>
 
-<div class="screen">
-  <div class="status" aria-hidden="true"><span>۹:۴۱</span>
-    <svg viewBox="0 0 66 13" direction="ltr"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3zM24 4q7-7 14 0l-2 2q-5-5-10 0zM28 8q3-3 6 0l-3 4z"/><rect x="43" y="1" width="20" height="11" rx="3"/><rect x="64" y="4.500" width="2" height="4"/></svg>
+<main class="screen">
+  <div class="status" aria-hidden="true">
+    <span>۹:۴۱</span>
+    <svg width="68" height="14" viewBox="0 0 68 14" fill="#151710"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M24 5q8-7 16 0l-2 2q-6-5-12 0zM28 9q4-4 8 0l-4 4z"/><rect x="45" y="1" width="20" height="12" rx="3.500"/><rect x="66" y="5" width="2" height="4" rx="1"/></svg>
   </div>
 
-  <main class="view" id="v-home">
-    <header class="top">
-      <div class="brand"><svg><use href="#pista"/></svg>پسته</div>
-      <button class="disc" id="eye" aria-pressed="false" aria-label="پنهان کردن مبلغ‌ها"><svg><use href="#eye"/></svg></button>
+  <section class="view" id="home" aria-label="خانه">
+    <header>
+      <div class="brand"><svg width="32" height="32" aria-hidden="true"><use href="#pista"/></svg>پسته</div>
+      <button class="disc" id="eye" aria-pressed="false" aria-label="پنهان کردن مبلغ‌ها"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </header>
-    <section class="balance">
-      <p class="label">موجودی</p>
-      <p class="figure"><span id="bal" data-m></span><small>تومان</small></p>
+    <div class="balance">
+      <p>موجودی</p>
+      <div class="figure"><span id="bal" data-money>۱۲٬۴۸۰٬۳۵۰</span><small>تومان</small></div>
+    </div>
+    <div class="actions">
+      <button class="send" id="open">ارسال پول<span><svg class="i" viewBox="0 0 24 24"><path d="M17 17 7 7M7 15V7h8"/></svg></span></button>
+      <button class="recv" id="recv"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>دریافت</button>
+    </div>
+
+    <section class="block spend" aria-labelledby="sp">
+      <div class="row"><h2 id="sp">خرج دی</h2><span class="left"><span data-money>۲٬۰۷۴٬۰۰۰</span> مانده</span></div>
+      <p class="total"><span data-money>۴٬۹۲۶٬۰۰۰</span> <small>از <span data-money>۷٬۰۰۰٬۰۰۰</span> تومان</small></p>
+      <div class="meter" role="img" aria-label="۷۰ درصد بودجه خرج شده"><i></i></div>
+      <div class="row weekhead"><h3>این هفته</h3><span class="muted">هزار تومان</span></div>
+      <ol class="bars">
+        <li><span class="col"><b data-money>۴۲۰</b><i style="--h:39px"></i></span><span class="day">شنبه</span></li>
+        <li><span class="col"><b data-money>۲۶۵</b><i style="--h:25px"></i></span><span class="day">۱شنبه</span></li>
+        <li><span class="col"><b data-money>۶۱۰</b><i style="--h:56px"></i></span><span class="day">۲شنبه</span></li>
+        <li><span class="col"><b data-money>۱۸۰</b><i style="--h:17px"></i></span><span class="day">۳شنبه</span></li>
+        <li><span class="col"><b data-money>۷۵۵</b><i style="--h:69px"></i></span><span class="day">۴شنبه</span></li>
+        <li><span class="col"><b data-money>۹۴۰</b><i style="--h:86px"></i></span><span class="day">۵شنبه</span></li>
+        <li class="now" aria-current="date"><span class="col"><b data-money>۳۸۶</b><i style="--h:35px"></i></span><span class="day">جمعه</span></li>
+      </ol>
     </section>
-    <button class="commit" id="open"><svg><use href="#send"/></svg>ارسال پول</button>
 
-    <section class="block month">
-      <div class="row-t">
-        <h2>خرج این ماه</h2>
-        <p class="spent"><b id="spent" data-m></b> از <span id="budget" data-m></span></p>
-      </div>
-      <div class="meter" id="meter" role="img"></div>
-      <div class="row-t week-t"><h2>این هفته</h2><span>هزار تومان</span></div>
-      <div class="bars" id="bars"></div>
-    </section>
-
-    <div class="group"><h2>امروز</h2></div>
-    <ul class="list" id="today"></ul>
-    <div class="group"><h2>دیروز</h2></div>
-    <ul class="list" id="yest"></ul>
-  </main>
-
-  <main class="view" id="v-cards" hidden>
-    <header class="top"><h1>کارت‌ها</h1></header>
-    <article class="bank" style="--c:#2F3B1C;--f:#fff">
-      <svg class="art"><use href="#pista"/></svg>
-      <div class="row-t"><h2>بانک سامان</h2><small>کارت اصلی</small></div>
-      <p class="no"><bdi dir="ltr">۶۲۱۹ •••• •••• ۴۰۸۲</bdi></p>
-      <div class="row-t"><small>نگار احمدی</small><small>انقضا ۰۸/۰۷</small></div>
-    </article>
-    <article class="bank" style="--c:#DCE6B8;--f:#171810">
-      <svg class="art"><use href="#pista"/></svg>
-      <div class="row-t"><h2>بانک ملت</h2></div>
-      <p class="no"><bdi dir="ltr">۶۱۰۴ •••• •••• ۷۳۱۵</bdi></p>
-      <div class="row-t"><small>نگار احمدی</small><small>انقضا ۰۶/۱۱</small></div>
-    </article>
-  </main>
-
-  <main class="view" id="v-me" hidden>
-    <header class="top"><h1>نمایه</h1></header>
-    <div class="me"><span class="ic">ن</span><p>نگار احمدی</p><small class="label"><bdi dir="ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</bdi></small></div>
-    <ul class="list rows">
-      <li><span class="who"><p>بودجه‌ی ماهانه</p></span><span class="amt" data-m>۷٬۰۰۰٬۰۰۰</span></li>
-      <li><span class="who"><p>کارت‌های بانکی</p></span><button class="item" data-go="cards" aria-label="دیدن کارت‌ها"><span class="amt">۲ کارت</span><svg class="chev"><use href="#chev"/></svg></button></li>
-      <li><span class="who"><p>ورود با چهره</p></span><span class="amt">روشن</span></li>
-      <li><span class="who"><p>زبان</p></span><span class="amt">فارسی</span></li>
+    <div class="row group"><h2>امروز</h2><span class="muted">۱۱ دی</span></div>
+    <ul class="block list" id="today">
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8 3v3M12 3v3"/></svg></span><span class="name"><b>کافه نادری</b><span>۱۰:۲۰</span></span><span class="amt"><bdi data-money>−۱۲۵٬۰۰۰</bdi></span></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 8c-2-2-7-1.500-7 4 0 4 3 8 5 8 1 0 1-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8 0-5.500-5-6-7-4ZM12 8c0-2 1-4 3-5"/></svg></span><span class="name"><b>میوه‌فروشی بهار</b><span>۹:۰۵</span></span><span class="amt"><bdi data-money>−۲۱۶٬۰۰۰</bdi></span></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 16c-2-3 2-9 9-10s9 3 7 6-6 6-10 7-5-1-6-3ZM9 10l2 3M13 8.500l2 3"/></svg></span><span class="name"><b>نانوایی سنگک حاج رضا</b><span>۷:۳۰</span></span><span class="amt"><bdi data-money>−۴۵٬۰۰۰</bdi></span></li>
     </ul>
-  </main>
+    <div class="row group"><h2>دیروز</h2><span class="muted">۱۰ دی</span></div>
+    <ul class="block list">
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16l-1.500 11h-13zM8 9l4-6 4 6M9 13v3M15 13v3"/></svg></span><span class="name"><b>سوپرمارکت محله</b><span>۲۰:۱۵</span></span><span class="amt"><bdi data-money>−۶۴۰٬۰۰۰</bdi></span></li>
+      <li><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"/></svg></span><span class="name"><b>داروخانه دکتر کریمی</b><span>۱۸:۴۰</span></span><span class="amt"><bdi data-money>−۳۰۰٬۰۰۰</bdi></span></li>
+      <li><span class="ic">س</span><span class="name"><b>سارا محمدی</b><span>۱۲:۰۰</span></span><span class="amt in"><bdi data-money>+۱٬۵۰۰٬۰۰۰</bdi></span></li>
+    </ul>
+  </section>
+
+  <section class="view" id="cards" aria-label="کارت‌ها" hidden>
+    <header><h1>کارت‌ها</h1></header>
+    <article class="card a">
+      <svg class="deco" aria-hidden="true"><use href="#pista"/></svg>
+      <div class="row"><h2>کارت پسته</h2><span class="chip"></span></div>
+      <div class="num"><bdi>۶۲۱۹ ۸۶•• •••• ۴۰۲۷</bdi></div>
+      <div class="row"><span>نیلوفر رضایی</span><span>انقضا <bdi>۰۸/۰۷</bdi></span></div>
+    </article>
+    <article class="card b">
+      <div class="row"><h2>بانک ملت</h2><span class="chip"></span></div>
+      <div class="num"><bdi>۶۱۰۴ ۳۳•• •••• ۹۱۵۸</bdi></div>
+      <div class="row"><span>نیلوفر رضایی</span><span>انقضا <bdi>۰۶/۱۱</bdi></span></div>
+    </article>
+  </section>
+
+  <section class="view" id="profile" aria-label="نمایه" hidden>
+    <header><h1>نمایه</h1></header>
+    <div class="who"><div class="av" aria-hidden="true">ن</div><h2>نیلوفر رضایی</h2><span>niloufar@example.com</span></div>
+    <ul class="block list">
+      <li><span class="name"><b>شماره همراه</b></span><bdi class="muted">۰۹۱۲ ••• ۴۵۶۷</bdi></li>
+      <li><span class="name"><b>بودجه ماهانه</b></span><span class="muted"><span data-money>۷٬۰۰۰٬۰۰۰</span> تومان</span></li>
+      <li><span class="name"><b>ورود با Face ID</b></span><span class="muted">روشن</span></li>
+    </ul>
+  </section>
 
   <div class="fade"></div>
-  <p class="toast" id="toast" role="status" hidden></p>
-  <nav class="dock" aria-label="بخش‌ها">
-    <button data-go="home" aria-current="page"><svg><use href="#home"/></svg>خانه</button>
-    <button data-go="cards"><svg><use href="#card"/></svg>کارت‌ها</button>
-    <button data-go="me"><svg><use href="#user"/></svg>نمایه</button>
+  <nav aria-label="بخش‌ها">
+    <button data-to="home" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>خانه</button>
+    <button data-to="cards"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.500h18"/></svg>کارت‌ها</button>
+    <button data-to="profile"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 4-5 7-5s6 1 7 5"/></svg>نمایه</button>
   </nav>
 
-  <div class="veil" id="veil" hidden></div>
-  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="ارسال پول" hidden>
-    <div class="grab"></div>
-    <div class="row-t" style="align-items:center"><h1>ارسال پول</h1><button id="cancel" style="min-width:64px;height:44px;border-radius:99px">انصراف</button></div>
-    <div class="people" id="people"></div>
-    <p class="figure amount zero" id="amount"><span></span><small>تومان</small></p>
-    <p class="note" id="note" aria-live="polite"></p>
-    <div class="keys" id="keys"></div>
-    <button class="commit" id="pay" disabled></button>
-  </section>
-</div>
+  <div class="scrim" hidden></div>
+  <form class="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden novalidate>
+    <div class="sheethead"><button type="button" class="close">انصراف</button><h2 id="st">ارسال پول</h2><span style="width:60px"></span></div>
+    <fieldset class="people" aria-label="گیرنده">
+      <label><input type="radio" name="p" value="سارا" checked><i>س</i>سارا</label>
+      <label><input type="radio" name="p" value="امیر"><i>ا</i>امیر</label>
+      <label><input type="radio" name="p" value="مریم"><i>م</i>مریم</label>
+      <label><input type="radio" name="p" value="رضا"><i>ر</i>رضا</label>
+    </fieldset>
+    <div class="field"><label for="amt">مبلغ به تومان</label><input id="amt" inputmode="numeric" autocomplete="off" placeholder="۰"></div>
+    <p class="note" id="note" aria-live="polite">کارمزد ۹۰۰ تومان، واریز فوری</p>
+    <button class="go" id="go">ارسال پول</button>
+  </form>
+  <div class="toast" role="status" hidden></div>
+</main>
 
 <script>
-const $=s=>document.querySelector(s);
-const fa=n=>n.toLocaleString('fa-IR');
-const use=i=>`<svg><use href="#${i}"/></svg>`;
-let balance=12480350, spent=4926000, hidden=false;
-const budget=7000000;
-const today=[['basket','سوپرمارکت بهاران','۱۸:۲۰',-386000],['bread','نانوایی سنگک محله','۰۷:۴۵',-45000],['recv','مریم رضایی','۰۷:۱۰',1500000]];
-const yest=[['cake','قنادی لادن','۱۹:۰۵',-320000],['pharm','داروخانه دکتر کریمی','۱۷:۳۰',-268000],['car','اسنپ','۰۸:۱۵',-192000]];
-const week=[['شنبه',310],['یکشنبه',185],['دوشنبه',540],['سه‌شنبه',265],['چهارشنبه',420],['پنجشنبه',780],['جمعه',431]];
-let day=6;
+const $ = s => document.querySelector(s);
+const fa = n => n.toLocaleString('fa-IR');
+const latin = s => s.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+let balance = 12480350, value = 0, hidden = false, opener, timer;
 
-const money=n=>hidden?'•••••':fa(n);
-const row=([i,name,time,v])=>`<li class="${v>0?'in':''}"><span class="ic">${use(i)}</span><span class="who"><p>${name}</p><small>${time}</small></span><bdi class="amt" dir="ltr">${hidden?'•••••':(v>0?'+':'−')+fa(Math.abs(v))}</bdi></li>`;
-
-function render(){
-  $('#bal').textContent=money(balance);
-  $('#spent').textContent=money(spent);
-  $('#budget').textContent=money(budget);
-  document.querySelector('#v-me [data-m]').textContent=money(budget);
-  const on=Math.round(spent/budget*30);
-  $('#meter').innerHTML=Array.from({length:30},(_,k)=>`<i class="${k<on?'on':''}"></i>`).join('');
-  $('#meter').setAttribute('aria-label',`${fa(Math.round(spent/budget*100))} درصد از بودجه خرج شده`);
-  const max=Math.max(...week.map(d=>d[1]));
-  $('#bars').innerHTML=week.map(([n,v],k)=>`<button class="day" data-d="${k}" aria-pressed="${k===day}" aria-label="${n}: ${hidden?'پنهان':fa(v)+' هزار تومان'}"><div class="track"><div class="well" style="--v:${v/max*100}%"><i></i><b>${hidden?'•••':fa(v)}</b></div></div><span>${n}</span></button>`).join('');
-  $('#today').innerHTML=today.map(row).join('');
-  $('#yest').innerHTML=yest.map(row).join('');
-}
-$('#bars').onclick=e=>{const b=e.target.closest('.day');if(!b)return;day=+b.dataset.d;render();$(`[data-d="${day}"]`).focus()};
-$('#eye').onclick=e=>{hidden=!hidden;const b=e.currentTarget;b.setAttribute('aria-pressed',hidden);b.setAttribute('aria-label',hidden?'نمایش مبلغ‌ها':'پنهان کردن مبلغ‌ها');b.innerHTML=use(hidden?'eyeoff':'eye');render()};
-
-function go(v){
-  for(const k of ['home','cards','me']) $('#v-'+k).hidden=k!==v;
-  document.querySelectorAll('.dock button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-
-const people=['مریم','علی','سارا','رضا'];
-let to=0, typed='';
-function sheetRender(){
-  const n=+typed, over=n>balance;
-  $('#people').innerHTML=people.map((p,k)=>`<button data-p="${k}" aria-pressed="${k===to}"><span class="ic">${p[0]}</span>${p}</button>`).join('');
-  $('#amount').classList.toggle('zero',!n);
-  $('#amount span').textContent=fa(n);
-  $('#note').textContent=over?`بیشتر از موجودی است؛ حداکثر ${fa(balance)} تومان`:'کارمزد ۰ تومان، واریز آنی';
-  $('#note').classList.toggle('bad',over);
-  $('#pay').disabled=!n||over;
-  $('#pay').textContent=n&&!over?`ارسال ${fa(n)} تومان به ${people[to]}`:`ارسال به ${people[to]}`;
-}
-$('#keys').innerHTML=['1','2','3','4','5','6','7','8','9','000','0','del'].map(k=>`<button data-k="${k}" ${k==='del'?'aria-label="پاک کردن"':''}>${k==='del'?use('del'):k.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}</button>`).join('');
-function press(k){
-  if(k==='del') typed=typed.slice(0,-1);
-  else if((typed+k).length<=9 && !(!typed&&/^0/.test(k))) typed+=k;
-  sheetRender();
-}
-$('#keys').onclick=e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)};
-$('#people').onclick=e=>{const b=e.target.closest('button');if(b){to=+b.dataset.p;sheetRender();$(`[data-p="${to}"]`).focus()}};
-const behind=()=>document.querySelectorAll('.view,.dock');
-function sheet(open){
-  $('#sheet').hidden=$('#veil').hidden=!open;
-  behind().forEach(el=>el.inert=open);
-  if(open){typed='';sheetRender();$('#cancel').focus({preventScroll:true})}else $('#open').focus({preventScroll:true});
-}
-$('#open').onclick=()=>sheet(true);
-$('#cancel').onclick=$('#veil').onclick=()=>sheet(false);
-addEventListener('keydown',e=>{
-  if($('#sheet').hidden)return;
-  if(e.key==='Escape')sheet(false);
-  const d=e.key.replace(/[۰-۹]/,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
-  if(/^\d$/.test(d))press(d);
-  if(e.key==='Backspace')press('del');
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.removeAttribute('aria-current'));
+  b.setAttribute('aria-current', 'page');
+  document.querySelectorAll('.view').forEach(v => v.hidden = v.id !== b.dataset.to);
 });
-let timer;
-$('#pay').onclick=()=>{
-  const n=+typed;
-  // a transfer moves money but is not shop spending, so budget and week stay as they are
-  balance-=n;
-  const t=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
-  today.unshift(['send',people[to],t,-n]);
-  render();sheet(false);
-  $('#toast').textContent=`${fa(n)} تومان به ${people[to]} رسید`;$('#toast').hidden=false;
-  clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,6000);
+
+function mask() {
+  document.querySelectorAll('[data-money]').forEach(e => {
+    e.dataset.real ??= e.textContent;
+    e.textContent = hidden ? '•••' : e.dataset.real;
+  });
+}
+$('#eye').onclick = e => {
+  hidden = !hidden;
+  e.currentTarget.setAttribute('aria-pressed', hidden);
+  e.currentTarget.setAttribute('aria-label', hidden ? 'نمایش مبلغ‌ها' : 'پنهان کردن مبلغ‌ها');
+  mask();
 };
-render();
+
+function toast(t) {
+  const el = $('.toast'); el.textContent = t; el.hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => el.hidden = true, 4000);
+}
+$('#recv').onclick = () => {
+  const done = () => toast('شماره کارت پسته کپی شد');
+  navigator.clipboard?.writeText('6219-86••-••••-4027').then(done, () => toast('کپی نشد؛ شماره در بخش کارت‌هاست'));
+};
+
+const person = () => $('input[name=p]:checked').value;
+const label = () => $('#go').textContent = value ? `ارسال ${fa(value)} تومان به ${person()}` : 'ارسال پول';
+function note(t, err) { $('#note').textContent = t; $('#note').classList.toggle('err', !!err); }
+function sheet(open) {
+  $('.sheet').hidden = $('.scrim').hidden = !open;
+  document.querySelectorAll('.view, nav').forEach(e => e.inert = open);
+  if (open) { opener = document.activeElement; $('#amt').focus(); }
+  else { $('.sheet').reset(); value = 0; label(); note('کارمزد ۹۰۰ تومان، واریز فوری'); opener?.focus(); }
+}
+$('#open').onclick = () => sheet(true);
+$('.close').onclick = $('.scrim').onclick = () => sheet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('.sheet').hidden) sheet(false); });
+$('#amt').oninput = e => {
+  value = Number(latin(e.target.value).slice(0, 9));
+  e.target.value = value ? fa(value) : '';
+  note('کارمزد ۹۰۰ تومان، واریز فوری'); label();
+};
+document.querySelectorAll('input[name=p]').forEach(r => r.onchange = label);
+$('.sheet').onsubmit = e => {
+  e.preventDefault();
+  if (!value) return note('مبلغ را وارد کنید', true);
+  if (value + 900 > balance) return note(`حداکثر ${fa(balance - 900)} تومان می‌توانید بفرستید`, true);
+  const who = person(), sent = value;
+  balance -= sent + 900;
+  $('#bal').dataset.real = fa(balance);
+  $('#today').insertAdjacentHTML('afterbegin', `<li><span class="ic">${who[0]}</span><span class="name"><b>ارسال به ${who}</b><span>همین حالا، کارمزد ۹۰۰</span></span><span class="amt"><bdi data-money>−${fa(sent)}</bdi></span></li>`);
+  mask(); sheet(false);
+  toast(`${fa(sent)} تومان به ${who} ارسال شد`);
+};
 </script>
 </body>
 </html>

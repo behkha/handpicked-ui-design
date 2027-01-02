@@ -2,265 +2,281 @@
 <html lang="en">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stoep</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stoep – Lindestraat</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#FCFCFA;--inset:#EEEEEB;--ink:#141413;--ink-2:#555553;--ink-3:#686865;--line:rgb(20 20 19/.09);--ease:cubic-bezier(.2,.8,.2,1)}
+:root{
+  --page:#dcdcd8; --ground:#F3F3F1; --block:#fff; --inset:#E9E9E6;
+  --ink:#141413; --ink-2:#555553; --ink-3:#686865; --hair:rgb(20 20 19/.09);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;background:#DDDDD9;font:400 16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.screen{width:402px;height:874px;margin:auto;flex:none;position:relative;overflow:hidden;background:var(--ground)}
-button,input,textarea{font:inherit;color:inherit;border:0;background:none}
-button{cursor:pointer}
+body{min-height:100vh;display:grid;place-items:center;background:var(--page);font:400 16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink);padding:24px 0}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-svg{display:block}
-.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg{display:block;flex:none}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-.status{position:absolute;inset:0 0 auto;height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 40px;font-weight:600;font-size:16px;background:var(--ground);z-index:3}
-.view{position:absolute;inset:50px 0 0;overflow-y:auto;scrollbar-width:none;padding-bottom:110px}
-.view::-webkit-scrollbar{display:none}
-h1{font-size:30px;font-weight:500;letter-spacing:-.025em;line-height:1.1;padding:8px 20px 12px}
+.app{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground)}
+.feed{position:absolute;inset:0;overflow-y:auto;padding:0 12px 120px;scrollbar-width:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:52px 8px 14px}
+h1{font-size:32px;font-weight:500;letter-spacing:-.025em;line-height:1.05}
+header p{font-size:13px;color:var(--ink-2);margin-top:2px}
+.tools{display:flex;gap:8px}
+.disc{width:48px;height:48px;border-radius:99px;background:var(--block);display:grid;place-items:center;position:relative}
+.badge{position:absolute;top:0;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--ground)}
+.me{background:#2f5d73;color:#fff;font-weight:500}
 
-.post{padding:14px 20px 4px;border-top:1px solid var(--line)}
-.post:first-of-type{border-top:0;padding-top:2px}
-.who{display:flex;align-items:center;gap:10px}
-.face{width:36px;height:36px;border-radius:50%;flex:none;overflow:hidden}
-.face svg{width:100%;height:100%}
-.who b{font-weight:600;font-size:15px}
-.who span{font-size:13px;color:var(--ink-3)}
-.who .t{margin-left:auto}
-.screen::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,var(--ground) 80%);pointer-events:none;z-index:3}
-h2{text-wrap:balance;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.3;margin-top:8px}
-.pic{margin:10px -20px 0;height:208px}
-.pic svg{width:100%;height:100%}
-.acts{display:flex;align-items:center;margin:0 -10px}
-.acts button{height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink-2)}
-.acts button .i{width:20px;height:20px}
-.acts button:hover{background:var(--inset)}
-.acts .share{margin-left:auto}
-.acts [aria-pressed=true]{color:var(--ink)}
-.acts [aria-pressed=true] .i{fill:var(--ink)}
-.row{display:flex;gap:14px;align-items:flex-start}
-.row h2{flex:1}
-.thumb{width:68px;height:68px;border-radius:16px;overflow:hidden;margin-top:8px;flex:none}
-.end{text-align:center;font-size:13px;color:var(--ink-3);padding:20px;border-top:1px solid var(--line)}
+article{background:var(--block);border-radius:24px;padding:16px;margin-bottom:10px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:40px;height:40px;border-radius:99px;flex:none}
+.name{font-weight:600;font-size:15px;line-height:1.25}
+.meta{font-size:13px;color:var(--ink-2)}
+h2{font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
+h3{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin-top:12px}
+.lead{padding:4px 4px 4px}
+.lead .photo{border-radius:20px;overflow:hidden;height:214px}
+.lead .photo svg{width:100%;height:100%}
+.lead .body{padding:12px 12px 0}
+.lead .who{margin-top:10px}
+.actions{display:flex;align-items:center;gap:4px;margin-top:8px}
+.act{height:44px;display:flex;align-items:center;gap:7px;padding:0 12px;border-radius:99px;font-size:15px;font-weight:500;background:var(--ground);transition:background .16s}
+.act:hover{background:var(--inset)}
+.act[aria-pressed="true"]{background:var(--ink);color:#fff}
+.act[aria-pressed="true"] .i{fill:#fff3}
+.act.share{margin-left:auto;width:44px;padding:0;justify-content:center}
+.act .i{width:20px;height:20px}
+.count{font-variant-numeric:tabular-nums}
 
-.bar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;gap:8px;z-index:4}
-.dock{flex:1;height:66px;border-radius:99px;background:#141413;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;color:#BDBDB9}
-.dock button{position:relative;border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;line-height:1.2}
-.dock [aria-current=page]{background:#fff;color:var(--ink)}
-.dock :focus-visible{outline-color:#fff;outline-offset:-3px}
-.badge{position:absolute;top:5px;left:calc(50% + 5px);min-width:18px;height:18px;border-radius:99px;background:#fff;color:var(--ink);font-size:12px;font-weight:600;display:grid;place-items:center;border:2px solid #141413}
-.write{width:66px;height:66px;border-radius:50%;background:#141413;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:500;gap:2px;line-height:1.2}
+.row{display:flex;gap:14px;align-items:center}
+.date{width:64px;height:64px;border-radius:16px;background:var(--inset);display:grid;place-content:center;text-align:center;flex:none}
+.date b{font-size:26px;font-weight:500;line-height:1}
+.date span{font-size:12px;color:var(--ink-2)}
+.thumb{width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none}
+.row h3{margin:0 0 2px}
+.end{text-align:center;color:var(--ink-2);font-size:13px;padding:14px 0}
 
-.list{padding:0 20px}
-.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:72px;border-bottom:1px solid var(--line)}
-.item .face{width:48px;height:48px}
-.item div{flex:1;min-width:0}
-.item b{font-weight:600;display:block}
-.item p{font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item small{font-size:13px;color:var(--ink-3)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
-.map{height:590px}
-.map svg{width:100%;height:100%}
-.map text{font:500 13px Figtree,sans-serif;fill:var(--ink)}
-.profile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:28px 20px}
-.profile .face{width:112px;height:112px}
-.profile p{color:var(--ink-2)}
+nav::before{content:"";position:absolute;inset:-18px -12px -20px;background:linear-gradient(#f3f3f100,var(--ground) 65%);z-index:-1;pointer-events:none}
+nav{position:absolute;left:12px;right:12px;bottom:20px;display:flex;gap:8px}
+.dock{flex:1;height:66px;border-radius:99px;background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);padding:5px}
+.dock button{color:#c4c4c0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;border-radius:99px;position:relative}
+.dock button[aria-current]{background:#fff;color:var(--ink);font-weight:600}
+.dock .badge{top:5px;right:13px;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.write{width:66px;height:66px;border-radius:99px;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px var(--ground)}
+.write .i{width:26px;height:26px}
+.dock button:focus-visible{outline-color:#fff;outline-offset:-3px}
+.dock button[aria-current]:focus-visible{outline-color:var(--ink)}
 
-.scrim{position:absolute;inset:0;background:rgb(20 20 19/.35);z-index:5}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--ground);border-radius:32px 32px 0 0;padding:10px 20px 30px;z-index:6;animation:up .32s var(--ease)}
-@keyframes up{from{transform:translateY(100%)}}
-.grab{width:36px;height:5px;border-radius:9px;background:#CFCFCB;margin:0 auto 8px}
-.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.head h3{font-size:20px;font-weight:500}
-.head button{height:44px;color:var(--ink-2)}
-textarea{width:100%;height:120px;resize:none;background:var(--inset);border-radius:16px;padding:14px 16px;display:block}
-.seen{font-size:13px;color:var(--ink-3);text-align:center;margin:12px 0}
-.send{width:100%;height:56px;border-radius:99px;background:#141413;color:#fff;font-weight:500}
-.send:disabled{background:var(--inset);color:var(--ink-3);cursor:default}
-.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:100px;background:#141413;color:#fff;border-radius:99px;padding:10px 18px;font-size:14px;white-space:nowrap;z-index:7}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.scrim{position:absolute;inset:0;background:rgb(20 20 19/.35);opacity:0;visibility:hidden;transition:.24s var(--ease)}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;max-height:780px;overflow:auto;background:var(--block);border-radius:32px;padding:8px 16px 16px;translate:0 110%;visibility:hidden;transition:translate .32s var(--ease),visibility .32s}
+.open .scrim{opacity:1;visibility:visible}
+.open .sheet{translate:0 0;visibility:visible}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--inset);margin:0 auto 8px}
+.sheet header{padding:0 0 12px 4px}
+.sheet .disc{background:var(--ground)}
+.sheet textarea,.sheet input{width:100%;border:1px solid #888884;border-radius:16px;padding:14px;resize:none;background:#fff}
+.note{font-size:13px;color:var(--ink-2);margin:10px 4px}
+.main{width:100%;height:56px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;margin-top:4px}
+.line{display:flex;gap:12px;align-items:center;min-height:68px;border-top:1px solid var(--hair);width:100%;text-align:left}
+.line:first-of-type{border:0}
+.line .meta{display:block}
+.line>span:nth-child(2){flex:1}
+.map{border-radius:20px;overflow:hidden}
+.map svg{width:100%;height:auto}
+.toast{position:absolute;left:20px;right:20px;bottom:98px;background:var(--ink);color:#fff;border-radius:99px;padding:14px 20px;font-size:15px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main class="screen" aria-label="Stoep">
-  <div class="status" aria-hidden="true">
-    <span>9:41</span>
-    <svg width="68" height="13" viewBox="0 0 68 13" fill="#141413"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M31 2c3 0 5.600 1 7.600 3l-1.700 1.700C35.300 5.200 33.200 4.300 31 4.300s-4.300.9-5.900 2.400L23.400 5C25.400 3 28 2 31 2zm0 4.6c1.700 0 3.200.6 4.300 1.700L31 12.600 26.700 8.3C27.800 7.200 29.300 6.6 31 6.6z"/><rect x="43" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#141413" opacity=".4"/><rect x="45" y="2.5" width="18" height="8" rx="2"/><path d="M66.500 4.500c1 .4 1.500 1 1.500 2s-.5 1.600-1.500 2z" opacity=".4"/></svg>
-  </div>
 
-  <section class="view" id="street">
-    <h1>Lindenstraat</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="reply" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 6.8a4.4 4.4 0 0 1 8 2.6C20 15.3 12 20 12 20Z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 12H5v8h14v-8h-1"/></symbol>
+  <!-- faces -->
+  <symbol id="ilse" viewBox="0 0 40 40"><rect width="40" height="40" fill="#d9a441"/><path d="M8 40c1-9 6-12 12-12s11 3 12 12Z" fill="#2f4a3c"/><circle cx="20" cy="19" r="11" fill="#6b3b22"/><circle cx="20" cy="20" r="8" fill="#f0c3a0"/><path d="M12 18c2-8 13-9 16 0-5 0-9-1-11-4-1 2-3 4-5 4Z" fill="#6b3b22"/></symbol>
+  <symbol id="karim" viewBox="0 0 40 40"><rect width="40" height="40" fill="#8fb3c4"/><path d="M7 40c1-9 7-12 13-12s12 3 13 12Z" fill="#b4452f"/><circle cx="20" cy="19" r="9" fill="#b9805a"/><path d="M11 18c0-12 18-12 18 0-3-2-5-5-6-5-3 3-8 3-12 5Z" fill="#1e1714"/><path d="M13 22c1 9 13 9 14 0-3 4-11 4-14 0Z" fill="#2a1f19"/></symbol>
+</svg>
 
-    <article class="post">
-      <div class="who"><i class="face" data-face="ilse"></i><div><b>Ilse</b> <span>number 14</span></div><span class="t">1 h</span></div>
-      <h2>I’m lending out my ladder</h2>
-      <div class="pic" role="img" aria-label="A wooden stepladder against the brick front of number 14">
-        <svg viewBox="0 0 402 208" preserveAspectRatio="xMidYMid slice">
+<main class="app" id="app">
+  <div class="feed" id="feed" tabindex="-1">
+    <header>
+      <div><h1>Lindestraat</h1><p>Stoep, 38 neighbours</p></div>
+    </header>
+
+    <article class="lead">
+      <div class="photo">
+        <svg viewBox="0 20 370 232" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wooden ladder leaning against Ilse's brick wall beside a green door">
           <defs>
-            <pattern id="brick" width="46" height="24" patternUnits="userSpaceOnUse"><rect width="46" height="24" fill="#D9B9A6"/><path fill="#B4614A" d="M1 1h44v10H1zM-22 13h44v10h-44zM24 13h44v10H24z"/><path fill="#A7553F" d="M24 13h21v10H24zM1 13h21v10H1z" opacity=".5"/></pattern>
+            <pattern id="brick" width="48" height="24" patternUnits="userSpaceOnUse">
+              <rect width="48" height="24" fill="#d8c3ad"/>
+              <path fill="#a9533a" d="M1 1h22v10H1zM1 13h10v10H1zM37 13h11v10H37z"/>
+              <path fill="#b65f43" d="M25 1h22v10H25z"/><path fill="#9c4a34" d="M13 13h22v10H13z"/>
+            </pattern>
           </defs>
-          <rect width="402" height="208" fill="url(#brick)"/>
-          <rect x="30" y="22" width="92" height="160" fill="#F1ECE2"/><rect x="37" y="29" width="78" height="153" fill="#1F4A45"/>
-          <rect x="47" y="40" width="58" height="44" rx="2" fill="#9DBCC0"/><path d="M76 40v44" stroke="#1F4A45" stroke-width="3"/>
-          <circle cx="104" cy="112" r="4" fill="#D8B25A"/><rect x="47" y="100" width="34" height="24" rx="4" fill="#F1ECE2"/>
-          <text x="64" y="117" text-anchor="middle" font-family="Figtree,sans-serif" font-size="15" font-weight="600" fill="#141413">14</text>
-          <rect x="268" y="30" width="112" height="100" fill="#F1ECE2"/><rect x="275" y="37" width="98" height="86" fill="#7FA3AC"/><path d="M324 37v86M275 68h98" stroke="#F1ECE2" stroke-width="5"/><path d="M275 123l60-86h22l-60 86z" fill="#fff" opacity=".18"/>
-          <rect x="262" y="130" width="124" height="7" fill="#DDD5C6"/>
-          <rect y="180" width="402" height="28" fill="#8E8981"/><path d="M0 180h402" stroke="#C9C3B8" stroke-width="5"/><path d="M60 183v25M150 183v25M250 183v25M340 183v25" stroke="#7B766F"/>
-          <ellipse cx="205" cy="194" rx="62" ry="5" fill="#000" opacity=".18"/>
-          <g stroke-linecap="round" fill="none">
-            <path d="M196 20L236 188" stroke="#8A5A2B" stroke-width="7"/>
-            <path d="M193 20L151 194M225 20L207 194" stroke="#E2AD63" stroke-width="9"/>
-            <path d="M187 46h35M181 72h38M175 98h41M168 124h45M162 150h49M156 174h53" stroke="#F0C681" stroke-width="7"/>
-            <path d="M189 19h40" stroke="#C98F47" stroke-width="12"/>
+          <rect width="370" height="262" fill="url(#brick)"/>
+          <!-- door -->
+          <rect x="24" y="30" width="100" height="196" fill="#ece6da"/>
+          <rect x="32" y="38" width="84" height="188" fill="#2d5548"/>
+          <path d="M42 50h64v52H42z" fill="#9fc0c4"/><path d="M74 50v52M42 76h64" stroke="#ece6da" stroke-width="4"/>
+          <path d="M44 120h60v88H44z" fill="none" stroke="#234439" stroke-width="5"/><circle cx="104" cy="140" r="4" fill="#d9b15a"/>
+          <rect x="132" y="62" width="32" height="24" rx="5" fill="#1f3f35"/><text x="148" y="80" text-anchor="middle" font-family="Figtree,sans-serif" font-size="17" font-weight="600" fill="#fff">14</text>
+          <!-- window -->
+          <rect x="306" y="44" width="80" height="106" fill="#ece6da"/><rect x="313" y="51" width="66" height="92" fill="#48606b"/><path d="M313 92h66M346 51v92" stroke="#ece6da" stroke-width="4"/><path d="M313 51h28l-28 46Z" fill="#fff" opacity=".18"/>
+          <!-- pavement -->
+          <rect y="224" width="370" height="38" fill="#b9b4ab"/><path d="M0 236h370M40 224l-8 12M120 224l-8 12M200 224l-8 12M280 224l-8 12M360 224l-8 12M80 236l-14 26M190 236l-14 26M300 236l-14 26" stroke="#9b968d" stroke-width="2"/>
+          <!-- shadow + ladder -->
+          <path d="M160 244 236-6M238 244 286-6" stroke="#000" stroke-opacity=".2" stroke-width="13" transform="translate(16 0)"/>
+          <g stroke="#c98d4b" stroke-width="9" stroke-linecap="round">
+            <path d="M170 218h68M179 189h65M187 161h63M196 132h60M205 103h57M213 75h55M222 46h52M231 17h49"/>
           </g>
-          <path d="M306 158h40l-5 30h-30z" fill="#C8704A"/><rect x="303" y="153" width="46" height="8" rx="2" fill="#D9825A"/>
-          <g fill="#3F6B45"><circle cx="315" cy="144" r="13"/><circle cx="334" cy="140" r="16"/><circle cx="326" cy="127" r="11"/></g>
-          <g fill="#E9E4D8"><circle cx="318" cy="137" r="3"/><circle cx="338" cy="133" r="3"/><circle cx="327" cy="124" r="3"/></g>
+          <path d="M156 244 236-6M234 244 284-6" stroke="#e0aa66" stroke-width="11" stroke-linecap="round"/>
+          <!-- pot -->
+          <circle cx="325" cy="196" r="20" fill="#4d7048"/><circle cx="341" cy="207" r="17" fill="#5f8455"/><circle cx="312" cy="209" r="15" fill="#3f603d"/><path d="M304 215h46l-7 31h-32Z" fill="#c9714c"/>
         </svg>
       </div>
-      <div class="acts" data-name="Ilse" data-thanks="6" data-answers="2"></div>
-    </article>
-
-    <article class="post">
-      <div class="who"><i class="face" data-face="karim"></i><div><b>Karim</b> <span>number 9</span></div><span class="t">3 h</span></div>
-      <h2>Who can feed my cat from 27 to 30&nbsp;December?</h2>
-      <div class="acts" data-name="Karim" data-thanks="1" data-answers="1"></div>
-    </article>
-
-    <article class="post">
-      <div class="who"><i class="face" data-face="noor"></i><div><b>Noor</b> <span>number 31</span></div><span class="t">Yesterday</span></div>
-      <h2>The street party moves to Sunday 10&nbsp;January</h2>
-      <div class="acts" data-name="Noor" data-thanks="14" data-answers="5"></div>
-    </article>
-
-    <article class="post">
-      <div class="who"><i class="face" data-face="bram"></i><div><b>Bram</b> <span>number 22</span></div><span class="t">Yesterday</span></div>
-      <div class="row">
-        <h2>Found a lost glove by the bike racks</h2>
-        <div class="thumb" role="img" aria-label="A red knitted glove">
-          <svg viewBox="0 0 68 68" width="68" height="68"><rect width="68" height="68" fill="#E4E1DA"/><g transform="rotate(-14 34 34)"><path d="M21 49V33l-7-9c-2-4 3-7 6-4l5 6V15c0-5 7-5 7 0v11-14c0-5 7-5 7 0v14-12c0-5 7-5 7 0v14-7c0-5 6-5 6 0v18c0 6-3 9-4 10v4z" fill="#B8362F"/><rect x="21" y="48" width="27" height="12" rx="3" fill="#8F231F"/><path d="M26 49v10M31 49v10M36 49v10M41 49v10" stroke="#C9574F" stroke-width="2"/></g></svg>
+      <div class="body">
+        <h2>Ladder to borrow, 3 metres</h2>
+        <div class="who">
+          <svg class="av" aria-hidden="true"><use href="#ilse"/></svg>
+          <div><div class="name">Ilse, number 14</div><div class="meta">1 hour ago</div></div>
         </div>
       </div>
-      <div class="acts" data-name="Bram" data-thanks="3" data-answers="0"></div>
+      <div class="actions" style="padding:0 8px 8px">
+        <button class="act" data-answer="Ilse"><svg class="i"><use href="#reply"/></svg>Answer <span class="count">3</span></button>
+        <button class="act" data-thank aria-pressed="false"><svg class="i"><use href="#heart"/></svg>Thank <span class="count">5</span></button>
+        <button class="act share" aria-label="Share Ilse's post"><svg class="i"><use href="#share"/></svg></button>
+      </div>
+    </article>
+
+    <article>
+      <div class="who">
+        <svg class="av" aria-hidden="true"><use href="#karim"/></svg>
+        <div><div class="name">Karim, number 9</div><div class="meta">3 hours ago</div></div>
+      </div>
+      <h3>Who can feed my cat from 27 to 30 December?</h3>
+      <div class="actions">
+        <button class="act" data-answer="Karim"><svg class="i"><use href="#reply"/></svg>Answer <span class="count">1</span></button>
+        <button class="act" data-thank aria-pressed="false"><svg class="i"><use href="#heart"/></svg>Thank <span class="count">2</span></button>
+        <button class="act share" aria-label="Share Karim's post"><svg class="i"><use href="#share"/></svg></button>
+      </div>
+    </article>
+
+    <article>
+      <div class="row">
+        <div class="date" aria-hidden="true"><b>10</b><span>January</span></div>
+        <div><h3>Street party moves to 10 January</h3><div class="meta">Noor, number 22, yesterday</div></div>
+      </div>
+      <div class="actions">
+        <button class="act" data-answer="Noor"><svg class="i"><use href="#reply"/></svg>Answer <span class="count">8</span></button>
+        <button class="act" data-thank aria-pressed="false"><svg class="i"><use href="#heart"/></svg>Thank <span class="count">11</span></button>
+        <button class="act share" aria-label="Share the street party post"><svg class="i"><use href="#share"/></svg></button>
+      </div>
+    </article>
+
+    <article>
+      <div class="row">
+        <svg class="thumb" viewBox="0 0 64 64" role="img" aria-label="Red knitted glove"><rect width="64" height="64" fill="#cfd5d8"/><path d="M22 50V30l-7-8c-2-3 2-6 5-4l5 5V14c0-4 6-4 6 0v-2c0-4 6-4 6 0v3c0-4 6-4 6 0v4c0-3 5-3 5 0v20l-4 11Z" fill="#b8322a"/><path d="M22 47h23v9H22z" fill="#8f251f"/><path d="M27 47v9M32 47v9M37 47v9" stroke="#b8322a" stroke-width="2"/></svg>
+        <div><h3>Glove found by number 3</h3><div class="meta">Tom, yesterday</div></div>
+      </div>
+      <div class="actions">
+        <button class="act" data-answer="Tom"><svg class="i"><use href="#reply"/></svg>Answer <span class="count">0</span></button>
+        <button class="act" data-thank aria-pressed="false"><svg class="i"><use href="#heart"/></svg>Thank <span class="count">4</span></button>
+        <button class="act share" aria-label="Share Tom's post"><svg class="i"><use href="#share"/></svg></button>
+      </div>
     </article>
     <p class="end">You are up to date</p>
-  </section>
+  </div>
 
-  <section class="view" id="map" hidden>
-    <h1>Lindenstraat</h1>
-    <div class="map" role="img" aria-label="Map of Lindenstraat with Ilse at 14, Karim at 9, Bram at 22, Noor at 31, and your home at 17"></div>
-  </section>
-
-  <section class="view" id="messages" hidden>
-    <h1>Messages</h1>
-    <div class="list">
-      <button class="item" data-msg="Ilse"><i class="face" data-face="ilse"></i><div><b>Ilse</b><p>The ladder is in the hall, just ring</p></div><small>9:12</small><span class="dot" aria-label="new"></span></button>
-      <button class="item" data-msg="Karim"><i class="face" data-face="karim"></i><div><b>Karim</b><p>I can drop the key off on Saturday</p></div><small>8:47</small><span class="dot" aria-label="new"></span></button>
-      <button class="item" data-msg="Noor"><i class="face" data-face="noor"></i><div><b>Noor</b><p>Thanks for offering the trestle table!</p></div><small>Wed</small></button>
-    </div>
-  </section>
-
-  <section class="view" id="you" hidden>
-    <h1>You</h1>
-    <div class="profile">
-      <i class="face" data-face="sam"></i>
-      <h2>Sam de Wit</h2>
-      <p>Lindenstraat 17, since 2022</p>
-    </div>
-    <div class="list">
-      <div class="item"><div><b>Lending</b><p>Drill, trestle table</p></div></div>
-      <div class="item"><div><b>Thanks received</b></div><small>23</small></div>
-    </div>
-  </section>
-
-  <nav class="bar" aria-label="Main">
+  <nav aria-label="Main">
     <div class="dock">
-      <button data-go="street" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Street</button>
-      <button data-go="map"><svg class="i" viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</button>
-      <button data-go="messages" aria-label="Messages, 2 new"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Messages<span class="badge">2</span></button>
-      <button data-go="you"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>You</button>
+      <button aria-current="page" id="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg>Street</button>
+      <button data-open="map"><svg class="i" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2ZM9 4v14m6-12v14"/></svg>Map</button>
+      <button data-open="messages" aria-label="Messages, 2 new"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM4 7l8 6 8-6"/></svg>Messages<span class="badge">2</span></button>
+      <button data-open="profile"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4.5 4-6 7.500-6s6.500 1.500 7.500 6"/></svg>You</button>
     </div>
-    <button class="write" id="write"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Write</button>
+    <button class="write" data-open="write" aria-label="Write a post"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </nav>
 
-  <div class="scrim" hidden></div>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden>
+  <div class="scrim"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
     <div class="grab"></div>
-    <div class="head"><h3 id="st"></h3><button id="cancel">Cancel</button></div>
-    <textarea id="text" aria-label="Your text"></textarea>
-    <p class="seen" id="seen"></p>
-    <button class="send" id="send" disabled></button>
-  </div>
-  <div class="toast" role="status" hidden></div>
+    <header><h2 id="st"></h2><button class="disc" id="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div id="sb"></div>
+  </section>
+  <div class="toast" role="status"></div>
 </main>
 
+<template id="t-map">
+  <div class="map"><svg viewBox="0 0 354 300" role="img" aria-label="Map of Lindestraat: new posts at numbers 3, 9, 14 and 22">
+    <rect width="354" height="300" fill="#E9E9E6"/><rect y="118" width="354" height="64" fill="#fff"/>
+    <text x="177" y="155" text-anchor="middle" font-size="13" fill="#555553">Lindestraat</text>
+    <g id="houses" font-size="13" text-anchor="middle"></g>
+  </svg></div>
+  <p class="note">New: Tom at 3, Karim at 9, Ilse at 14, Noor at 22</p>
+</template>
+<template id="t-messages">
+  <button class="line"><svg class="av"><use href="#ilse"/></svg><span><span class="name">Ilse</span><span class="meta">The ladder is in the front hall, just ring.</span></span><span class="badge" style="position:static">1</span></button>
+  <button class="line"><svg class="av"><use href="#karim"/></svg><span><span class="name">Karim</span><span class="meta">Could you look after the spare key too?</span></span><span class="badge" style="position:static">1</span></button>
+</template>
+<template id="t-profile">
+  <div class="line"><span class="disc me" style="background:#2f5d73">SB</span><span><span class="name">Sam de Boer</span><span class="meta">Number 11, sam@example.com</span></span></div>
+  <div class="line"><span>Your posts</span><b>4</b></div>
+  <div class="line"><span>Thanks received</span><b>17</b></div>
+</template>
+<template id="t-write">
+  <textarea rows="5" aria-label="Your post" placeholder="What is new at your door?"></textarea>
+  <p class="note">Visible to the 38 neighbours of Lindestraat</p>
+  <button class="main" data-send="Posted to Lindestraat">Post to the street</button>
+</template>
+
 <script>
-const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
-const faces={ // background, skin, hair, top, style
-  ilse:['#C9D8C5','#F0C3A0','#A9532C','#2F4F6F','long'],
-  karim:['#E8D3B0','#B97F57','#1F1A17','#3D6150','beard'],
-  noor:['#D5CCE4','#8D5A3B','#241A16','#C4553B','bun'],
-  bram:['#C6D7E2','#E9B894','#9B9690','#4A4A48','short'],
-  sam:['#EBCFC6','#D9A27C','#4A2F22','#27343F','short']};
-function face(n){const[bg,s,h,t,k]=faces[n];return `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${bg}"/>${k=='long'?`<path d="M10 31V17a10 10 0 0120 0v14z" fill="${h}"/>`:''}${k=='bun'?`<circle cx="20" cy="7" r="5" fill="${h}"/>`:''}<path d="M5 40c1-9 7-12 15-12s14 3 15 12z" fill="${t}"/><path d="M17 22h6v7q-3 3-6 0z" fill="${s}"/><ellipse cx="20" cy="18" rx="7.5" ry="8.5" fill="${s}"/><path d="M12 18c-1-8 3-11 8-11s9 3 8 11c-1-4-3-5-4-6-3 3-8 3-11 2z" fill="${h}"/>${k=='beard'?`<path d="M12.5 19c1 12 14 12 15 0-3 4-4 2-7.500 2s-4.500 2-7.500-2z" fill="${h}"/>`:''}<g fill="#141413"><circle cx="17" cy="18" r="1"/><circle cx="23" cy="18" r="1"/></g></svg>`}
-$$('[data-face]').forEach(e=>e.innerHTML=face(e.dataset.face));
-
-const ic=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
-$$('.acts').forEach(a=>{const{name,thanks,answers}=a.dataset;
-  a.innerHTML=`<button class="answer" aria-label="Answer ${name}">${ic('<path d="M21 12a8 8 0 01-8 8H4l2-3a8 8 0 1115-5z"/>')}Answer${+answers?` <span>${answers}</span>`:''}</button>
-  <button class="thank" aria-pressed="false" aria-label="Thank ${name}">${ic('<path d="M12 20S4 15 4 9.500A4.300 4.300 0 0112 7a4.300 4.300 0 018 2.500C20 15 12 20 12 20z"/>')}Thank <span>${thanks}</span></button>
-  <button class="share" aria-label="Share ${name}’s post">${ic('<path d="M12 15V4M8 7l4-4 4 4M7 11H5v9h14v-9h-2"/>')}Share</button>`});
-
-// map: two rows of houses along the street
-let m='<svg viewBox="0 0 402 590"><rect width="402" height="590" fill="#E7E9E1"/><rect x="152" width="98" height="590" fill="#D6D4CD"/><rect x="170" width="62" height="590" fill="#B9B7B1"/><path d="M201 0v590" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/><text transform="translate(195 330) rotate(-90)">Lindenstraat</text>';
-const marks={9:'karim',17:'sam',31:'noor',14:'ilse',22:'bram'};
-for(let i=0;i<9;i++)for(const [x,n] of [[62,1+i*4],[272,2+i*4]]){
-  const y=14+i*63, who=marks[n];
-  m+=`<rect x="${x}" y="${y}" width="68" height="54" rx="8" fill="${who=='sam'?'#141413':who?'#B4614A':'#fff'}"/><text x="${x<200?x+80:x-12}" y="${y+32}" text-anchor="middle">${n}</text>`;
-  if(who)m+=`<svg x="${x+14}" y="${y+7}" width="40" height="40"><clipPath id="c${n}"><circle cx="20" cy="20" r="19"/></clipPath><g clip-path="url(#c${n})">${face(who)}</g><circle cx="20" cy="20" r="19" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
+const app=document.getElementById('app'),sheet=app.querySelector('.sheet'),st=document.getElementById('st'),sb=document.getElementById('sb'),toast=app.querySelector('.toast');
+const titles={map:'Street map',messages:'Messages',profile:'Your profile',write:'New post'};
+let last,timer;
+const behind=[document.getElementById('feed'),app.querySelector('nav')];
+sheet.inert=true;
+function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('on'),2500)}
+function open(title,node){
+  last=document.activeElement;st.textContent=title;sb.replaceChildren(node);
+  app.classList.add('open');sheet.inert=false;behind.forEach(e=>e.inert=true);
+  setTimeout(()=>(sb.querySelector('textarea,input')||document.getElementById('close')).focus(),340);
 }
-$('.map').innerHTML=m+'</svg>';
-
-let toastT;
-function toast(t){const e=$('.toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
-
-let back, done;
-function sheet(title,ph,label,seen,fn){
-  back=document.activeElement;done=fn;
-  $('#st').textContent=title;$('#text').placeholder=ph;$('#text').value='';$('#send').textContent=label;$('#send').disabled=true;$('#seen').textContent=seen;
-  $('.scrim').hidden=$('.sheet').hidden=false;
-  $$('.view,.bar').forEach(e=>e.inert=true);$('#text').focus();
+function close(){app.classList.remove('open');sheet.inert=true;behind.forEach(e=>e.inert=false);last&&last.focus()}
+function houses(){
+  const g=sb.querySelector('#houses'),lit=[3,9,14,22];
+  for(let n=1;n<=24;n++){
+    const x=8+Math.floor((n-1)/2)*28.5,odd=n%2,y=odd?190:62,on=lit.includes(n);
+    g.insertAdjacentHTML('beforeend',`<path d="M${x} ${y+12}l12.5-12 12.5 12v36h-25Z" fill="${on?'#a9533a':'#fff'}"/><text x="${x+12.5}" y="${y+34}" fill="${on?'#fff':'#555553'}" font-weight="${on?600:400}">${n}</text>`);
+  }
 }
-function close(){$('.scrim').hidden=$('.sheet').hidden=true;$$('.view,.bar').forEach(e=>e.inert=false);back?.focus()}
-$('#text').oninput=e=>$('#send').disabled=!e.target.value.trim();
-$('#send').onclick=()=>{const t=$('#text').value.trim();close();done(t)};
-$('#cancel').onclick=$('.scrim').onclick=close;
-addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('.sheet').hidden)close()});
-
-$('#write').onclick=()=>sheet('New post','What’s new at number 17?','Post to Lindenstraat','Seen by your neighbours on Lindenstraat',t=>{
-  const a=document.createElement('article');a.className='post';
-  a.innerHTML=`<div class="who"><i class="face">${face('sam')}</i><div><b>You</b> <span>number 17</span></div><span class="t">Now</span></div><h2></h2><div style="height:12px"></div>`;
-  a.querySelector('h2').textContent=t;$('#street h1').after(a);go('street');toast('Posted')});
-
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.go)go(b.dataset.go);
-  const name=b.parentElement.dataset.name;
-  if(b.classList.contains('thank')){const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=+b.parentElement.dataset.thanks+on}
-  if(b.classList.contains('answer'))sheet(`Answer ${name}`,'Write your answer','Send answer','Seen by your neighbours on Lindenstraat',()=>{
-    const a=b.parentElement;a.dataset.answers=+a.dataset.answers+1;b.lastElementChild?.tagName=='SPAN'?b.lastElementChild.textContent=a.dataset.answers:b.insertAdjacentHTML('beforeend',' <span>1</span>');toast('Answer sent')});
-  if(b.classList.contains('share')){const t=`${name} on Stoep: ${b.closest('.post').querySelector('h2').textContent}`;
-    navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard?.writeText(t).then(()=>toast('Post copied'),()=>toast('Could not copy the post'))}
-  if(b.dataset.msg){const d=b.querySelector('.dot');d?.remove();count();
-    sheet(b.dataset.msg,b.querySelector('p').textContent,'Send','Only you two can read this',()=>toast('Message sent'))}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(e.target.matches('.scrim'))return close();
+  if(!b)return;
+  if(b.id==='close')close();
+  else if(b.id==='home')document.getElementById('feed').scrollTo({top:0,behavior:'smooth'});
+  else if(b.dataset.open){const k=b.dataset.open;open(titles[k],document.getElementById('t-'+k).content.cloneNode(true));if(k==='map')houses()}
+  else if(b.dataset.answer){
+    const f=document.createElement('div');
+    f.innerHTML=`<textarea rows="3" aria-label="Your answer" placeholder="Answer ${b.dataset.answer}"></textarea><p class="note">Visible to the whole street</p><button class="main" data-send="Answer sent">Send answer</button>`;
+    open('Answer '+b.dataset.answer,f);
+  }
+  else if(b.dataset.send){
+    const t=sb.querySelector('textarea');
+    if(!t.value.trim()){t.focus();say('Write something first');return}
+    say(b.dataset.send);close();
+  }
+  else if('thank' in b.dataset){
+    const on=b.getAttribute('aria-pressed')!=='true',c=b.querySelector('.count');
+    b.setAttribute('aria-pressed',on);c.textContent=+c.textContent+(on?1:-1);
+  }
+  else if(b.classList.contains('share')){navigator.clipboard?.writeText('https://stoep.example.com/lindestraat').catch(()=>{});say('Link copied')}
 });
-function count(){const n=$$('#messages .dot').length,x=$('.badge');if(x){x.textContent=n;x.hidden=!n;x.parentElement.setAttribute('aria-label',n?`Messages, ${n} new`:'Messages')}}
-function go(id){$$('.view').forEach(v=>v.hidden=v.id!=id);$$('[data-go]').forEach(b=>b.dataset.go==id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('open'))close()});
 </script>
 </body>
 </html>

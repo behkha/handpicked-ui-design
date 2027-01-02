@@ -5,410 +5,362 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Settings · Tallyho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ground:#F3F3F1;--block:#fff;--inset:#E9E9E6;--ink:#141413;--ink-2:#555553;--ink-3:#686865;
---hairline:rgb(20 20 19/.09);--field-line:#888884;--bad:#A8231B;--bad-tint:#FBE6E3;--wait:#7E4B00;--wait-tint:#FBEED3;--good:#1A6B38;
---r-block:24px;--r-field:12px;--pad:16px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 1rem/1.45 Figtree,system-ui,sans-serif}
+:root{color-scheme:light;--ground:#F3F3F1;--block:#fff;--inset:#E9E9E6;--ink:#141413;--ink-2:#555553;--hair:rgb(20 20 19/.09);--field:#888884;--bad:#A8231B;--bad-tint:#FBE6E3;--wait:#7E4B00;--wait-tint:#FBEED3;--good:#1A6B38;--good-tint:#E2F2E6;--pad:24px;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font:400 .9375rem/1.45 Figtree,system-ui,sans-serif;background:var(--ground);color:var(--ink)}
 button,input,select{font:inherit;color:inherit}
-button,select,label.btn{cursor:pointer}
-a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-h1,h2,h3,p{margin:0}
-h1{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;line-height:1.1}
-h2{font-size:1.0625rem;font-weight:500}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* frame */
-.side{position:sticky;top:0;z-index:5;background:var(--ground)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.0625rem;padding:14px 20px 4px}
-.brand svg{width:30px;height:24px;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;fill:none}
-nav{display:flex;gap:4px;overflow-x:auto;padding:8px 20px 12px;scrollbar-width:none}
-nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;white-space:nowrap;color:var(--ink-2);font-weight:500}
-nav a svg{display:none}
-nav a:hover{background:var(--inset)}
-nav a[aria-current]{background:var(--ink);color:#fff}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--bad)}
-.side .me{display:none}
-main{padding:8px 20px 140px;max-width:808px;margin:0 auto}
-h1{margin:4px 0 20px}
-section{scroll-margin-top:124px;margin-bottom:28px}
-.head{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:8px;gap:12px;padding:0 4px}
-.block{background:var(--block);border-radius:var(--r-block);padding:var(--pad);box-shadow:inset 0 0 0 1px var(--hairline)}
+aside{position:fixed;inset:0 auto 0 0;width:240px;padding:24px 14px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:600;letter-spacing:-.02em;padding-left:12px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{background:var(--inset);color:var(--ink)}
+nav a[aria-current]{background:var(--block);color:var(--ink)}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:0 10px}
+.me span{display:block;font-size:.8125rem;color:var(--ink-2)}
+.me b{font-weight:500}
 
-/* controls */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;font-weight:500;background:var(--inset);white-space:nowrap}
-.btn:hover{background:#dfdfdb}
-.btn.commit{background:var(--ink);color:#fff}.btn.commit:hover{background:#343432}
-.btn.plain{background:none;padding:0 14px}.btn.plain:hover{background:var(--inset)}
-.btn.danger{background:var(--bad-tint);color:var(--bad)}
-.btn.danger.solid{background:var(--bad);color:#fff}
-.btn:disabled{background:var(--inset);color:var(--ink-3);cursor:default}
-.field label{display:flex;justify-content:space-between;gap:8px;font-size:.8125rem;color:var(--ink-2);margin-bottom:6px}
-.field input,.field select,select.role{width:100%;height:48px;border:1px solid var(--field-line);border-radius:var(--r-field);background-color:var(--block);padding:0 14px;text-overflow:ellipsis}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141413' stroke-width='1.6'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
-.field select{padding-right:36px}
-.tag{font-weight:500;color:var(--wait);background:var(--wait-tint);border-radius:999px;padding:0 8px;line-height:1.5}
-.field.bad input{border:2px solid var(--bad)}
-.err{display:flex;gap:6px;color:var(--bad);font-size:.8125rem;margin-top:6px}
-.err svg{width:16px;height:16px;margin-top:1px}
-[hidden]{display:none!important}
+main{margin-left:240px;padding:24px 24px 140px}
+.col{max-width:880px;margin:0 auto}
+h1{font-size:1.75rem;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 24px}
+section{margin-bottom:32px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;margin-bottom:10px;padding:0 4px}
+h2{font-size:1.0625rem;font-weight:500}
+.block{background:var(--block);border-radius:var(--r);padding:var(--pad);box-shadow:inset 0 0 0 1px var(--hair)}
 
-/* profile */
-.photo{display:flex;align-items:center;gap:16px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--hairline);flex-wrap:wrap}
-.photo .face{width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--inset);display:grid;place-items:center;font-size:1.25rem;font-weight:500}
-.face svg,.face img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .acts{display:flex;gap:4px}
-.fields{display:grid;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgb(20 20 19/.2);background:var(--block);font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ground)}
+.btn.commit{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.commit:hover{background:#33332f}
+.btn.bad{color:var(--bad)}
+.btn.bad.solid{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.text{border-color:transparent;background:none;padding:0 12px}
+.btn.text:hover{background:var(--inset)}
+.btn:disabled{background:var(--inset);border-color:var(--inset);color:#686865;cursor:default}
 
-/* tables */
-table{width:100%;border-collapse:collapse}
-th{font-size:.8125rem;font-weight:400;color:var(--ink-2);text-align:left}
-td,th{padding:0}
-.notif th,.notif td{height:56px;border-bottom:1px solid var(--hairline)}
-.notif thead th{height:28px}
-.notif tbody tr:last-child>*{border:0}
-.notif tbody th{font-size:1rem;color:var(--ink)}
-.notif .c{width:68px;text-align:center}
-.check{display:inline-grid;place-items:center;width:44px;height:44px;cursor:pointer}
-.check input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1px solid var(--field-line);border-radius:8px;background:var(--block) center/16px no-repeat;cursor:pointer}
-.check input:checked{background-color:var(--ink);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8.5 3.2 3L13 4.5'/%3E%3C/svg%3E")}
+.photo{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--inset);display:grid;place-items:center;font-size:.8125rem;font-weight:600;color:var(--ink-2);flex:none;overflow:hidden}
+.av.lg{width:72px;height:72px}
+.av svg,.av img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+.f label{display:flex;gap:8px;align-items:center;font-size:.8125rem;color:var(--ink-2);margin-bottom:6px;min-height:20px}
+.edited{display:none;padding:0 8px;border-radius:999px;background:var(--wait-tint);color:var(--wait);font-weight:500;font-size:.75rem}
+.f.changed .edited{display:inline}
+.f input,.f select{width:100%;height:44px;border:1px solid var(--field);border-radius:12px;background-color:var(--block);padding:0 14px}
+select{appearance:none;background:var(--block) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23555553' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px!important;text-overflow:ellipsis}
+.f input:focus-visible,.f select:focus-visible{outline-offset:0}
+.f.err input{border:2px solid var(--bad);padding:0 13px}
+.msg{display:none;gap:6px;align-items:center;color:var(--bad);font-size:.8125rem;margin-top:6px}
+.msg svg.i{width:16px;height:16px}
+.f.err .msg{display:flex}
 
-.av{width:40px;height:40px;border-radius:50%;background:var(--inset);display:grid;place-items:center;font-size:.8125rem;font-weight:500;flex:none;overflow:hidden}
-.who{display:flex;align-items:center;gap:12px;min-width:0}
-.who>span:last-child{min-width:0}
-.who b{display:block;font-weight:500}
-.who small{display:block;font-size:.8125rem;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
-.pill{display:inline-block;font-size:.75rem;font-weight:500;border-radius:999px;padding:1px 9px;background:var(--wait-tint);color:var(--wait);white-space:nowrap}
-.icon{display:inline-grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink-2)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:.8125rem;font-weight:400;color:var(--ink-2);text-align:left;padding:0 8px 10px}
+td{padding:0 8px;height:56px;border-top:1px solid var(--hair)}
+th:first-child,td:first-child{padding-left:0}
+th:last-child,td:last-child{padding-right:0;text-align:right}
+.tbl{padding-block:18px 6px}
+.notif td:not(:first-child),.notif th:not(:first-child){text-align:center;width:96px}
+.chk{display:inline-grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.chk input{appearance:none;width:22px;height:22px;border:1px solid var(--field);border-radius:7px;background:var(--block);cursor:pointer;display:grid;place-items:center}
+.chk input:checked{background:var(--ink);border-color:var(--ink)}
+.chk input:checked::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+
+.who{display:flex;align-items:center;gap:10px;font-weight:500;white-space:nowrap}
+.email,.last{color:var(--ink-2);white-space:nowrap}
+.team select{height:34px;border:1px solid transparent;border-radius:999px;padding-left:12px;width:122px;background-color:var(--ground);cursor:pointer}
+.team select:hover{border-color:var(--field)}
+.role-fixed{padding-left:13px;display:inline-block}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--wait-tint);color:var(--wait);font-size:.8125rem;font-weight:500}
+.paid{background:var(--good-tint);color:var(--good)}
+.icon{width:36px;height:36px;border-radius:50%;border:0;background:none;display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-2)}
 .icon:hover{background:var(--inset);color:var(--ink)}
 .icon.rm:hover{background:var(--bad-tint);color:var(--bad)}
-select.role{height:40px;padding:0 30px 0 12px;border-color:transparent;background-color:var(--inset);border-radius:999px;font-size:.875rem;width:118px}
-.owner{display:inline-block;padding-left:13px;font-size:.875rem}
+
+.plan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px}
+.plan small{display:block;font-size:.8125rem;color:var(--ink-2);margin-bottom:4px}
+.plan strong{font-size:1.25rem;font-weight:500}
+.plan strong span{font-size:.9375rem;font-weight:400;color:var(--ink-2)}
+.card{display:inline-block;width:32px;height:22px;border-radius:5px;background:var(--ink);vertical-align:-3px;margin-right:8px;position:relative}
+.card::after{content:"";position:absolute;left:4px;top:7px;width:8px;height:6px;border-radius:2px;background:#d8d8d4}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+
+.del{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px}
+.del b{font-weight:500}
+.del span{color:var(--ink-2);display:block}
+
+.bar{position:fixed;z-index:5;bottom:20px;left:calc(240px + (100% - 240px)/2);translate:-50% 0;width:min(560px,calc(100% - 288px));display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 12px 32px rgb(20 20 19/.18)}
+.bar p{margin-right:auto;font-weight:500;line-height:1.3}
+.bar p span{display:block;font-weight:400;font-size:.8125rem;color:#FF9486}
+.bar .btn.text{color:#fff}.bar .btn.text:hover{background:#2a2a28}
+.bar .btn.commit{background:#fff;color:var(--ink);border-color:#fff}
+.bar :focus-visible{outline-color:#fff}
+.bar[hidden]{display:none}
+.toast{position:fixed;z-index:6;bottom:90px;left:50%;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s}
+.toast.on{opacity:1}
+
+dialog{margin:auto;border:0;border-radius:24px;padding:28px;width:min(460px,calc(100% - 32px));background:var(--block);color:var(--ink);box-shadow:0 12px 32px rgb(20 20 19/.18)}
+dialog::backdrop{background:rgb(20 20 19/.42)}
+dialog h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}
+dialog .f{margin-bottom:16px}
+dialog p{color:var(--ink-2);margin-bottom:20px}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+
+@media (max-width:899px){
+:root{--pad:16px}
+body{font-size:1rem}
+html{scroll-padding-top:116px}
+aside{position:sticky;top:0;z-index:4;width:auto;inset:auto;top:0;padding:10px 0 8px;gap:6px;background:var(--ground);border-bottom:1px solid var(--hair)}
+.brand{padding:0 20px;min-height:36px}
+.me{position:absolute;right:20px;top:8px}.me div{display:none}
+nav{flex-direction:row;overflow-x:auto;padding:2px 20px;scrollbar-width:none}
+nav a{height:44px;flex:none;padding:0 14px}
+nav a svg{display:none}
+main{margin:0;padding:20px 16px 150px}
+h1{padding-left:4px}
+.grid{grid-template-columns:1fr}
+.f input,.f select,dialog select{height:52px;font-size:1rem}
+.btn{min-height:44px}.icon{width:44px;height:44px}
+.plan{grid-template-columns:1fr 1fr}.plan>div:first-child{grid-column:1/-1}
+.notif td:not(:first-child),.notif th:not(:first-child){width:60px;padding:0}
 
 .team thead{display:none}
 .team,.team tbody{display:block}
-.team tr{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"who rm" "role role" "seen seen";padding:12px 0;border-bottom:1px solid var(--hairline)}
-.team tr:first-child{padding-top:0}.team tr:last-child{border:0;padding-bottom:0}
-.team td:nth-child(1){grid-area:who;min-width:0}
-.team td:nth-child(2){grid-area:role;padding:8px 0 0 52px;display:flex;align-items:center;min-height:48px}
-.team td:nth-child(3){grid-area:seen;padding:4px 0 0 52px;font-size:.8125rem;color:var(--ink-2)}
-.team td:nth-child(3)::before{content:"Last active: "}
-.team td:nth-child(3).pending::before{content:""}
-.team td:nth-child(4){grid-area:rm}
+.tbl.tm{padding-block:4px}
+.team tr{display:grid;grid-template-columns:40px 1fr 44px;column-gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--hair)}
+.team tr:first-child{border:0}
+.team td{display:block;height:auto;border:0;padding:0;min-width:0}
+.team .n{grid-column:1/4;grid-row:1}
+.team .who{gap:12px}
+.team .email{grid-column:2/4;grid-row:2;overflow:hidden;text-overflow:ellipsis;margin-top:-10px;font-size:.875rem;padding-left:0}
+.team .r{grid-column:2;grid-row:3;display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.team .r select{height:44px;width:116px}
+.team .r::after{content:attr(data-last);color:var(--ink-2);font-size:.875rem}
+.team .role-fixed{padding:0}
+.team .last{display:none}
+.team .x{grid-column:3;grid-row:3;margin-top:8px}
 
-/* billing */
-.plan{display:grid;gap:16px;padding-bottom:20px;margin-bottom:12px;border-bottom:1px solid var(--hairline)}
-.plan dl{margin:0}.plan dt{font-size:.8125rem;color:var(--ink-2)}.plan dd{margin:2px 0 0;font-weight:500}
-.price{font-size:1.5rem;letter-spacing:-.02em;font-weight:450;line-height:1.2}
-.price small{font-size:.875rem;color:var(--ink-3);letter-spacing:0}
-.card{display:flex;align-items:center;gap:8px}
-.card i{width:30px;height:20px;border-radius:4px;background:var(--ink);position:relative}
-.card i::after{content:"";position:absolute;left:4px;top:6px;width:8px;height:6px;border-radius:2px;background:#cfcfca}
-.inv th,.inv td{height:52px;border-bottom:1px solid var(--hairline);white-space:nowrap}
-.inv thead th{height:28px}
-.inv tbody tr:last-child td{border:0}
-.inv .r{text-align:right;font-variant-numeric:tabular-nums}
-.inv .no{display:none;color:var(--ink-2)}
-.inv .last{width:52px;text-align:right}
-
-.delete{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.delete b{font-weight:500}.delete small{display:block;color:var(--ink-2);font-size:.8125rem}
-
-/* save bar, toast, dialogs */
-.bar{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 12px 32px rgb(20 20 19/.2)}
-.bar .n{margin-right:auto;font-weight:500;white-space:nowrap}
-.bar .n small{display:block;font-size:.8125rem;color:#ffaca2;font-weight:400;line-height:1.2}
-.bar .btn.plain:hover{background:#2A2A28}
-.bar .btn.commit{background:#fff;color:var(--ink)}
-.bar :focus-visible{outline-color:#fff}
-.toast{position:fixed;z-index:7;left:50%;translate:-50% 0;bottom:88px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 8px 4px 20px;display:flex;align-items:center;gap:8px;white-space:nowrap;max-width:calc(100% - 24px);min-height:52px;font-size:.875rem}
-.toast button{color:#fff;text-decoration:underline}.toast .btn.plain:hover{background:#2A2A28}
-dialog{border:0;padding:24px;border-radius:28px 28px 0 0;width:100%;max-width:100%;margin:auto 0 0;background:var(--block);color:var(--ink);box-shadow:0 12px 32px rgb(20 20 19/.16)}
-dialog::backdrop{background:rgb(20 20 19/.42)}
-dialog h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.2}
-.dh{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}
-.dh .icon{margin:-8px -10px 0 0}
-dialog form{display:grid;gap:16px}
-dialog .dh{margin:0 0 4px}
-.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
-.foot .btn{flex:1}
-
-@media (min-width:600px){
-  .fields{grid-template-columns:1fr 1fr}.fields .wide{grid-column:1/-1}
-  .plan{grid-template-columns:1.2fr 1fr 1fr;align-items:end}
-  .inv .no{display:table-cell}
-  dialog{width:460px;margin:auto;border-radius:24px}
-  .foot .btn{flex:none}
-  .bar{left:50%;right:auto;translate:-50% 0;width:520px}
+.inv th:nth-child(3),.inv td:nth-child(3){display:none}
+.del{flex-direction:column;align-items:stretch}
+.bar{left:50%;width:calc(100% - 24px);bottom:calc(12px + env(safe-area-inset-bottom));padding-left:18px;gap:4px}
+.bar .btn{padding:0 14px}
+dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:32px 32px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+.acts .btn{flex:1;min-height:52px}
 }
-@media (min-width:700px){
-  .team{display:table}.team tbody{display:table-row-group}.team thead{display:table-header-group}
-  .team tr{display:table-row}
-  .team th{height:28px;border-bottom:1px solid var(--hairline)}
-  .team td:nth-child(n){display:table-cell;height:60px;padding:0;border-bottom:1px solid var(--hairline);vertical-align:middle;font-size:.875rem;color:var(--ink)}
-  .team tr:last-child td:nth-child(n){border:0}
-  .team td:nth-child(1){font-size:.9375rem;max-width:0;width:100%;padding-right:12px}
-  .team td:nth-child(2){width:136px;min-width:136px}
-  .team td:nth-child(3){width:128px;white-space:nowrap;color:var(--ink-2)}
-  .team td:nth-child(3)::before{content:""}
-  .team td:nth-child(4){width:44px;text-align:right}
-  .team th:nth-child(2){padding-left:13px}
-}
-@media (min-width:900px){
-  body{font-size:.9375rem}
-  :root{--pad:24px}
-  .shell{display:grid;grid-template-columns:240px minmax(0,1fr)}
-  .side{height:100vh;display:flex;flex-direction:column;padding:20px 12px}
-  .brand{padding:0 12px 24px}
-  nav{flex-direction:column;padding:0;overflow:visible}
-  nav a{min-height:40px;padding:0 14px}
-  nav a svg{display:block}
-  nav a[aria-current]{background:var(--block);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hairline)}
-  nav a .dot{margin-left:auto}
-  .side .me{display:flex;margin-top:auto;padding:0 8px}
-  main{width:100%;padding:28px 24px 120px}
-  h1{margin:0 0 20px;padding:0 4px}
-  section{scroll-margin-top:20px;margin-bottom:32px}
-  .btn{min-height:40px}
-  .field input,.field select{height:44px}
-  .bar{left:calc(50% + 120px)}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="p" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
-  <symbol id="b" viewBox="0 0 24 24"><path d="M6 17V10a6 6 0 0 1 12 0v7l2 1H4zM10 21h4"/></symbol>
-  <symbol id="t" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.700 2 6.500 5.5M16 5a3.500 3.500 0 0 1 0 6.500M18 15c2 .7 3.200 2.400 3.700 5"/></symbol>
-  <symbol id="c" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></symbol>
-  <symbol id="d" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
-  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500V13M12 16.500v.1"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4.5-5.5 8-5.5s7 1.500 8 5.500"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7M10 20.500h4"/></symbol>
+<symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.8-3.500 3.400-5 6.500-5s5.700 1.500 6.500 5M16 5.200a3.500 3.500 0 0 1 0 6.600M18 14.800c2 .7 3.100 2.300 3.500 4.700"/></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.500h6V7M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5M12 16v.1"/></symbol>
 </svg>
 
-<div class="shell">
-<header class="side">
-  <div class="brand"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M5 4v16M11 4v16M17 4v16M23 4v16M2 17 27 7"/></svg>Tallyho</div>
+<aside>
+  <div class="brand"><svg width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="#141413" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M11 4v16M17 4v16M23 4v16M2 17L26 7"/></svg>Tallyho</div>
   <nav aria-label="Settings sections">
-    <a href="#profile" aria-current="true"><svg class="i"><use href="#p"/></svg>Profile<span class="dot" id="navDot" title="Has an error"></span></a>
-    <a href="#notifications"><svg class="i"><use href="#b"/></svg>Notifications</a>
-    <a href="#team"><svg class="i"><use href="#t"/></svg>Team</a>
-    <a href="#billing"><svg class="i"><use href="#c"/></svg>Billing</a>
-    <a href="#delete"><svg class="i"><use href="#d"/></svg>Delete workspace</a>
+    <a href="#profile" aria-current="true"><svg class="i"><use href="#user"/></svg>Profile</a>
+    <a href="#notifications"><svg class="i"><use href="#bell"/></svg>Notifications</a>
+    <a href="#team"><svg class="i"><use href="#team"/></svg>Team</a>
+    <a href="#billing"><svg class="i"><use href="#bill"/></svg>Billing</a>
+    <a href="#delete"><svg class="i"><use href="#trash"/></svg>Delete workspace</a>
   </nav>
-  <div class="me who"><span class="av" data-me></span><span><b>Maya Okafor</b><small>Harbour Street Café</small></span></div>
-</header>
+  <div class="me"><span class="av" data-me></span><div><b>Maya Okafor</b><span>Harbour Street Café</span></div></div>
+</aside>
 
-<main>
+<main><div class="col">
 <h1>Settings</h1>
 
 <section id="profile" aria-labelledby="h-p">
   <div class="head"><h2 id="h-p">Profile</h2></div>
-  <form class="block" id="profileForm" novalidate>
+  <form class="block" id="pform" novalidate>
     <div class="photo">
-      <div class="face" id="face">
-        <svg viewBox="0 0 72 72" role="img" aria-label="Your photo"><rect width="72" height="72" fill="#d9cdbd"/><circle cx="36" cy="28" r="20" fill="#231a17"/><path d="M10 72c2-18 13-24 26-24s24 6 26 24z" fill="#3d5a66"/><path d="M30 40h12v11c-3 4-9 4-12 0z" fill="#8a5a41"/><ellipse cx="36" cy="32" rx="13" ry="15" fill="#9c684b"/><path d="M22 29c1-13 10-17 17-15s12 7 11 17c-6-2-11-6-13-10-3 4-9 7-15 8z" fill="#231a17"/><g fill="#231a17"><circle cx="31" cy="33" r="1.500"/><circle cx="41" cy="33" r="1.500"/></g><path d="M31 40q5 3.500 10 0" stroke="#4a2a20" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>
-      </div>
-      <div class="acts">
-        <label class="btn" for="file">Change photo</label><input type="file" id="file" accept="image/*" class="sr">
-        <button type="button" class="btn plain" id="noPhoto">Remove</button>
-      </div>
+      <span class="av lg" id="pic" data-me role="img" aria-label="Your photo"></span>
+      <button type="button" class="btn" id="pickBtn">Change photo</button>
+      <input type="file" id="file" accept="image/*" hidden>
     </div>
-    <div class="fields">
-      <div class="field"><label for="name">Name <span class="tag" hidden>Edited</span></label><input id="name" autocomplete="name" data-saved="Maya Okafor" value="Maya Okafor"></div>
-      <div class="field"><label for="email">Email <span class="tag" hidden>Edited</span></label><input id="email" type="email" autocomplete="email" data-saved="maya@harbourstreet.cafe" value="maya.okafor@harbourstreet" aria-describedby="emailErr"><p class="err" id="emailErr"><svg class="i"><use href="#w"/></svg><span></span></p></div>
-      <div class="field"><label for="lang">Language <span class="tag" hidden>Edited</span></label><select id="lang" data-saved="English (UK)"><option>English (UK)</option><option>English (US)</option><option>Deutsch</option><option>Español</option><option>Français</option><option>Polski</option></select></div>
-      <div class="field"><label for="tz">Time zone <span class="tag" hidden>Edited</span></label><select id="tz" data-saved="London (GMT+0)"><option>London (GMT+0)</option><option selected>Lisbon (GMT+0)</option><option>Berlin (GMT+1)</option><option>Warsaw (GMT+1)</option><option>New York (GMT−5)</option></select></div>
+    <div class="grid">
+      <div class="f"><label for="name">Name <span class="edited">Edited</span></label><input id="name" autocomplete="name" value="Maya Okafor-Lind" data-saved="Maya Okafor"></div>
+      <div class="f err"><label for="email">Email <span class="edited">Edited</span></label><input id="email" type="email" autocomplete="email" value="maya.okafor@example" data-saved="maya.okafor@example" aria-invalid="true" aria-describedby="emsg"><div class="msg" id="emsg"><svg class="i"><use href="#warn"/></svg>Add the ending, like maya.okafor@example.com</div></div>
+      <div class="f"><label for="lang">Language <span class="edited">Edited</span></label><select id="lang" data-saved="English (UK)"><option>English (UK)</option><option>English (US)</option><option>Deutsch</option><option>Español</option><option>Français</option></select></div>
+      <div class="f"><label for="tz">Time zone <span class="edited">Edited</span></label><select id="tz" data-saved="London (GMT+0)"><option>London (GMT+0)</option><option>Dublin (GMT+0)</option><option>Berlin (GMT+1)</option><option>New York (GMT−5)</option><option>Los Angeles (GMT−8)</option></select></div>
     </div>
   </form>
 </section>
 
 <section id="notifications" aria-labelledby="h-n">
   <div class="head"><h2 id="h-n">Notifications</h2></div>
-  <div class="block">
-    <table class="notif">
-      <thead><tr><th scope="col"><span class="sr">Event</span></th><th scope="col" class="c">Email</th><th scope="col" class="c">Push</th></tr></thead>
-      <tbody id="notif"></tbody>
-    </table>
-  </div>
+  <div class="block tbl"><table class="notif">
+    <thead><tr><th scope="col">Tell me about</th><th scope="col">Email</th><th scope="col">Push</th></tr></thead>
+    <tbody id="nrows"></tbody>
+  </table></div>
 </section>
 
 <section id="team" aria-labelledby="h-t">
-  <div class="head"><h2 id="h-t">Team · <span id="count">7</span></h2><button class="btn commit" id="invite" aria-haspopup="dialog">Invite a member</button></div>
-  <div class="block">
-    <table class="team">
-      <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Last active</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
-      <tbody id="members"></tbody>
-    </table>
-  </div>
+  <div class="head"><h2 id="h-t">Team · <span id="count">7</span></h2><button class="btn" id="inviteBtn" aria-haspopup="dialog"><svg class="i"><use href="#plus"/></svg>Invite a member</button></div>
+  <div class="block tbl tm"><table class="team">
+    <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Last active</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+    <tbody id="trows"></tbody>
+  </table></div>
 </section>
 
 <section id="billing" aria-labelledby="h-b">
   <div class="head"><h2 id="h-b">Billing</h2></div>
   <div class="block">
     <div class="plan">
-      <dl><dt>Team plan</dt><dd class="price">$49 <small>per month</small></dd></dl>
-      <dl><dt>Next invoice</dt><dd>4 January 2027</dd></dl>
-      <dl><dt>Card</dt><dd class="card"><i aria-hidden="true"></i>Ending 4417</dd></dl>
+      <div><small>Team plan</small><strong>$49 <span>per month</span></strong></div>
+      <div><small>Next invoice</small><strong>4 January</strong></div>
+      <div><small>Paid with</small><strong><i class="card" aria-hidden="true"></i><span style="color:var(--ink)">•••• 4417</span></strong></div>
     </div>
     <table class="inv">
-      <thead><tr><th scope="col">Date</th><th scope="col" class="no">Invoice</th><th scope="col" class="r">Amount</th><th class="last"><span class="sr">Download</span></th></tr></thead>
-      <tbody id="invoices"></tbody>
+      <thead><tr><th scope="col">Invoice</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col"><span class="sr">Download</span></th></tr></thead>
+      <tbody id="irows"></tbody>
     </table>
   </div>
 </section>
 
 <section id="delete" aria-labelledby="h-d">
   <div class="head"><h2 id="h-d">Delete workspace</h2></div>
-  <div class="block delete">
-    <div><b>Harbour Street Café</b><small>Shifts, swap requests and members are erased for good</small></div>
-    <button class="btn danger" id="del" aria-haspopup="dialog">Delete workspace</button>
+  <div class="block del">
+    <div><b>Harbour Street Café</b><span>Removes all shifts, members and invoices for good</span></div>
+    <button class="btn bad" id="delBtn" aria-haspopup="dialog">Delete workspace</button>
   </div>
 </section>
-</main>
-</div>
+</div></main>
 
 <div class="bar" id="bar" role="region" aria-label="Unsaved changes">
-  <p class="n" aria-live="polite"><span id="nChanges"></span><small id="nErr"></small></p>
-  <button class="btn plain" type="button" id="discard">Discard</button>
-  <button class="btn commit" type="submit" form="profileForm">Save<span class="sr"> changes</span></button>
+  <p><b id="nch" style="font-weight:500">1 unsaved change</b><span id="nerr">1 field to fix</span></p>
+  <button class="btn text" id="discard">Discard</button>
+  <button class="btn commit" id="save">Save</button>
 </div>
-<div class="toast" id="toast" role="status" hidden><span></span><button class="btn plain" id="undo">Undo</button></div>
+<div class="toast" id="toast" role="status"></div>
 
-<dialog id="dInvite" aria-labelledby="h-i">
-  <form id="inviteForm" novalidate>
+<dialog id="invite" aria-labelledby="h-i">
+  <form id="iform" novalidate>
     <div class="dh"><h2 id="h-i">Invite a member</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
-    <div class="field"><label for="iName">Name</label><input id="iName" autocomplete="off" autofocus></div>
-    <div class="field"><label for="iMail">Email</label><input id="iMail" type="email" autocomplete="off" placeholder="name@company.com" aria-describedby="iErr"><p class="err" id="iErr" hidden><svg class="i"><use href="#w"/></svg><span></span></p></div>
-    <div class="field"><label for="iRole">Role</label><select id="iRole"><option>Staff</option><option>Shift lead</option><option>Manager</option></select></div>
-    <div class="foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn commit">Send invite</button></div>
+    <div class="f"><label for="iname">Name</label><input id="iname" autocomplete="off" autofocus><div class="msg" id="m1"><svg class="i"><use href="#warn"/></svg>Enter their name</div></div>
+    <div class="f"><label for="imail">Email</label><input id="imail" type="email" autocomplete="off" placeholder="name@example.com"><div class="msg" id="m2"><svg class="i"><use href="#warn"/></svg><span></span></div></div>
+    <div class="f"><label for="irole">Role</label><select id="irole"><option>Staff</option><option>Shift lead</option><option>Manager</option></select></div>
+    <div class="acts"><button type="button" class="btn" data-close>Cancel</button><button class="btn commit">Send invite</button></div>
   </form>
 </dialog>
 
-<dialog id="dRemove" aria-labelledby="h-r">
-  <form method="dialog">
-    <div class="dh"><h2 id="h-r"></h2></div>
-    <p>They lose access and their upcoming shifts become open.</p>
-    <div class="foot"><button class="btn" value="no" autofocus>Cancel</button><button class="btn danger solid" value="yes" id="rmYes"></button></div>
-  </form>
-</dialog>
-
-<dialog id="dDelete" aria-labelledby="h-x">
-  <form method="dialog">
-    <div class="dh"><h2 id="h-x">Delete Harbour Street Café?</h2></div>
-    <p>All shifts, swap requests, invoices and members are erased. This cannot be undone.</p>
-    <div class="field"><label for="confirm">Type “Harbour Street Café” to confirm</label><input id="confirm" autocomplete="off" autofocus></div>
-    <div class="foot"><button class="btn" value="no">Cancel</button><button class="btn danger solid" value="yes" id="delYes" disabled>Delete workspace</button></div>
+<dialog id="confirm" aria-labelledby="h-c">
+  <form id="cform" novalidate>
+    <div class="dh"><h2 id="h-c"></h2></div>
+    <p id="ctext"></p>
+    <div class="f" id="ctype" hidden><label for="cname">Type Harbour Street Café to confirm</label><input id="cname" autocomplete="off"></div>
+    <div class="acts"><button type="button" class="btn" data-close autofocus>Cancel</button><button class="btn bad solid" id="cgo"></button></div>
   </form>
 </dialog>
 
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const initials=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-const icon=id=>`<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
-
-let undoFn,timer;
-function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;undoFn=undo;$('#undo').hidden=!undo;t.style.paddingRight=undo?'8px':'20px';t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,6000)}
-$('#undo').onclick=()=>{undoFn?.();$('#toast').hidden=true};
+const portrait='<svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" fill="#D9C7B4"/><path d="M12 72c2-17 12-23 24-23s22 6 24 23z" fill="#2F4A5C"/><path d="M30 40h12v11c-3 4-9 4-12 0z" fill="#8A5236"/><circle cx="36" cy="16" r="9" fill="#241A17"/><ellipse cx="36" cy="32" rx="13" ry="15" fill="#9C6042"/><path d="M22 33c-2-14 6-20 14-20s16 6 14 20c-2-8-5-11-8-12-5 4-13 6-18 5-1 2-2 4-2 7z" fill="#241A17"/><path d="M31 38q5 4 10 0" stroke="#4A271A" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="31" cy="31" r="1.4" fill="#241A17"/><circle cx="41" cy="31" r="1.4" fill="#241A17"/></svg>';
+$$('[data-me]').forEach(e=>e.innerHTML=portrait);
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
 
 /* profile */
-const faceHTML=$('#face').innerHTML;
-$$('[data-me]').forEach(e=>e.innerHTML=faceHTML.replace(/role="img" aria-label="Your photo"/,'aria-hidden="true" width="100%" height="100%"'));
-function setFace(html){const old=$('#face').innerHTML,side=$('[data-me]').innerHTML;$('#face').innerHTML=html;$('[data-me]').innerHTML=html;return()=>{$('#face').innerHTML=old;$('[data-me]').innerHTML=side}}
-$('#file').onchange=e=>{const f=e.target.files[0];if(f)toast('Photo changed',setFace(`<img alt="Your photo" src="${URL.createObjectURL(f)}">`));e.target.value=''};
-$('#noPhoto').onclick=()=>toast('Photo removed',setFace(initials($('#name').dataset.saved)));
-
-const fields=$$('#profileForm .field input,#profileForm .field select');
-const emailOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-function problem(el){
-  if(el.id==='name'&&!el.value.trim())return 'Enter your name';
-  if(el.id==='email'&&!emailOK(el.value))return 'Add the ending, for example harbourstreet.cafe';
-  return ''}
-function show(el){const f=el.closest('.field'),p=problem(el);let e=f.querySelector('.err');
-  if(!e&&p){f.insertAdjacentHTML('beforeend',`<p class="err" id="${el.id}Err">${icon('w')}<span></span></p>`);e=f.querySelector('.err');el.setAttribute('aria-describedby',e.id)}
-  f.classList.toggle('bad',!!p);el.setAttribute('aria-invalid',!!p);
-  if(e){e.hidden=!p;e.querySelector('span').textContent=p==='Add the ending, for example harbourstreet.cafe'&&!el.value.includes('@')?'Enter an address like name@company.com':p}
-  $('#navDot').hidden=!fields.some(x=>x.closest('.field').classList.contains('bad'))}
-function count(){let n=0;fields.forEach(el=>{const d=el.value!==el.dataset.saved;el.closest('.field').querySelector('.tag').hidden=!d;n+=d});
-  const bad=fields.filter(x=>x.closest('.field').classList.contains('bad')).length;
-  $('#bar').hidden=!n;$('#nChanges').textContent=n+(n===1?' change':' changes');$('#nErr').textContent=bad?'Fix 1 field to save'.replace('1 field',bad+(bad>1?' fields':' field')):''}
-fields.forEach(el=>{
-  el.addEventListener('input',()=>{if(el.closest('.field').classList.contains('bad'))show(el);count()});
-  el.addEventListener('change',()=>{show(el);count()})});
-$('#profileForm').onsubmit=e=>{e.preventDefault();fields.forEach(show);count();const b=fields.find(problem);if(b){b.focus();b.scrollIntoView({block:'center'});return}
-  fields.forEach(x=>x.dataset.saved=x.value);count();toast('Profile saved')};
-$('#discard').onclick=()=>{fields.forEach(x=>{x.value=x.dataset.saved;show(x)});count()};
-show($('#email'));count();
+const fields=$$('#pform .grid input,#pform .grid select');
+let photoNew=null,savedPhoto=portrait;
+const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const setErr=(el,on)=>{el.closest('.f').classList.toggle('err',on);el.setAttribute('aria-invalid',on)};
+function refresh(){
+  let n=photoNew?1:0;
+  fields.forEach(f=>{const c=f.value!==f.dataset.saved;f.closest('.f').classList.toggle('changed',c);n+=c});
+  const bad=$('#email').closest('.f').classList.contains('err')+!$('#name').value.trim();
+  $('#bar').hidden=!n&&!bad;
+  $('#nch').textContent=n?n+' unsaved change'+(n>1?'s':''):'Not saved';
+  $('#nerr').textContent=bad?bad+' field'+(bad>1?'s':'')+' to fix':'';
+  $('#discard').disabled=!n;
+}
+$('#email').addEventListener('blur',e=>{setErr(e.target,!valid(e.target.value));refresh()});
+$('#email').addEventListener('input',e=>{if(valid(e.target.value))setErr(e.target,false);refresh()});
+fields.forEach(f=>f.addEventListener('input',refresh));
+$('#pickBtn').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;photoNew=`<img src="${URL.createObjectURL(f)}" alt="">`;$('#pic').innerHTML=photoNew;refresh()};
+$('#save').onclick=()=>{
+  const m=$('#email');setErr(m,!valid(m.value));refresh();
+  if(!valid(m.value)){m.focus();return}
+  if(!$('#name').value.trim()){$('#name').focus();return}
+  fields.forEach(f=>f.dataset.saved=f.value);
+  if(photoNew){savedPhoto=photoNew;$$('[data-me]').forEach(e=>e.innerHTML=savedPhoto);photoNew=null}
+  $('.me b').textContent=$('#name').value;refresh();toast('Profile saved')
+};
+$('#pform').onsubmit=e=>{e.preventDefault();$('#save').click()};
+$('#discard').onclick=()=>{fields.forEach(f=>f.value=f.dataset.saved);photoNew=null;$('#pic').innerHTML=savedPhoto;setErr($('#email'),!valid($('#email').value));refresh()};
+refresh();
 
 /* notifications */
-$('#notif').innerHTML=[['New shift',1,1],['Shift change',1,1],['Swap request',0,1],['Weekly summary',1,0]].map(([n,e,p])=>
-  `<tr><th scope="row">${n}</th>${[['email',e],['push',p]].map(([k,v])=>`<td class="c"><label class="check"><input type="checkbox" ${v?'checked':''} aria-label="${n} by ${k}"></label></td>`).join('')}</tr>`).join('');
-$('#notif').onchange=e=>{const c=e.target;toast(`${c.ariaLabel}: ${c.checked?'on':'off'}`,()=>c.checked=!c.checked)};
+[['New shift',1,1],['Shift change',1,1],['Swap request',0,1],['Weekly summary',1,0]].forEach(([n,a,b])=>{
+  const box=(c,k)=>`<td><label class="chk"><input type="checkbox" ${c?'checked':''} aria-label="${n}, ${k}"></label></td>`;
+  $('#nrows').insertAdjacentHTML('beforeend',`<tr><td>${n}</td>${box(a,'email')}${box(b,'push')}</tr>`)
+});
+$('#nrows').onchange=()=>toast('Notifications saved');
 
 /* team */
-let team=[
- ['Maya Okafor','maya@harbourstreet.cafe','Owner','Now'],
- ['Tomás Ferreira','tomas@harbourstreet.cafe','Manager','12 min ago'],
- ['Priya Raman','priya.raman@harbourstreet.cafe','Shift lead','2 hours ago'],
- ['Jonas Lindqvist','jonas@harbourstreet.cafe','Staff','Yesterday'],
- ['Aisha Bello','aisha.bello@harbourstreet.cafe','Staff','Yesterday'],
- ['Declan Murphy','declan@harbourstreet.cafe','Staff','21 Dec'],
- ['Hana Kowalczyk','hana.kowalczyk@harbourstreet.cafe','Shift lead','18 Dec']];
-function render(){
+let team=[['Maya Okafor','maya.okafor','Owner','Now'],['Daniel Reyes','daniel.reyes','Manager','12 min ago'],['Priya Nair','priya.nair','Shift lead','1 hour ago'],['Tomás Ferreira','tomas.ferreira','Shift lead','Yesterday'],['Hannah Weiss','hannah.weiss','Staff','Yesterday'],['Jonah Bell','jonah.bell','Staff','29 December'],['Aiko Tanaka','aiko.tanaka','Staff','22 December']].map(([n,e,r,l])=>({n,e:e+'@example.com',r,l}));
+function drawTeam(){
   $('#count').textContent=team.length;
-  $('#members').innerHTML=team.map(([n,m,r,s],i)=>`<tr>
-  <td><div class="who"><span class="av" ${i?'':'data-self'}>${i?esc(initials(n)):$('[data-me]').innerHTML}</span><span><b>${esc(n)}</b><small title="${esc(m)}">${esc(m)}</small></span></div></td>
-  <td>${r==='Owner'?'<span class="owner">Owner</span>':`<select class="role" data-i="${i}" aria-label="Role of ${esc(n)}">${['Manager','Shift lead','Staff'].map(o=>`<option ${o===r?'selected':''}>${o}</option>`).join('')}</select>`}</td>
-  <td ${s?'':'class="pending"'}>${s||'<span class="pill">Invite sent</span>'}</td>
-  <td>${r==='Owner'?'':`<button class="icon rm" data-i="${i}" aria-label="Remove ${esc(n)}">${icon('d')}</button>`}</td></tr>`).join('')}
-render();
-$('#members').onchange=e=>{const m=team[e.target.dataset.i],old=m[2];m[2]=e.target.value;toast(`${m[0].split(' ')[0]} is now ${m[2]}`,()=>{m[2]=old;render()})};
-let rm;
-$('#members').onclick=e=>{const b=e.target.closest('.rm');if(!b)return;rm=+b.dataset.i;const n=team[rm][0];
-  $('#h-r').textContent=`Remove ${n} from the team?`;$('#rmYes').textContent='Remove '+n.split(' ')[0];$('#dRemove').returnValue='';$('#dRemove').showModal()};
-$('#dRemove').onclose=e=>{if(e.target.returnValue!=='yes')return;const [m]=team.splice(rm,1),at=rm;render();toast(m[0]+' removed',()=>{team.splice(at,0,m);render()})};
-
-function inviteErr(t){$('#iErr').hidden=!t;$('#iErr span').textContent=t;$('#iMail').closest('.field').classList.toggle('bad',!!t)}
-$('#invite').onclick=()=>{$('#inviteForm').reset();inviteErr('');$('#dInvite').showModal()};
-$('#iMail').oninput=()=>inviteErr('');
-$('#inviteForm').onsubmit=e=>{e.preventDefault();const m=$('#iMail').value.trim();
-  if(!emailOK(m)){inviteErr('Enter an address like name@company.com');$('#iMail').focus();return}
-  if(team.some(x=>x[1].toLowerCase()===m.toLowerCase())){inviteErr('This person is already on the team');$('#iMail').focus();return}
-  team.push([$('#iName').value.trim()||m.split('@')[0],m,$('#iRole').value,'']);render();$('#dInvite').close();toast('Invite sent to '+m)};
+  $('#trows').innerHTML=team.map((m,i)=>{
+    const owner=m.r==='Owner',av=i===0&&owner?`<span class="av" data-me>${savedPhoto}</span>`:`<span class="av" aria-hidden="true">${esc(m.n.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`;
+    const role=owner?'<span class="role-fixed">Owner</span>':`<select data-i="${i}" aria-label="Role of ${esc(m.n)}">${['Manager','Shift lead','Staff'].map(r=>`<option ${r===m.r?'selected':''}>${r}</option>`).join('')}</select>`;
+    const last=m.l==='Invited'?'<span class="pill">Invited</span>':m.l;
+    return `<tr><td class="n"><span class="who">${av}${esc(m.n)}</span></td><td class="email">${esc(m.e)}</td><td class="r" data-last="${m.l==='Now'?'Active now':m.l}">${role}</td><td class="last">${last}</td><td class="x">${owner?'':`<button class="icon rm" data-i="${i}" aria-label="Remove ${esc(m.n)}" title="Remove"><svg class="i"><use href="#trash"/></svg></button>`}</td></tr>`
+  }).join('');
+}
+drawTeam();
+$('#trows').addEventListener('change',e=>{const m=team[e.target.dataset.i];m.r=e.target.value;toast(m.n+' is now '+m.r)});
+let onOk;
+function ask(title,text,verb,fn,typed){
+  $('#h-c').textContent=title;$('#ctext').textContent=text;$('#cgo').textContent=verb;onOk=fn;
+  $('#ctype').hidden=!typed;$('#cname').value='';$('#cgo').disabled=!!typed;$('#confirm').showModal();
+}
+$('#trows').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b)return;const i=+b.dataset.i,m=team[i];
+  ask(`Remove ${m.n} from the team?`,'Their upcoming shifts become open shifts.','Remove '+m.n.split(' ')[0],()=>{team.splice(i,1);drawTeam();toast(m.n+' removed')})});
+$('#delBtn').onclick=()=>ask('Delete Harbour Street Café?',`All shifts, ${team.length} members and invoices are removed. This cannot be undone.`,'Delete workspace',()=>toast('Demo only: nothing was deleted'),true);
+$('#cname').oninput=e=>$('#cgo').disabled=e.target.value.trim()!=='Harbour Street Café';
+$('#cform').onsubmit=e=>{e.preventDefault();$('#confirm').close();onOk()};
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-$('#dInvite').onclick=e=>{if(e.target===$('#dInvite')&&!$('#iMail').value&&!$('#iName').value)e.target.close()};
+$('#inviteBtn').onclick=()=>{$('#iform').reset();$$('#iform input').forEach(i=>setErr(i,false));$('#invite').showModal()};
+$('#iform').onsubmit=e=>{e.preventDefault();
+  const n=$('#iname'),m=$('#imail'),v=m.value.trim().toLowerCase(),dup=team.some(t=>t.e===v);
+  setErr(n,!n.value.trim());setErr(m,!valid(v)||dup);
+  $('#m2 span').textContent=dup?'This person is already on the team':'Enter an address like name@example.com';
+  const bad=$('#iform [aria-invalid=true]');if(bad){bad.focus();return}
+  team.push({n:n.value.trim(),e:v,r:$('#irole').value,l:'Invited'});drawTeam();$('#invite').close();toast('Invite sent to '+v)
+};
 
 /* billing */
-const inv=[['4 Dec 2026','TH-0012'],['4 Nov 2026','TH-0011'],['4 Oct 2026','TH-0010']];
-$('#invoices').innerHTML=inv.map(([d,n])=>`<tr><td>${d}</td><td class="no">${n}</td><td class="r">$49.00</td><td class="last"><button class="icon" data-n="${n}" data-d="${d}" aria-label="Download invoice ${n}, ${d}">${icon('dl')}</button></td></tr>`).join('');
-$('#invoices').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([`Tallyho invoice ${b.dataset.n}\n${b.dataset.d}\nHarbour Street Café\nTeam plan: $49.00\nPaid with card ending 4417\n`]));a.download=b.dataset.n+'.txt';a.click()};
-
-/* delete */
-$('#del').onclick=()=>{$('#confirm').value='';$('#delYes').disabled=true;$('#dDelete').returnValue='';$('#dDelete').showModal()};
-$('#confirm').oninput=e=>$('#delYes').disabled=e.target.value.trim()!=='Harbour Street Café';
-$('#dDelete').onclose=e=>{if(e.target.returnValue==='yes')toast('Workspace scheduled for deletion',()=>{})};
+['4 December 2026','4 November 2026','4 October 2026'].forEach(d=>$('#irows').insertAdjacentHTML('beforeend',`<tr><td>${d}</td><td class="num">$49.00</td><td><span class="pill paid">Paid</span></td><td><button class="icon" data-d="${d}" aria-label="Download invoice of ${d}" title="Download"><svg class="i"><use href="#down"/></svg></button></td></tr>`));
+$('#irows').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([`Tallyho invoice\n${b.dataset.d}\nHarbour Street Café, Team plan\n$49.00, paid, card ending 4417\n`],{type:'text/plain'}));a.download=`tallyho-invoice-${b.dataset.d.replaceAll(' ','-')}.txt`;a.click()};
 
 /* section navigation */
-const links=$$('nav a'),secs=$$('main section');
-function spy(){const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-  let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=180)cur=s});if(end)cur=secs.at(-1);
-  if(picked&&Date.now()<until)cur=picked;
-  links.forEach(a=>{const on=a.hash==='#'+cur.id;if(on&&!a.hasAttribute('aria-current')){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-20,behavior:'auto'})}a.toggleAttribute('aria-current',on)})}
-let picked,until=0;
-links.forEach(a=>a.addEventListener('click',()=>{picked=$(a.hash);until=Date.now()+900;spy()}));
-['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>until=0,{passive:true}));
+const links=$$('nav a'),secs=$$('section');let cur,lock=0;
+function mark(id){if(id===cur)return;cur=id;links.forEach(a=>{const on=a.hash==='#'+id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+  if(on){const n=a.parentNode;n.scrollTo({left:a.offsetLeft-20})}})}
+function spy(){if(Date.now()<lock)return;const edge=innerWidth<900?140:120;let id=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<edge)id=s.id});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='delete';mark(id)}
 addEventListener('scroll',spy,{passive:true});
-if(location.search==='?invite')$('#invite').click();
+addEventListener('scrollend',()=>lock=0);
+links.forEach(a=>a.addEventListener('click',()=>{mark(a.hash.slice(1));lock=Date.now()+900}));
+if(location.hash==='#invite')$('#inviteBtn').click();
 </script>
 </body>
 </html>

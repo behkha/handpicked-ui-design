@@ -2,262 +2,274 @@
 <html lang="en">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gustav · Tarup 07</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustav · Turbine care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f2;--card:#fff;--ink:#14232b;--mute:#5c6e77;--line:#dbe2e5;--nav:#12282f;--hot:#c4361c;--hotbg:#fcebe7;--warn:#96600a;--warnbg:#fdf1d8;--ok:#2d7553;--okbg:#e5f2ea;--accent:#0f6b7d}
+:root{--bg:#eef1f0;--card:#fff;--ink:#14242b;--mute:#5a6b72;--line:#dbe2e1;--nav:#102a33;--accent:#0e6f73;--hot:#c2410c;--hotbg:#fff1e8;--warn:#a16207;--warnbg:#fdf5dc;--ok:#2f7d4f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.45 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-button,select{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #3aa6bb;outline-offset:2px}
-h1,h2,.num{font-family:'Barlow Semi Condensed',Barlow,sans-serif}
-h2{font-size:18px;line-height:1.2}
-.app{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:100vh}
-nav{background:var(--nav);color:#c5d5da;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
-.logo{font:700 24px 'Barlow Semi Condensed',sans-serif;color:#fff;padding:0 10px 18px}
-nav button{display:flex;gap:10px;align-items:center;background:none;border:0;color:inherit;padding:10px;border-radius:8px;font-weight:500;text-align:left}
-nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-nav button:hover{background:#ffffff12}
-nav button[aria-current]{background:#ffffff1f;color:#fff}
-.me{margin-top:auto;padding:10px;font-size:13px;border-top:1px solid #ffffff22}
-main{padding:16px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-header{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.pick label{display:block;font-size:12px;color:var(--mute)}
-select{font:700 26px 'Barlow Semi Condensed',sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;max-width:100%}
-.facts{display:flex;gap:28px;flex-wrap:wrap}
-.facts span{display:block;font-size:12px;color:var(--mute)}
-.facts b{font:600 21px 'Barlow Semi Condensed',sans-serif}
+body{font:15px/1.4 Barlow,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:184px minmax(0,1fr);min-height:100vh}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid #3aa9ad;outline-offset:2px}
+h1,h2,.big{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700}
+h2{font-size:18px}
+nav{background:var(--nav);color:#cfe0e2;padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{font:700 24px 'Barlow Semi Condensed',sans-serif;color:#fff;padding:0 10px 18px;display:flex;gap:8px;align-items:center}
+nav button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:8px;font-weight:500}
+nav button[aria-current]{background:#1f4550;color:#fff}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.me{margin-top:auto;padding:10px;font-size:13px}
+main{padding:16px 20px 20px;min-width:0}
+header{display:flex;align-items:center;gap:28px;margin-bottom:14px;flex-wrap:wrap}
+.picker{position:relative}
+#pick{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 14px}
+#pick h1{font-size:28px;line-height:1.1}
+#list{position:absolute;z-index:9;top:calc(100% + 6px);left:0;width:310px;max-height:min(70vh,560px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #0b232b33;padding:6px}
+#list p{padding:6px 10px;color:var(--mute);font-size:13px}
+#list button{width:100%;display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;text-align:left}
+#list button:hover,#list button[aria-selected=true]{background:#e8f0f0}
+.stats{display:flex;gap:28px}
+.stats div span{display:block;font-size:12px;color:var(--mute)}
+.stats b{font:700 22px 'Barlow Semi Condensed',sans-serif}
+.stats small{font-size:14px;color:var(--mute)}
 .badge{margin-left:auto;padding:7px 14px;border-radius:99px;font-weight:600;background:var(--hotbg);color:var(--hot)}
-.badge.ok{background:var(--okbg);color:var(--ok)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.95fr);gap:14px;align-items:stretch;flex:1}
-.col{display:flex;flex-direction:column;gap:14px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.grow{flex:1}
+.badge.ok{background:#e5f3ea;color:var(--ok)}
+.grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(360px,1.25fr) minmax(290px,.95fr);gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
 .sub{color:var(--mute);font-size:13px}
-#drawing{width:100%;height:auto;max-height:390px;display:block;margin:2px auto 6px}
+#turbine{width:100%;height:392px;display:block;margin:4px 0}
 .spot{cursor:pointer}
-.spot .ring{fill:#fff;stroke-width:3}
-.parts{list-style:none}
-.parts button{width:100%;display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 8px}
-.parts button[aria-pressed=true]{background:#e7f1f3;box-shadow:inset 3px 0 var(--accent)}
-.parts i{width:10px;height:10px;border-radius:50%;background:var(--ok)}
+.parts{list-style:none;border-top:1px solid var(--line)}
+.parts button{width:100%;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.parts button[aria-pressed=true]{background:#e8f0f0}
 .parts b{font-weight:600}
-.parts small{display:block;color:var(--mute);font-size:12.5px}
-.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--okbg);color:var(--ok);white-space:nowrap}
-.hot i{background:var(--hot)}.hot .tag,.tag.hot{background:var(--hotbg);color:var(--hot)}
-.warn i{background:var(--warn)}.warn .tag,.tag.warn{background:var(--warnbg);color:var(--warn)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.big{display:flex;gap:26px;margin:12px 0;flex-wrap:wrap}
-.big .num{font-size:40px;font-weight:700;line-height:1}
-.big span{display:block;color:var(--mute);font-size:12.5px}
-.fig{width:100%;height:auto;display:block}
-.fig text{font:12px Barlow,sans-serif;fill:var(--mute)}
-h3{font-size:14px;margin:14px 0 4px}
-.detail ul{padding-left:18px}
-.detail li{margin:3px 0}
-.window{background:#e6f1f3;border-radius:10px;padding:10px 12px;margin:10px 0}
-.window .num{font-size:22px;font-weight:700;display:block;line-height:1.2}
-.check{display:flex;gap:8px;margin:4px 0;align-items:flex-start}
-.check input{margin-top:3px;accent-color:var(--accent)}
-.cta{width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600}
-.cta.done{background:var(--okbg);color:var(--ok)}
-.note{border-top:1px solid var(--line);padding:8px 0}
-.note:first-of-type{margin-top:6px}
-.note b{font-weight:600}.note time{color:var(--mute);font-size:12.5px;float:right}
-.note p{font-size:13.5px;line-height:1.4}
-.place{max-width:760px}
-.place table{width:100%;border-collapse:collapse;margin-top:10px}
-.place td{border-top:1px solid var(--line);padding:11px 8px 11px 0;vertical-align:top}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ok)}
+.bad .dot,.dot.bad{background:var(--hot)}
+.watch .dot,.dot.watch{background:var(--warn);border-radius:2px;transform:rotate(45deg)}
+.tag{font-size:12px;font-weight:600;color:var(--ok)}
+.bad .tag{color:var(--hot)}.watch .tag{color:var(--warn)}
+.issue{border-left:5px solid var(--line)}
+.issue.bad{border-left-color:var(--hot)}.issue.watch{border-left-color:var(--warn)}.issue.fine{border-left-color:var(--ok)}
+.issue.sel{box-shadow:0 0 0 2px var(--accent)}
+.issue header{margin:0 0 4px;gap:10px;justify-content:space-between;flex-wrap:nowrap}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--hotbg);color:var(--hot);white-space:nowrap}
+.watch .pill{background:var(--warnbg);color:var(--warn)}.fine .pill{background:#e5f3ea;color:var(--ok)}
+.reading{display:flex;align-items:baseline;gap:12px;margin:2px 0}
+.reading .big{font-size:40px;color:var(--hot);line-height:1.1}
+.chart{width:100%;display:block}
+.chart text{font:12px Barlow,sans-serif;fill:var(--mute)}
+.todo{margin-top:8px;padding:8px 10px;background:#f3f6f5;border-radius:8px;font-size:14px}
+.blade{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;align-items:center;margin-top:6px}
+.blade svg{width:100%;display:block;border-radius:8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+dt{color:var(--mute)}dd{font-weight:600}
+.window{background:#0f3a42;color:#fff;border-radius:10px;padding:10px 12px;margin:8px 0}
+.window .big{font-size:22px;display:block}
+.window span{font-size:13px;color:#c4dde0}
+label{font-size:13px;color:var(--mute);display:block}
+select,textarea,input[type=text]{width:100%;border:1px solid #c3cfcd;border-radius:8px;padding:7px 9px;background:#fff;margin-top:2px;color:var(--ink);font-size:14px}
+.checks{display:flex;gap:16px;margin:8px 0;flex-wrap:wrap}
+.checks label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:14px}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.btn{width:100%;background:var(--accent);color:#fff;font-weight:600;border-radius:8px;padding:10px;margin-top:8px}
+.btn.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.done{background:#e5f3ea;border-radius:8px;padding:10px;font-size:14px;margin:8px 0}
+.note{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;background:#d5e6e6;display:grid;place-items:center;font-size:12px;font-weight:700}
+.note p{line-height:1.35}
+.page{max-width:900px}
+.page h1{margin-bottom:12px;font-size:30px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>.col:last-child{grid-column:1/-1}}
+@media(max-width:1180px){.grid{grid-template-columns:1fr 1fr}.grid>.stack:last-child{grid-column:1/-1}}
 @media(max-width:760px){
-.app{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;flex-direction:row;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 0}
-.logo,.me{display:none}
-main{padding:14px 12px 84px}
-header{gap:12px}
-.pick,.pick select{width:100%}
-.facts{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.badge{margin:0}
-.grid{display:flex;flex-direction:column}
+ body{display:block;padding-bottom:64px}
+ nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;z-index:20;justify-content:space-around}
+ .logo,.me{display:none}
+ nav button{flex-direction:column;gap:2px;font-size:12px;padding:5px 8px}
+ main{padding:12px}
+ header{gap:12px}
+ .picker{width:100%}#pick{width:100%;justify-content:space-between}#list{width:100%}
+ .stats{width:100%;justify-content:space-between;gap:8px}
+ .badge{margin:0}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .blade{grid-template-columns:1fr}
+ #turbine{height:340px}
+ th,td{padding:8px 4px}
 }
 </style>
 </head>
 <body>
-<div class="app">
 <nav aria-label="Main">
-  <div class="logo">Gustav</div>
-  <button data-place="Park" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 10v11M12 10V3M12 10l6 3.5M12 10l-6 3.5M9 21h6"/></svg>Park</button>
-  <button data-place="Visits"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Visits</button>
-  <button data-place="Parts"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.500v-9zM4 7.5l8 4.5 8-4.500M12 12v9"/></svg>Parts</button>
-  <button data-place="Reports"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Reports</button>
-  <button data-place="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</button>
-  <div class="me">Mette Holm<br>Service team South</div>
+  <div class="logo"><svg viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M12 10V3M12 10l6 4M12 10l-6 4M11 13l-1 9h4l-1-9"/></svg>Gustav</div>
 </nav>
-
 <main>
-<header>
-  <div class="pick"><label for="turbine">Turbine · Tarup park, 2 of 12 need work</label><select id="turbine"></select></div>
-  <div class="facts" id="facts"></div>
-  <div class="badge" id="badge"></div>
-</header>
-
-<div class="grid" id="park">
-  <div class="col">
-    <section class="card grow">
-      <div class="head"><h2>Where the work is</h2><span class="sub">Tap a part</span></div>
-      <svg id="drawing" viewBox="0 0 380 330" role="img" aria-label="Turbine with marked parts"></svg>
+<section id="park">
+  <header>
+    <div class="picker">
+      <button id="pick" aria-haspopup="listbox" aria-expanded="false"><h1 id="name"></h1><span aria-hidden="true">▾</span></button>
+      <div id="list" hidden></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="badge" id="badge"></div>
+  </header>
+  <div class="grid">
+    <div class="card">
+      <h2>Where to work</h2>
+      <div class="sub">Select a part on the drawing or in the list</div>
+      <svg id="turbine" viewBox="0 0 360 400" role="img" aria-label="Turbine drawing with part status"></svg>
       <ul class="parts" id="parts"></ul>
-    </section>
+    </div>
+    <div class="stack" id="why" aria-live="polite"></div>
+    <div class="stack">
+      <div class="card" id="visit"></div>
+      <div class="card" id="notes"></div>
+    </div>
   </div>
-  <div class="col"><section class="card grow detail" id="detail" aria-live="polite"></section></div>
-  <div class="col">
-    <section class="card" id="visit"></section>
-    <section class="card grow" id="notes"></section>
-  </div>
-</div>
-<section class="card place" id="place" hidden></section>
+</section>
+<section id="other" class="page" hidden></section>
 </main>
-</div>
-
 <script>
 const $=s=>document.querySelector(s);
-const NAMES={gear:'Gearbox bearing',blade:'Blade B',gen:'Generator',yaw:'Yaw drive',tower:'Tower'};
-const fine={gen:'Winding 68 °C, as usual',yaw:'Last greased 4 November',tower:'Bolts checked 12 August'};
+const icons={Park:'M12 11V3M12 11l7 4M12 11l-7 4M11 14l-1 8h4l-1-8',Visits:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',Parts:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',Reports:'M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3',Settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6'};
+for(const [k,d] of Object.entries(icons)) $('nav').insertAdjacentHTML('beforeend',`<button data-view="${k}" ${k=='Park'?'aria-current="page"':''}><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${k}</button>`);
+$('nav').insertAdjacentHTML('beforeend','<div class="me"><b>Mette Kjær</b><br>Service technician</div>');
 
-/* park: 12 turbines, 07 and 11 need work. [output MW, wind m/s] */
-const live={1:[2.3,9.6],2:[2.2,9.3],3:[2.4,9.8],4:[2.1,9.1],5:[2.2,9.2],6:[2.3,9.5],7:[2.1,9.4],8:[2.4,9.7],9:[2.2,9.4],10:[2.3,9.5],11:[1.7,9.0],12:[2.2,9.2]};
-const id=n=>String(n).padStart(2,'0');
-$('#turbine').innerHTML=Object.keys(live).map(Number).map(n=>`<option value="${n}">Tarup ${id(n)}${n==7?' · needs work (2 parts)':n==11?' · needs work (1 part)':' · fine'}</option>`).join('');
+const PARTS=[['gear','Gearbox bearing'],['blade','Blade B'],['gen','Generator'],['yaw','Yaw drive'],['tower','Tower']];
+const T=[[1,2.3,9.1],[2,2.2,9.3],[3,1.4,9.0],[4,2.4,9.6],[5,2.0,9.2],[6,2.3,9.5],[7,2.1,9.4],[8,2.2,9.2],[9,1.9,8.9],[10,2.4,9.7],[11,2.1,9.1],[12,2.3,9.4]].map(([n,mw,w])=>({n,id:'Tarup '+String(n).padStart(2,'0'),mw,w,issues:{}}));
+T[6].issues={gear:'bad',blade:'watch'};
+T[2].issues={yaw:'watch'};
+const NOTES={
+ 7:[['Jonas Friis','JF','21 Dec','Gearbox bearing at 79 °C under load. Took an oil sample, sent to the lab. Expect the result in a few days.'],
+    ['Sofie Lund','SL','17 Dec','Slight grinding sound from the high-speed side when output is above 1.8 MW. Not heard at low wind.'],
+    ['Mette Kjær','MK','2 Dec','Blade B: crack about 14 cm on the trailing edge, roughly 31 m from the root. Photos in the report. Check again within 6 weeks.'],
+    ['Peter Dahl','PD','18 Nov','Annual service done. Greased main and yaw bearings, torque check on tower bolts fine.']],
+ 3:[['Sofie Lund','SL','19 Dec','Yaw motor 2 draws more current than motor 1. Brake pads may be dragging.'],
+    ['Jonas Friis','JF','4 Dec','Reset a yaw error after the storm. Came back once overnight.'],
+    ['Peter Dahl','PD','22 Oct','Replaced anemometer cup. Readings match the met mast again.'],
+    ['Mette Kjær','MK','9 Sep','Annual service done. No findings apart from a worn hatch seal, replaced.']]};
+const stdNotes=n=>[['Peter Dahl','PD','11 Dec','Remote check: temperatures and vibration within normal range.'],['Sofie Lund','SL','6 Nov',`Topped up hydraulic oil, 0.5 l. No leak found in nacelle of Tarup ${String(n).padStart(2,'0')}.`],['Jonas Friis','JF','14 Sep','Annual service done. All bolts at torque.'],['Mette Kjær','MK','3 Jun','Blade inspection by drone, no damage seen.']];
+let cur=T[6], sel='gear';
+const booked={}, added={};
 
-function data(n){
-  const p={};
-  for(const k in NAMES)p[k]={s:'ok',t:'Fine',line:fine[k]||(k=='gear'?`${62+n%4} °C, usual 64 °C`:'No damage at last inspection, 9 October')};
-  if(n==7){
-    p.gear={s:'hot',t:'Act now',line:'81 °C, usual 64 °C · worse for 9 days'};
-    p.blade={s:'warn',t:'Plan repair',line:'Small crack, 14 cm · seen 2 December'};
-  }
-  if(n==11)p.yaw={s:'warn',t:'Plan repair',line:'Motor 2 draws 18 % more current than motor 1'};
-  return p;
-}
-const notes={
-7:[['Jonas Krag','19 Dec','Took an oil sample from the gearbox. Fine metal particles on the magnetic plug. Lab result expected Tuesday.'],
-   ['Sofie Lind','15 Dec','Bearing temperature still climbing at the same load. Cooler fan and oil level are both OK.'],
-   ['Jonas Krag','2 Dec','Drone photos of blade B: 14 cm crack on the trailing edge, about 11 m from the tip. Surface layer only, as far as I can see.'],
-   ['Amir Haddad','4 Nov','Greased yaw drive and replaced one hatch seal. Ladder lift needs its yearly check in January.']],
-11:[['Sofie Lind','18 Dec','Yaw motor 2 runs warm and sounds rough when turning left.'],
-   ['Amir Haddad','6 Nov','Brake pads at 60 %. No action.'],
-   ['Jonas Krag','9 Oct','Blade inspection by drone, no damage found.'],
-   ['Sofie Lind','12 Aug','Tower bolts torqued and marked.']]};
-const usualNotes=[['Amir Haddad','4 Nov','Yearly greasing done. Nothing to report.'],['Jonas Krag','9 Oct','Blade inspection by drone, no damage found.'],['Sofie Lind','12 Aug','Tower bolts torqued and marked.'],['Mette Holm','3 Jun','Oil and filter changed in gearbox.']];
+const status=p=>cur.issues[p]||'fine';
+const label={bad:'Act now',watch:'Check',fine:'Fine'};
+const col={bad:'#c2410c',watch:'#a16207',fine:'#2f7d4f'};
 
-let n=7,sel='gear',booked={};
-
-function drawing(p){
-  const col=s=>s=='hot'?'#c4361c':s=='warn'?'#b7770d':'#2d7553';
-  const blade=(a,fill,stroke)=>`<path transform="translate(118 112) rotate(${a})" d="M-7 -8C-19 -36 -12 -78 -1 -108C4 -82 7 -46 7 -8Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`;
-  const b=p.blade.s=='ok'?['#e4eaec','#8a9ba3']:['#fdf1d8','#b7770d'];
-  const spot=(k,x,y,lx,ly,anchor)=>`<g class="spot" data-k="${k}"><line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#8a9ba3"/>
-    <circle class="ring" cx="${x}" cy="${y}" r="${sel==k?11:8}" stroke="${col(p[k].s)}"/><circle cx="${x}" cy="${y}" r="${p[k].s=='ok'?3:4.500}" fill="${col(p[k].s)}"/>
-    <text x="${lx}" y="${ly+(ly<y?-5:14)}" text-anchor="${anchor}" font-size="13" font-weight="${sel==k?700:500}" fill="${p[k].s=='ok'?'#14232b':col(p[k].s)}">${NAMES[k]}</text></g>`;
-  $('#drawing').innerHTML=`
-  <path d="M0 318Q100 304 200 316T380 312V330H0Z" fill="#dfe8e1"/>
-  ${blade(120,'#d5dee1','#8a9ba3')}
-  <path d="M207 144H229L239 314H197Z" fill="#e4eaec" stroke="#8a9ba3" stroke-width="1.5"/>
-  <path d="M124 86H268Q290 90 290 112Q290 134 268 140H124Z" fill="#f6f8f9" stroke="#8a9ba3" stroke-width="1.5"/>
-  <rect x="126" y="108" width="100" height="8" fill="#b6c4ca"/>
-  <rect x="146" y="94" width="46" height="38" rx="5" fill="${p.gear.s=='hot'?'#f6c8bd':'#cfdadd'}" stroke="${p.gear.s=='hot'?'#c4361c':'#8a9ba3'}"/>
-  <rect x="226" y="96" width="44" height="34" rx="7" fill="#cfdadd" stroke="#8a9ba3"/>
-  <rect x="200" y="139" width="36" height="8" rx="2" fill="#8a9ba3"/>
-  ${blade(0,'#e4eaec','#8a9ba3')}${blade(240,...b)}
-  <circle cx="118" cy="112" r="14" fill="#fff" stroke="#8a9ba3" stroke-width="1.5"/>
-  ${p.blade.s!='ok'?'<path d="M62 147l5-1 2 4 6-2" fill="none" stroke="#14232b" stroke-width="2"/>':''}
-  <text x="132" y="20" font-size="12" fill="#5c6e77">A</text><text x="17" y="190" font-size="12" fill="#5c6e77">B</text><text x="215" y="190" font-size="12" fill="#5c6e77">C</text>
-  ${spot('gear',169,112,190,46,'middle')}
-  ${spot('gen',250,112,310,70,'middle')}
-  ${spot('blade',68,146,56,238,'middle')}
-  ${spot('yaw',218,143,292,188,'middle')}
-  ${spot('tower',219,260,292,260,'middle')}`;
+function drawTurbine(){
+ const blade=(a,isB)=>`<g transform="rotate(${a} 180 112)"><path d="M176 104C166 78 170 40 181 6c5 30 10 70 5 98z" fill="${isB&&status('blade')!='fine'?'#fbe7b0':'#f7f9f9'}" stroke="#7d9096" stroke-width="1.5"/></g>`;
+ const mark=(p,x,y,lx,ly,text,anchor)=>{const s=status(p),on=sel==p;
+  return `<g class="spot" data-part="${p}"><path d="M${x} ${y}L${lx} ${ly}" stroke="${col[s]}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${on?13:9}" fill="${col[s]}" fill-opacity=".22"/><circle cx="${x}" cy="${y}" r="5.5" fill="${col[s]}" stroke="#fff" stroke-width="1.5"/><text x="${anchor=='end'?lx-4:lx+4}" y="${ly+5}" text-anchor="${anchor}" font-size="14" font-weight="${on||s!='fine'?700:500}" fill="${s=='fine'?'#33474e':col[s]}">${text}</text></g>`};
+ $('#turbine').innerHTML=`<rect width="360" height="400" rx="10" fill="#e4eef1"/>
+ <path d="M0 372q90-18 180-6t180-4v28q0 10-10 10H10q-10 0-10-10z" fill="#c5d6c4"/>
+ <path d="M173 122h14l9 250h-32z" fill="#f7f9f9" stroke="#7d9096" stroke-width="1.5"/>
+ <rect x="166" y="97" width="66" height="30" rx="9" fill="#fff" stroke="#7d9096" stroke-width="1.5"/>
+ ${blade(0)}${blade(120,true)}${blade(240)}
+ <circle cx="180" cy="112" r="11" fill="#fff" stroke="#7d9096" stroke-width="1.5"/>
+ ${mark('gear',200,110,258,58,'Gearbox','start')}
+ ${mark('gen',222,112,266,156,'Generator','start')}
+ ${mark('blade',237,145,268,218,'Blade B','start')}
+ ${mark('yaw',179,130,96,88,'Yaw drive','end')}
+ ${mark('tower',178,280,110,280,'Tower','end')}
+ <text x="92" y="180" font-size="12" fill="#5a6b72">C</text><text x="192" y="18" font-size="12" fill="#5a6b72">A</text>`;
 }
 
-function tempChart(){
-  const v=[64,64,65,64,63,64,65,67,68,70,72,73,75,77,79,81];
-  const x=i=>34+i*(352/(v.length-1)),y=t=>150-(t-60)*5.400;
-  return `<svg class="fig" viewBox="0 0 400 176" role="img" aria-label="Bearing temperature, 6 to 21 December, rising from 64 to 81 degrees">
-  ${[60,70,80].map(t=>`<line x1="34" x2="386" y1="${y(t)}" y2="${y(t)}" stroke="#dbe2e5"/><text x="2" y="${y(t)+4}">${t}°</text>`).join('')}
-  <line x1="34" x2="386" y1="${y(64)}" y2="${y(64)}" stroke="#2d7553" stroke-dasharray="5 4" stroke-width="1.500"/><text x="386" y="${y(64)+15}" text-anchor="end" style="fill:#2d7553">usual 64 °C</text>
-  <rect x="${x(6)}" y="14" width="${386-x(6)}" height="136" fill="#c4361c" opacity=".07"/><text x="${x(6)+6}" y="27" style="fill:#c4361c">9 days getting worse</text>
-  <polyline points="${v.map((t,i)=>x(i)+','+y(t)).join(' ')}" fill="none" stroke="#c4361c" stroke-width="2.500" stroke-linejoin="round"/>
-  <circle cx="${x(15)}" cy="${y(81)}" r="4.500" fill="#c4361c"/>
-  <text x="34" y="171">6 Dec</text><text x="${x(6)}" y="171" text-anchor="middle">12 Dec</text><text x="386" y="171" text-anchor="end">Today, 21 Dec</text></svg>`;
+function chart(){
+ const v=[64,63,64,65,64,63,64,64,65,64,63,64,65.5,67,68,70,72,74,76,77,79,81];
+ const W=440,H=150,x=i=>34+i*(W-46)/(v.length-1),y=t=>12+(85-t)*(H-36)/25;
+ const pts=v.map((t,i)=>x(i)+','+y(t)).join(' ');
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bearing temperature, usual 64 degrees, rising for 9 days to 81 degrees">
+ <rect x="${x(12)}" y="12" width="${x(21)-x(12)}" height="${H-36}" fill="#fff1e8"/>
+ ${[60,70,80].map(t=>`<path d="M34 ${y(t)}H${W-12}" stroke="#e3e9e8"/><text x="0" y="${y(t)+4}">${t}°</text>`).join('')}
+ <path d="M34 ${y(64)}H${W-12}" stroke="#5a6b72" stroke-dasharray="5 4"/><text x="38" y="${y(64)-6}">usual 64 °C</text>
+ <polyline points="${pts}" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+ <circle cx="${x(21)}" cy="${y(81)}" r="4.5" fill="#c2410c"/>
+ <text x="${(x(12)+x(21))/2}" y="25" text-anchor="middle" style="fill:#c2410c;font-weight:600">worse for 9 days</text>
+ <text x="34" y="${H-6}">3 weeks ago</text><text x="${W-12}" y="${H-6}" text-anchor="end">latest reading</text></svg>`;
 }
-const crackFig=`<svg class="fig" viewBox="0 0 400 176" role="img" aria-label="Crack on blade B, about 11 metres from the tip">
-  <path d="M12 70C40 45 120 28 388 52V82C250 94 120 108 40 98C20 92 12 82 12 70Z" fill="#e4eaec" stroke="#8a9ba3" stroke-width="1.500"/>
-  <path d="M112 100l9-5 5 3 10-7 6 2 9-5" fill="none" stroke="#14232b" stroke-width="2.500"/>
-  <circle cx="135" cy="94" r="32" fill="none" stroke="#b7770d" stroke-width="2.500"/>
-  <path d="M110 138H161M110 132v12M161 132v12" stroke="#14232b" fill="none"/><text x="135" y="158" text-anchor="middle">14 cm, trailing edge</text>
-  <path d="M135 26H388M135 20v12M388 20v12" stroke="#8a9ba3" fill="none"/><text x="262" y="18" text-anchor="middle">about 11 m</text>
-  <text x="12" y="122">Tip</text><text x="388" y="112" text-anchor="end">towards hub</text></svg>`;
+const crack=`<svg viewBox="0 0 200 120" role="img" aria-label="Sketch of a 14 cm crack on the trailing edge of blade B">
+ <rect width="200" height="120" fill="#cfdee3"/><path d="M0 22C60 18 140 34 200 44V88C130 96 60 102 0 104Z" fill="#f4f6f6" stroke="#7d9096"/>
+ <path d="M72 100l8-9 3 3 9-12 4 2 10-10 7 1" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+ <ellipse cx="93" cy="84" rx="34" ry="22" fill="none" stroke="#a16207" stroke-width="1.5" stroke-dasharray="4 3"/>
+ <path d="M72 112h41M72 108v8M113 108v8" stroke="#14242b"/><text x="120" y="116" font-size="11" fill="#14242b">14 cm</text></svg>`;
 
-function detail(p){
-  const q=p[sel];
-  let body;
-  if(n==7&&sel=='gear')body=`<div class="big"><div><span>Now</span><b class="num" style="color:var(--hot)">81 °C</b></div><div><span>Usual at this load</span><b class="num">64 °C</b></div><div><span>Difference</span><b class="num">+17°</b></div></div>
-    ${tempChart()}
-    <h3>Why it needs work</h3><p>The bearing runs 17 °C above usual and has risen for 9 days. With metal particles in the oil, this points to wear inside the bearing. Left running, it can damage the gearbox.</p>
-    <h3>What to do on the visit</h3><ul><li>Inspect the high-speed shaft bearing with an endoscope</li><li>Measure vibration and take a second oil sample</li><li>Replace the bearing if the surface is pitted</li></ul>
-    <h3>Parts</h3><p>Bearing kit HSS-320: 1 in stock at Rødby depot.</p>`;
-  else if(n==7&&sel=='blade')body=`<div class="big"><div><span>Crack length</span><b class="num" style="color:var(--warn)">14 cm</b></div><div><span>First seen</span><b class="num">2 Dec</b></div></div>
-    ${crackFig}
-    <h3>Why it needs work</h3><p>A crack in the trailing edge can let in water and grow with frost and load. It is small now and can be repaired from a rope or platform.</p>
-    <h3>What to do on the visit</h3><ul><li>Measure the length again and compare with 14 cm</li><li>Tap test for loose layers around the crack</li><li>Sand, fill and laminate if the core is dry</li></ul>
-    <h3>Parts</h3><p>Blade repair kit (epoxy, glass cloth): 3 in stock.</p>`;
-  else body=`<div class="big"><div><span>Status</span><b class="num" style="color:var(--${q.s=='ok'?'ok':'warn'})">${q.t}</b></div></div><p>${q.line}.</p>
-    <h3>${q.s=='ok'?'Nothing to do':'What to do on the visit'}</h3><p>${q.s=='ok'?'Readings are within the usual range. Next yearly service in June 2027.':'Check the gear teeth and motor brake; bring a spare yaw motor.'}</p>`;
-  $('#detail').innerHTML=`<div class="head"><h2>${NAMES[sel]}</h2><span class="tag ${q.s}">${q.t}</span></div>${body}`;
+function issueCards(){
+ const cls=p=>`card issue ${status(p)}${sel==p?' sel':''}`;
+ const head=(p,t)=>`<header><h2>${t}</h2><span class="pill">${label[status(p)]}</span></header>`;
+ let h='';
+ const show=Object.keys(cur.issues);
+ if(!show.includes(sel)) show.push(sel);
+ for(const p of show){
+  const name=PARTS.find(x=>x[0]==p)[1];
+  h+=`<article class="${cls(p)}" id="i-${p}">${head(p,name)}`;
+  if(status(p)=='fine') h+=`<p>No fault signs. Readings are within the usual range and no work is planned for this part.</p>`;
+  else if(p=='gear') h+=`<div class="reading"><span class="big">81 °C</span><span><b>17 °C above usual</b><br><span class="sub">Usual 64 °C · rising for 9 days</span></span></div>${chart()}<div class="todo"><b>Why it matters:</b> steady heating points to bearing wear or poor lubrication. Check oil and filter, inspect with a borescope, measure vibration.</div>`;
+  else if(p=='blade') h+=`<p>Small crack on the blade surface. It can grow with load and frost.</p><div class="blade">${crack}<dl><dt>Length</dt><dd>14 cm</dd><dt>Seen</dt><dd>2 December</dd><dt>Where</dt><dd>Trailing edge, 31 m</dd><dt>Next step</dt><dd>Measure, photograph, seal</dd></dl></div>`;
+  else h+=`<p><b>Motor 2 draws more current than motor 1</b>, noted 19 December. Check the yaw brake pads and gear lubrication.</p>`;
+  h+='</article>';
+ }
+ $('#why').innerHTML=h;
 }
 
 function visit(){
-  const jobs=n==7?['Gearbox bearing: inspect, replace if worn','Blade B: check and repair crack']:n==11?['Yaw drive: check motor 2']:[];
-  if(!jobs.length){$('#visit').innerHTML=`<h2>Plan a visit</h2><p class="sub" style="margin-top:6px">No open work on Tarup ${id(n)}. Next yearly service: June 2027.</p>`;return}
-  const b=booked[n];
-  $('#visit').innerHTML=`<h2>Plan a visit</h2><div class="window"><span class="sub">Next calm window</span><span class="num">Thu 24 December, 09:00–14:00</span>Wind under 6 m/s · 5 hours</div>
-  ${jobs.map(j=>`<label class="check"><input type="checkbox" checked ${b?'disabled':''}>${j}</label>`).join('')}
-  <button class="cta ${b?'done':''}" id="book">${b?'✓ Visit planned for 24 Dec · Undo':'Plan visit for 24 December'}</button>`;
-  $('#book').onclick=()=>{if(!b&&!$('#visit input:checked'))return alert('Choose at least one job.');booked[n]=!b;visit()};
+ const el=$('#visit'), b=booked[cur.n], needs=Object.keys(cur.issues);
+ let h=`<h2>${b?'Visit planned':'Plan a visit'}</h2><div class="window"><span>Next calm window · wind under 6 m/s</span><span class="big" style="color:#fff;font-size:22px">Thursday 24 December</span><span>09:00 to 14:00 · 5 hours</span></div>`;
+ if(b) h+=`<div class="done" role="status"><b>Booked for ${cur.id}.</b><br>${b.who} · ${b.jobs.join(', ')||'General inspection'}</div><button class="btn alt" id="cancel">Cancel visit</button>`;
+ else h+=`<form id="form"><label>Technicians<select name="who"><option>Mette Kjær and Jonas Friis</option><option>Mette Kjær and Sofie Lund</option><option>Jonas Friis and Peter Dahl</option></select></label>
+ <div class="checks">${(needs.length?needs:['']).map(p=>`<label><input type="checkbox" name="job" value="${p?PARTS.find(x=>x[0]==p)[1]:'General inspection'}" checked>${p?PARTS.find(x=>x[0]==p)[1]:'General inspection'}</label>`).join('')}</div>
+ <button class="btn">Book 24 December</button></form>`;
+ el.innerHTML=h;
 }
-
+function notes(){
+ const list=[...(added[cur.n]||[]),...(NOTES[cur.n]||stdNotes(cur.n))].slice(0,4);
+ $('#notes').innerHTML=`<h2 style="margin-bottom:6px">Last notes from colleagues</h2>`+list.map(([who,i,d,t])=>`<div class="note"><span class="av">${i}</span><div><b>${who}</b> <span class="sub">· ${d}</span><p></p></div></div>`).join('');
+ document.querySelectorAll('#notes p').forEach((p,i)=>p.textContent=list[i][3]);
+}
 function render(){
-  const p=data(n),bad=Object.values(p).filter(q=>q.s!='ok').length;
-  $('#facts').innerHTML=[['Output now',live[n][0].toFixed(1)+' MW'],['Wind',live[n][1].toFixed(1)+' m/s'],['Rated','3.2 MW'],['Running since','2016']].map(f=>`<div><span>${f[0]}</span><b>${f[1]}</b></div>`).join('');
-  $('#badge').textContent=bad?`${bad} part${bad>1?'s':''} need${bad>1?'':'s'} work`:'All parts fine';
-  $('#badge').className='badge'+(bad?'':' ok');
-  drawing(p);
-  $('#parts').innerHTML=Object.keys(NAMES).map(k=>`<li class="${p[k].s}"><button data-k="${k}" aria-pressed="${k==sel}"><i></i><span><b>${NAMES[k]}</b><small>${p[k].line}</small></span><span class="tag">${p[k].t}</span></button></li>`).join('');
-  detail(p);visit();
-  $('#notes').innerHTML=`<h2>Notes from colleagues</h2>`+(notes[n]||usualNotes).map(x=>`<div class="note"><b>${x[0]}</b><time>${x[1]}</time><p>${x[2]}</p></div>`).join('');
-  document.title=`Gustav · Tarup ${id(n)}`;
+ const n=Object.keys(cur.issues).length;
+ $('#name').textContent=cur.id;
+ $('#stats').innerHTML=[['Rated',`3.2 <small>MW</small>`],['Running since','2016'],['Output now',`${cur.mw.toFixed(1)} <small>MW</small>`],['Wind now',`${cur.w.toFixed(1)} <small>m/s</small>`]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+ $('#badge').textContent=n?`${n} part${n>1?'s':''} need${n>1?'':'s'} work`:'All parts fine';
+ $('#badge').className='badge'+(n?'':' ok');
+ $('#parts').innerHTML=PARTS.map(([p,name])=>{const s=status(p);const why=s=='fine'?'':p=='gear'?' · 81 °C':p=='blade'?' · crack 14 cm':' · motor current';return `<li class="${s}"><button data-part="${p}" aria-pressed="${sel==p}"><span class="dot"></span><span><b>${name}</b><span class="sub">${why}</span></span><span class="tag">${label[s]}</span></button></li>`}).join('');
+ drawTurbine();issueCards();visit();notes();
 }
-
-$('#turbine').value=7;
-$('#turbine').onchange=e=>{n=+e.target.value;const p=data(n);sel=Object.keys(p).find(k=>p[k].s!='ok')||'gear';render()};
-$('#park').addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){sel=t.dataset.k;render()}});
-
-const places={
-Visits:[['Thu 24 Dec, 09:00–14:00','Calm window, wind under 6 m/s. Open: Tarup 07 and Tarup 11.'],['4 Nov','Amir Haddad · Tarup 07, greasing and hatch seal'],['9 Oct','Jonas Krag · blade inspection by drone']],
-Parts:[['Bearing kit HSS-320','1 in stock · Rødby depot'],['Blade repair kit','3 in stock · service van 2'],['Yaw motor 4 kW','0 in stock · ordered, arrives 6 January']],
-Reports:[['November 2026','Park availability 97.4 %'],['Drone inspection, 2 Dec','Tarup 07: crack on blade B'],['Oil analysis, 19 Dec','Tarup 07: waiting for lab']],
-Settings:[['Units','MW, m/s, °C'],['Warn when bearing temperature','is 10 °C above usual'],['Calm window','Wind under 6 m/s']]};
-document.querySelectorAll('[data-place]').forEach(btn=>btn.onclick=()=>{
-  document.querySelectorAll('[data-place]').forEach(b=>b.removeAttribute('aria-current'));
-  btn.setAttribute('aria-current','page');
-  const k=btn.dataset.place,park=k=='Park';
-  $('#park').hidden=!park;$('header').hidden=!park;$('#place').hidden=park;
-  if(!park)$('#place').innerHTML=`<h2>${k}</h2><table>${places[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`;
-  scrollTo(0,0);
+function picker(open){
+ $('#list').hidden=!open;$('#pick').setAttribute('aria-expanded',open);
+ if(!open)return;
+ const need=T.filter(t=>Object.keys(t.issues).length);
+ const row=t=>{const s=Object.values(t.issues);const c=s.includes('bad')?'bad':s.length?'watch':'';return `<button role="option" data-t="${t.n}" aria-selected="${t==cur}"><span><span class="dot ${c}" style="display:inline-block;margin-right:8px"></span><b>${t.id}</b></span><span class="sub">${s.length?Object.keys(t.issues).map(p=>PARTS.find(x=>x[0]==p)[1]).join(', '):t.mw.toFixed(1)+' MW'}</span></button>`};
+ $('#list').innerHTML=`<p>12 turbines · ${need.length} need work</p>`+need.map(row).join('')+'<p>Running fine</p>'+T.filter(t=>!need.includes(t)).map(row).join('');
+}
+function page(view){
+ const rows=(head,r)=>`<div class="card"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+ const v=Object.entries(booked).map(([n,b])=>['24 Dec, 09:00–14:00',T[n-1].id,b.jobs.join(', ')||'General inspection',b.who]);
+ const pages={
+  Visits:v.length?rows(['When','Turbine','Work','Who'],v):'<div class="card">No visits booked yet. Open Park and book the calm window on 24 December.</div>',
+  Parts:rows(['Part','For','In stock','Where'],[['Gearbox high-speed bearing','Gearbox','1','Depot Tarup'],['Gear oil filter','Gearbox','6','Service van 2'],['Blade repair kit (epoxy, glass cloth)','Blades','3','Depot Tarup'],['Yaw brake pads, set','Yaw drive','0, ordered','Supplier']]),
+  Reports:rows(['Date','Report','By'],[['2 Dec','Tarup 07: blade B crack, photos and measurements','Mette Kjær'],['30 Nov','Park: monthly availability, November','Peter Dahl'],['18 Nov','Tarup 07: annual service','Peter Dahl']]),
+  Settings:`<div class="card"><div class="checks" style="flex-direction:column"><label><input type="checkbox" checked>E-mail me when a part needs work</label><label><input type="checkbox" checked>Tell me about new calm windows</label></div><label>E-mail address<input type="text" value="mette.kjaer@example.com"></label></div>`};
+ $('#park').hidden=view!='Park';$('#other').hidden=view=='Park';
+ if(view!='Park')$('#other').innerHTML=`<h1>${view}</h1>`+pages[view];
+ document.querySelectorAll('[data-view]').forEach(b=>b.dataset.view==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const t=s=>e.target.closest(s);
+ if(t('#pick'))return picker($('#list').hidden);
+ if(t('[data-t]')){cur=T[t('[data-t]').dataset.t-1];sel=Object.keys(cur.issues)[0]||'gear';picker(false);return render()}
+ picker(false);
+ if(t('[data-view]'))return page(t('[data-view]').dataset.view);
+ if(t('[data-part]')){sel=t('[data-part]').dataset.part;render();if(innerWidth<761)$('#i-'+sel)?.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t('#cancel')){delete booked[cur.n];visit()}
 });
+document.addEventListener('keydown',e=>{if(e.key=='Escape')picker(false)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);booked[cur.n]={who:f.get('who'),jobs:f.getAll('job')};visit()});
 render();
 </script>
 </body>

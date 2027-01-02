@@ -3,269 +3,229 @@
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Longwave — radio from the signal tower</title>
+<title>Longwave · volunteer radio from the signal tower</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#0e1a2b; --night-2:#16263c; --rule:#2c4060; --paper:#ece6d8; --muted:#9fadc2;
-  --lamp:#ffb347; --signal:#ff6a4d;
-  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
-  --pad:clamp(20px,5vw,72px);
-}
+:root{--night:#0f1a2b;--night2:#17263d;--paper:#efe8da;--ink:#16202f;--muted:#9fabc0;--lamp:#ffb547;--rust:#b4492b;--line:rgba(239,232,218,.16);--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--night);color:var(--paper);font:400 16px/1.55 var(--sans)}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
+body{background:var(--night);color:var(--paper);font:16px/1.55 var(--sans)}
+a{color:inherit}
 :focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
-.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.015em}
-h2{font-size:clamp(30px,3.4vw,46px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+header{position:relative;z-index:3}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;font:500 28px var(--serif);text-decoration:none}
+nav{display:flex;gap:36px}
+nav a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--lamp)}
 
-header{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;padding-block:24px}
-.logo{display:flex;align-items:center;gap:12px;font:500 28px/1 var(--serif)}
-nav{display:flex;gap:36px;font-weight:500}
-nav a{padding:6px 0;border-bottom:1px solid transparent}
-nav a:hover{border-color:var(--lamp)}
-
-.air{border-block:1px solid var(--rule);background:radial-gradient(700px 520px at 82% 24%,#2a3650 0,transparent 70%),linear-gradient(#0b1524,#14243a)}
-.air .wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px}
-.now{padding-block:64px 56px;align-self:center}
-.live{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--signal)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--signal);animation:pulse 2s infinite}
-.live span:last-child{color:var(--muted);font-weight:400}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-size:clamp(64px,9vw,132px);margin:18px 0 6px;font-weight:300}
-.host{font:italic 300 clamp(24px,2.4vw,32px)/1.3 var(--serif);color:var(--lamp)}
-.track{margin-top:36px;color:var(--muted)}
-.track strong{display:block;color:var(--paper);font:400 24px/1.35 var(--serif)}
-.player{display:flex;align-items:center;flex-wrap:wrap;gap:20px 32px;margin-top:32px}
-.play{display:flex;align-items:center;gap:14px;background:var(--lamp);color:var(--night);border:0;border-radius:99px;padding:8px 30px 8px 8px;font-weight:600;font-size:18px;cursor:pointer;min-width:216px}
-.play:hover{background:#ffc570}
-.play i{width:52px;height:52px;border-radius:50%;background:var(--night);display:grid;place-items:center;color:var(--lamp)}
-.play svg{width:20px;height:20px;fill:currentColor}
-.vol{display:flex;align-items:center;gap:12px;color:var(--muted)}
-input[type=range]{width:150px;accent-color:var(--lamp);height:32px;cursor:pointer}
-.vol output{width:4ch;font-variant-numeric:tabular-nums}
-.listeners{margin-top:28px;color:var(--muted)}
-.listeners b{color:var(--paper);font-weight:600}
-.tower{position:relative;align-self:end;min-height:460px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;align-items:stretch}
+.now{padding:64px 0 56px}
+.live{display:flex;align-items:center;gap:10px;color:var(--lamp);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 5px rgba(255,181,71,.18)}
+h1{font:300 clamp(64px,9vw,128px)/.92 var(--serif);letter-spacing:-.025em;margin:22px 0 18px}
+.host{font:italic 300 30px var(--serif)}
+.host span{font:400 16px var(--sans);color:var(--muted);margin-left:14px;white-space:nowrap}
+.player{margin-top:44px;background:var(--paper);color:var(--ink);border-radius:18px;padding:24px 28px}
+.track{display:flex;gap:22px;align-items:center}
+.play{flex:none;width:76px;height:76px;border-radius:50%;border:0;background:var(--rust);color:#fff;cursor:pointer;display:grid;place-items:center}
+.play:hover{background:#983a1f}
+.play svg{width:28px;height:28px;fill:currentColor}
+.play .pause,.play[aria-pressed=true] .go{display:none}
+.play[aria-pressed=true] .pause{display:block}
+.song{min-width:0;flex:1}
+.song small{display:block;color:#586274;font-size:14px}
+.song b{display:block;font:500 28px/1.2 var(--serif)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:40px}
+.bars i{width:4px;background:var(--ink);height:var(--h);transform-origin:bottom;border-radius:2px}
+.playing .bars i{animation:eq .9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes eq{to{transform:scaleY(.3)}}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid rgba(22,32,47,.15);font-size:15px}
+.vol{display:flex;align-items:center;gap:12px}
+.vol input{width:180px;accent-color:var(--rust)}
+.vol output{min-width:3ch;font-variant-numeric:tabular-nums}
+.tower{position:relative;min-height:560px}
 .tower svg{position:absolute;inset:0;width:100%;height:100%}
-.beam{transform-origin:240px 150px;animation:sweep 9s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.wave{opacity:.14}
-.playing .wave{animation:wave 2.4s ease-out infinite}
-.wave:nth-of-type(2){animation-delay:.6s!important}.wave:nth-of-type(3){animation-delay:1.2s!important}
-@keyframes wave{0%{opacity:.1}30%{opacity:.8}100%{opacity:.1}}
 
-section.block{padding-block:88px}
-.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;margin-bottom:36px}
+.night{background:var(--night2);padding:72px 0}
+h2{font:400 44px/1.1 var(--serif);letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:36px}
 .head p{color:var(--muted)}
-.night{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
-.night li{border-top:1px solid var(--rule);padding:28px 24px 0 0;position:relative}
-.night li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--lamp)}
-.night time{display:block;font:300 48px/1 var(--serif);font-variant-numeric:lining-nums;margin-bottom:20px}
-.night h3{font-size:25px;margin-bottom:4px}
-.night p{color:var(--muted)}
+.slots{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.slots li{border-top:2px solid var(--line);padding:22px 24px 0 0;position:relative}
+.slots li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.slots time{display:block;font:300 44px/1.1 var(--serif);color:var(--lamp);font-variant-numeric:tabular-nums}
+.slots h3{font:500 24px var(--serif);margin-top:10px}
+.slots p{color:var(--muted)}
 
-.again{background:var(--paper);color:var(--night)}
-.again .head p{color:#4d5a70}
+.again{background:var(--paper);color:var(--ink);padding:80px 0}
+.again .head p,.again .head a{color:#586274}
 .shows{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.art{aspect-ratio:4/3;width:100%;display:block;border-radius:4px}
-.show h3{font-size:30px;margin:20px 0 4px}
-.meta{color:#4d5a70}
-.hear{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--night);border-radius:99px;padding:9px 20px;font-weight:600;cursor:pointer}
-.hear:hover,.hear[aria-pressed=true]{background:var(--night);color:var(--paper)}
+.art{display:block;width:100%;aspect-ratio:4/3;border-radius:14px}
+.show h3{font:500 28px var(--serif);margin-top:18px}
+.show p{color:#586274}
+.listen{margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:9px 20px;font:600 15px var(--sans);cursor:pointer}
+.listen:hover,.listen[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 
-.member{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;padding-block:96px}
-.member h2{font-size:clamp(36px,4.6vw,62px);max-width:14ch}
-.member>div:first-child>p{color:var(--muted);max-width:52ch;margin-top:20px}
-.join{border:1px solid var(--rule);background:var(--night-2);border-radius:8px;padding:36px}
-.price{font:300 72px/1 var(--serif);color:var(--lamp)}
-.price small{display:inline-block;font:400 17px/1.4 var(--sans);max-width:13ch;color:var(--muted);margin-left:8px}
-.join ul{list-style:none;margin:24px 0}
-.join li{padding:10px 0;border-top:1px solid var(--rule)}
-.btn{display:block;text-align:center;background:var(--lamp);color:var(--night);font-weight:600;padding:16px;border-radius:99px}
-.btn:hover{background:#ffc570}
+.member{background:var(--lamp);color:var(--ink);padding:72px 0}
+.member .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:center}
+.member h2{font-size:56px}
+.member p{margin-top:16px;max-width:52ch;font-size:18px}
+.price{justify-self:end;text-align:right}
+.price strong{display:block;font:300 120px/1 var(--serif)}
+.price span{display:block;margin-bottom:22px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;padding:16px 32px;border-radius:99px}
+.btn:hover{background:#000}
 
-footer{border-top:1px solid var(--rule);color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-block:40px}
-footer .logo{color:var(--paper);font-size:22px;margin-bottom:8px}
-footer nav{gap:24px;align-self:center}
+footer{padding:56px 0 40px;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer .logo{color:var(--paper);margin-bottom:10px}
+footer h4{color:var(--paper);font-size:16px;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:var(--paper)}
+footer .logo{display:flex;padding:0}
+footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
 
-@media (max-width:900px){
-  .air .wrap,.member{grid-template-columns:minmax(0,1fr);gap:0}
-  .now{padding-block:36px 8px}
-  .tower{min-height:250px}
-  section.block{padding-block:56px}
-  .night{grid-template-columns:1fr}
-  .night li{display:grid;grid-template-columns:104px 1fr;padding:20px 0;align-items:start}
-  .night time{font-size:30px;grid-row:span 2;margin:0}
-  .night h3{font-size:22px}
-  .shows{grid-template-columns:1fr;gap:48px}
-  .member{gap:36px;padding-block:64px}
+@media(max-width:960px){
+ .hero .wrap{grid-template-columns:1fr;gap:0}
+ .tower{position:absolute;right:0;top:88px;width:180px;height:260px;min-height:0;opacity:.45;pointer-events:none}
+ .hero{position:relative}
+ .slots{grid-template-columns:1fr 1fr;row-gap:32px}
+ .shows,.member .wrap{grid-template-columns:1fr}
+ .price{justify-self:start;text-align:left}
 }
-@media (max-width:500px){
-  header .wrap,nav{width:100%}
-  header nav{justify-content:space-between;gap:0}
-  .play{width:100%}
-  .vol{width:100%}
-  .vol input{flex:1;width:auto}
-  .join{padding:24px}
+@media(max-width:600px){
+ .wrap{padding:0 20px}
+ header .wrap{flex-direction:column;align-items:flex-start;height:auto;padding-top:18px;padding-bottom:10px;gap:10px}
+ nav{width:100%;justify-content:space-between;gap:0}
+ .tower{display:none}
+ .now{padding:36px 0 40px;position:relative;z-index:1}
+ h1{font-size:72px}
+ .host{font-size:26px}
+ .host span{display:block;margin:4px 0 0}
+ .player{margin-top:28px;padding:20px}
+ .track{gap:16px;flex-wrap:wrap}
+ .play{width:64px;height:64px}
+ .song b{font-size:24px}
+ .bars{display:none}
+ .vol{width:100%}.vol input{flex:1;width:auto;min-width:0}
+ .night,.again,.member{padding:52px 0}
+ h2{font-size:36px}.member h2{font-size:42px}
+ .slots{grid-template-columns:1fr;row-gap:0}
+ .slots li{display:grid;grid-template-columns:104px 1fr;column-gap:12px;border-top:1px solid var(--line);padding:18px 0}
+ .slots li::before{display:none}
+ .slots time{grid-row:span 2;font-size:32px}
+ .slots h3{margin:0;font-size:22px}
+ footer .wrap{grid-template-columns:1fr 1fr}
+ footer .wrap>div:first-child{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<header class="wrap">
-  <a class="logo" href="#">
-    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#ffb347" stroke-width="2" aria-hidden="true"><circle cx="17" cy="14" r="3" fill="#ffb347"/><path d="M10 21a10 10 0 0 1 0-14M24 7a10 10 0 0 1 0 14M17 17v15M11 32h12"/></svg>
-    Longwave
-  </a>
+<header><div class="wrap">
+  <a class="logo" href="#listen">
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#ffb547" stroke-width="2"><circle cx="16" cy="16" r="3" fill="#ffb547"/><path d="M10 22a8.500 8.500 0 0 1 0-12M22 10a8.500 8.500 0 0 1 0 12M6 26a14 14 0 0 1 0-20M26 6a14 14 0 0 1 0 20"/></svg>
+    Longwave</a>
   <nav aria-label="Main">
-    <a href="#listen">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a>
+    <a href="#listen" aria-current="page">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a>
   </nav>
-</header>
+</div></header>
 
 <main>
-<div class="air" id="listen">
-  <div class="wrap">
-    <div class="now">
-      <p class="live"><span class="dot"></span>On air <span>22:00 to 00:00</span></p>
-      <h1>Night Ferry</h1>
-      <p class="host">with Ilse Brandt</p>
-      <p class="track">Now playing<strong>“Harbour Bell” by The Low Tide Trio</strong></p>
-      <div class="player">
-        <button class="play" id="play" aria-pressed="false">
-          <i><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 3l12 7-12 7z"/></svg></i>
-          <span id="playLabel">Listen live</span>
+<section class="hero" id="listen"><div class="wrap">
+  <div class="now">
+    <p class="live"><span class="dot"></span>On air now</p>
+    <h1>Night Ferry</h1>
+    <p class="host">with Ilse Brandt <span>22:00 to 00:00</span></p>
+    <div class="player" id="player">
+      <div class="track">
+        <button class="play" id="play" aria-pressed="false" aria-label="Play live stream">
+          <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
         </button>
-        <label class="vol">Volume
-          <input type="range" id="volume" min="0" max="100" value="70">
-          <output id="volOut">70%</output>
-        </label>
+        <div class="song"><small>Now playing</small><b>“Harbour Bell”</b>The Low Tide Trio</div>
+        <div class="bars" aria-hidden="true" id="bars"></div>
       </div>
-      <p class="listeners"><b>2,318</b> people listening</p>
-    </div>
-
-    <div class="tower" id="tower">
-      <svg viewBox="0 0 480 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The signal tower at night, its lamp lit">
-        <defs>
-          <linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g fill="#ece6d8"><circle cx="40" cy="60" r="1.5"/><circle cx="120" cy="30" r="1"/><circle cx="380" cy="44" r="1.5"/><circle cx="442" cy="130" r="1"/><circle cx="70" cy="240" r="1"/><circle cx="410" cy="270" r="1.5"/><circle cx="330" cy="18" r="1"/></g>
-        <path class="beam" d="M240 150L-60 90V220z" fill="url(#beam)"/>
-        <g fill="none" stroke="#ffb347" stroke-width="2" stroke-linecap="round">
-          <path class="wave" d="M283 122a52 52 0 0 1 0 56M197 122a52 52 0 0 0 0 56"/>
-          <path class="wave" d="M305 104a82 82 0 0 1 0 92M175 104a82 82 0 0 0 0 92"/>
-          <path class="wave" d="M327 86a112 112 0 0 1 0 128M153 86a112 112 0 0 0 0 128"/>
-        </g>
-        <path d="M240 56v54" stroke="#7d8ca6" stroke-width="3"/>
-        <circle cx="240" cy="54" r="5" fill="#ff6a4d"/>
-        <path d="M204 132l36-26 36 26z" fill="#4a5c7c"/>
-        <rect x="212" y="132" width="56" height="38" fill="#ffb347"/>
-        <path d="M231 132v38M250 132v38" stroke="#0e1a2b" stroke-width="3"/>
-        <rect x="196" y="170" width="88" height="10" fill="#7d8ca6"/>
-        <path d="M208 180h64l24 312H184z" fill="#2c3f5f"/>
-        <path d="M240 180h32l24 312h-56z" fill="#233450"/>
-        <g fill="#ffb347"><rect x="233" y="222" width="14" height="22" rx="7"/><rect x="233" y="312" width="14" height="22" rx="7" opacity=".25"/><rect x="233" y="402" width="14" height="22" rx="7"/></g>
-        <path d="M229 492v-26a11 11 0 0 1 22 0v26z" fill="#0e1a2b"/>
-        <path d="M0 520v-22q70-26 150-10t180-6q80-8 150 14v24z" fill="#0a1320"/>
-      </svg>
+      <div class="foot">
+        <label class="vol">Volume <input type="range" id="vol" min="0" max="100" value="70"><output id="volOut">70</output></label>
+        <span><b>2,318</b> people listening</span>
+      </div>
     </div>
   </div>
-</div>
+  <div class="tower" aria-hidden="true">
+    <svg viewBox="0 0 440 600" preserveAspectRatio="xMidYMax meet">
+      <g fill="#efe8da"><circle cx="40" cy="70" r="1.6"/><circle cx="110" cy="160" r="1"/><circle cx="385" cy="60" r="1.4"/><circle cx="340" cy="250" r="1"/><circle cx="60" cy="300" r="1.2"/><circle cx="410" cy="330" r="1.6"/><circle cx="150" cy="40" r="1"/></g>
+      <g fill="none" stroke="#ffb547" stroke-width="1.5">
+        <circle cx="220" cy="168" r="60" opacity=".55"/><circle cx="220" cy="168" r="105" opacity=".3"/><circle cx="220" cy="168" r="155" opacity=".15"/>
+      </g>
+      <path d="M220 60v70" stroke="#efe8da" stroke-width="3"/><circle cx="220" cy="58" r="5" fill="#b4492b"/>
+      <path d="M178 150l42-30 42 30z" fill="#b4492b"/>
+      <rect x="184" y="150" width="72" height="42" fill="#ffb547"/>
+      <path d="M208 150v42M232 150v42" stroke="#0f1a2b" stroke-width="3"/>
+      <rect x="170" y="192" width="100" height="10" fill="#efe8da"/>
+      <path d="M184 202h72l22 358H162z" fill="#233756"/>
+      <path d="M180 270h80l5 75h-90zM171 420h98l5 75H166z" fill="#2d4468"/>
+      <g fill="#ffb547"><rect x="212" y="236" width="16" height="24" rx="8"/><rect x="212" y="376" width="16" height="24" rx="8" opacity=".35"/></g>
+      <path d="M205 560v-34a15 15 0 0 1 30 0v34z" fill="#0f1a2b"/>
+      <path d="M20 600Q90 548 220 552T420 600z" fill="#081120"/>
+    </svg>
+  </div>
+</div></section>
 
-<section class="block wrap" id="schedule">
-  <div class="head"><h2>The rest of the night</h2><p>After Night Ferry, until morning</p></div>
-  <ol class="night">
-    <li><time datetime="00:00">00:00</time><h3>Numbers Station</h3><p>with Oskar Lind</p></li>
-    <li><time datetime="02:00">02:00</time><h3>Slow Weather</h3><p>with Maud Kiers</p></li>
-    <li><time datetime="06:00">06:00</time><h3>First Kettle</h3><p>with Tomasz Bilski</p></li>
+<section class="night" id="schedule"><div class="wrap">
+  <div class="head"><h2>The rest of the night</h2><p>Friday into Saturday, 1 to 2 January</p></div>
+  <ol class="slots">
+    <li><time>00:00</time><h3>Numbers Station</h3><p>with Oskar Lind</p></li>
+    <li><time>02:00</time><h3>Slow Weather</h3><p>with Maud Kiers</p></li>
+    <li><time>06:00</time><h3>First Kettle</h3><p>with Tomasz Bilski</p></li>
   </ol>
-</section>
+</div></section>
 
-<div class="again" id="archive">
-  <section class="block wrap">
-    <div class="head"><h2>Hear it again</h2><p>Three recent shows from the archive</p></div>
-    <div class="shows">
-      <article class="show">
-        <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="300" fill="#1d3355"/><circle cx="292" cy="80" r="34" fill="#ece6d8"/>
-          <path d="M0 180h400v120H0z" fill="#0e1a2b"/>
-          <path d="M262 200h60M272 216h42M282 232h22" stroke="#ece6d8" stroke-width="4" opacity=".5"/>
-          <path d="M60 172h130l-18 26H78zM92 148h64v24H92zM132 126h14v22h-14z" fill="#ff6a4d"/>
-          <g fill="#ffb347"><rect x="102" y="155" width="8" height="8"/><rect x="120" y="155" width="8" height="8"/><rect x="138" y="155" width="8" height="8"/></g>
-        </svg>
-        <h3>Night Ferry</h3><p class="meta">16 December, 118 min</p>
-        <button class="hear" aria-pressed="false">Play episode</button>
-      </article>
-      <article class="show">
-        <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="300" fill="#9fb4c4"/>
-          <g fill="none" stroke="#1d3355" stroke-width="2"><path d="M-20 70q110-60 220 0t220 0M-20 100q110-60 220 0t220 0M-20 130q110-60 220 0t220 0"/></g>
-          <path d="M0 220q100-70 200-20t200-30v130H0z" fill="#4f6b86"/><path d="M0 260q120-60 240-10t160-10v60H0z" fill="#1d3355"/>
-        </svg>
-        <h3>Slow Weather</h3><p class="meta">20 December, 236 min</p>
-        <button class="hear" aria-pressed="false">Play episode</button>
-      </article>
-      <article class="show">
-        <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="400" height="300" fill="#ffb347"/>
-          <rect x="70" y="70" width="260" height="164" rx="12" fill="#0e1a2b"/><rect x="92" y="90" width="216" height="86" rx="6" fill="#ece6d8"/>
-          <path d="M92 108h216" stroke="#ff6a4d" stroke-width="10"/>
-          <g fill="#0e1a2b"><circle cx="146" cy="144" r="22"/><circle cx="254" cy="144" r="22"/></g>
-          <g fill="none" stroke="#ece6d8" stroke-width="6" stroke-dasharray="6 7"><circle cx="146" cy="144" r="11"/><circle cx="254" cy="144" r="11"/></g>
-          <path d="M122 234l16-38h124l16 38z" fill="#2c3f5f"/>
-        </svg>
-        <h3>Tape Club</h3><p class="meta">21 December, 57 min</p>
-        <button class="hear" aria-pressed="false">Play episode</button>
-      </article>
-    </div>
-  </section>
-</div>
+<section class="again" id="archive"><div class="wrap">
+  <div class="head"><h2>Hear it again</h2><p>Recent shows from the tower</p></div>
+  <div class="shows">
+    <article class="show">
+      <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#1c3152"/><circle cx="300" cy="80" r="34" fill="#efe8da"/><path d="M90 190h190l-24 34H112z" fill="#b4492b"/><path d="M130 190v-30h100v30" fill="#efe8da"/><path d="M148 172h12m18 0h12m18 0h12" stroke="#ffb547" stroke-width="10"/><g fill="none" stroke="#8ea5c8" stroke-width="3"><path d="M0 236q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0"/><path d="M0 264q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0" opacity=".5"/></g></svg>
+      <h3>Night Ferry</h3><p>16 December · 118 min</p>
+      <button class="listen" aria-pressed="false">▶ Listen</button>
+    </article>
+    <article class="show">
+      <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#8fa6a3"/><g fill="#efe8da"><circle cx="140" cy="130" r="46"/><circle cx="195" cy="108" r="60"/><circle cx="255" cy="135" r="42"/><rect x="100" y="130" width="196" height="46" rx="23"/></g><g stroke="#16202f" stroke-width="4" stroke-linecap="round"><path d="M135 200l-12 34M185 200l-12 34M235 200l-12 34M285 200l-12 34M160 248l-7 20M260 248l-7 20"/></g></svg>
+      <h3>Slow Weather</h3><p>20 December · 236 min</p>
+      <button class="listen" aria-pressed="false">▶ Listen</button>
+    </article>
+    <article class="show">
+      <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#b4492b"/><rect x="75" y="65" width="250" height="170" rx="14" fill="#16202f"/><rect x="95" y="84" width="210" height="96" rx="6" fill="#efe8da"/><path d="M95 104h210" stroke="#ffb547" stroke-width="10"/><rect x="130" y="123" width="140" height="42" rx="21" fill="#16202f"/><g fill="#efe8da"><circle cx="153" cy="144" r="13"/><circle cx="247" cy="144" r="13"/></g><path d="M125 235l18-36h114l18 36" fill="#2d4468"/></svg>
+      <h3>Tape Club</h3><p>21 December · 57 min</p>
+      <button class="listen" aria-pressed="false">▶ Listen</button>
+    </article>
+  </div>
+</div></section>
 
-<section class="member wrap" id="members">
-  <div>
-    <h2>Keep the lamp on in the tower</h2>
-    <p>Longwave is run by volunteers. Members pay for the transmitter's power, the stream and the repairs an old signal tower keeps asking for.</p>
-  </div>
-  <div class="join">
-    <p class="price">€4<small>a month, or more if you like</small></p>
-    <ul>
-      <li>Your share goes to running the station</li>
-      <li>A vote at the members' meeting</li>
-      <li>Cancel whenever you want</li>
-    </ul>
-    <a class="btn" href="#members">Become a member</a>
-  </div>
-</section>
+<section class="member" id="members"><div class="wrap">
+  <div><h2>Keep the lamp on</h2><p>Longwave is run by volunteers in a former signal tower. Members help keep the transmitter warm, the stream running and the kettle full.</p></div>
+  <div class="price"><span style="margin:0">from</span><strong>€4</strong><span>a month</span><a class="btn" href="mailto:members@example.com?subject=Become%20a%20member">Become a member</a></div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><p class="logo">Longwave</p><p>Volunteer radio from the old signal tower.</p></div>
-    <nav aria-label="Footer"><a href="#listen">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a></nav>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <div><a class="logo" href="#listen">Longwave</a><p>Volunteer radio from the old signal tower.</p></div>
+  <div><h4>Station</h4><a href="#listen">Listen</a><a href="#schedule">Schedule</a><a href="#archive">Archive</a><a href="#members">Members</a></div>
+  <div><h4>Write to us</h4><a href="mailto:studio@example.com">studio@example.com</a><a href="mailto:members@example.com">members@example.com</a></div>
+  <p class="fine">© 2027 Longwave</p>
+</div></footer>
 
 <script>
-const play=document.getElementById('play'),vol=document.getElementById('volume');
-const eps=[...document.querySelectorAll('.hear')];
-function setLive(on){
-  play.setAttribute('aria-pressed',on);
-  document.getElementById('playLabel').textContent=on?'Pause':'Listen live';
-  document.getElementById('icon').setAttribute('d',on?'M4 3h4v14H4zM12 3h4v14h-4z':'M5 3l12 7-12 7z');
-  document.getElementById('tower').classList.toggle('playing',on);
-}
-function setEpisode(btn){
-  eps.forEach(b=>{const on=b===btn;b.setAttribute('aria-pressed',on);b.textContent=on?'Pause episode':'Play episode'});
-}
-play.onclick=()=>{const on=play.getAttribute('aria-pressed')!=='true';setLive(on);if(on)setEpisode(null)};
-eps.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';setEpisode(on?b:null);if(on)setLive(false)});
-vol.oninput=()=>document.getElementById('volOut').textContent=vol.value+'%';
+const bars=document.getElementById('bars');
+[14,26,38,22,32,18,28,12].forEach((h,i)=>{const b=document.createElement('i');b.style.cssText=`--h:${h}px;--d:-${i*.17}s`;bars.append(b)});
+const play=document.getElementById('play'),player=document.getElementById('player');
+// No stream address yet: the buttons switch state only.
+play.onclick=()=>{const on=play.getAttribute('aria-pressed')!=='true';play.setAttribute('aria-pressed',on);play.setAttribute('aria-label',on?'Pause live stream':'Play live stream');player.classList.toggle('playing',on)};
+vol.oninput=()=>volOut.value=vol.value;
+document.querySelectorAll('.listen').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.listen').forEach(o=>{o.setAttribute('aria-pressed','false');o.textContent='▶ Listen'});b.setAttribute('aria-pressed',on);b.textContent=on?'❚❚ Pause':'▶ Listen'});
 </script>
 </body>
 </html>

@@ -2,325 +2,392 @@
 <html lang="en">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skarv Light · Rent a lighthouse for a night</title>
-<meta name="description" content="A working lighthouse, 20 minutes by boat from Ostervik. Two bedrooms, four people, one night.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Sleep in a working lighthouse off Ostervik. Two bedrooms for up to four people, breakfast by boat.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0d1b2a;--deep:#132a3e;--foam:#f3efe6;--paper:#fbf8f2;--ink:#15232f;--muted:#566471;--lamp:#ffc65c;--red:#b8412f;--line:#d9d2c3;--pad:clamp(20px,6vw,96px)}
+:root{--night:#0c1a2b;--deep:#132a40;--sea:#1d4258;--paper:#f3eee4;--ink:#14222f;--mute:#5a6872;--lamp:#ffd27a;--red:#b8442f;--line:rgba(20,34,47,.16);
+--serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 17px/1.6 Figtree,system-ui,sans-serif;background:var(--paper);color:var(--ink)}
-h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.08;letter-spacing:-.01em}
-h2{font-size:clamp(34px,4.2vw,58px);margin-bottom:18px}
-h3{font-size:25px;font-weight:500}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.6 var(--sans);color:var(--ink);background:var(--paper);overflow-x:hidden}
+svg{display:block}
 a{color:inherit}
-svg{display:block;max-width:100%}
-section{padding:clamp(64px,8vw,120px) var(--pad);scroll-margin-top:0}
-.lede{color:var(--muted);max-width:52ch;font-size:19px}
-.btn{display:inline-block;background:var(--lamp);color:var(--night);font:600 16px Figtree,sans-serif;text-decoration:none;border:0;border-radius:99px;padding:14px 26px;cursor:pointer}
-.btn:hover{background:#ffd585}
+h1,h2,h3{font-family:var(--serif);font-weight:350;line-height:1.08;letter-spacing:-.012em}
+h2{font-size:clamp(34px,4.2vw,58px)}
+h3{font-size:26px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+section{padding:112px 0}
+.btn{display:inline-block;background:var(--lamp);color:var(--night);border:0;border-radius:99px;padding:15px 28px;font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#ffe0a3;transform:translateY(-1px)}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:var(--foam)}
-.logo{font:500 24px Fraunces,serif;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:32px;align-items:center}
-nav a{text-decoration:none;font-weight:500;font-size:15px}
+
+header{position:fixed;inset:0 0 auto;z-index:10;color:var(--paper);transition:background .25s}
+header.solid{background:rgba(12,26,43,.95)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:400 24px var(--serif);text-decoration:none;display:flex;gap:10px;align-items:center}
+nav{display:flex;gap:34px;align-items:center;font-size:15px}
+nav a{text-decoration:none}
 nav a:not(.btn):hover{color:var(--lamp)}
-nav .btn{padding:9px 20px}
+nav .btn{padding:9px 20px;font-size:15px}
 
-.hero{position:relative;min-height:max(720px,100svh);max-height:960px;padding-top:140px;background:linear-gradient(#08131f,#14304a 62%,#3b5873 78%);color:var(--foam);overflow:hidden;display:flex;align-items:center}
-.scene{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.beam{transform-origin:1020px 250px;animation:sweep 11s ease-in-out infinite alternate}
-@keyframes sweep{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
-.hero-copy{position:relative;max-width:660px;margin-bottom:60px}
-h1{font-size:clamp(46px,5.8vw,84px);margin-bottom:22px}
-h1 em{color:var(--lamp);font-style:normal}
-.hero p{font-size:20px;max-width:42ch;color:#d5dee6;margin-bottom:32px}
-.hero .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.hero .row span{font-size:15px;color:#d5dee6}
+.hero{position:relative;min-height:max(100vh,720px);max-height:1000px;padding:0;color:var(--paper);background:linear-gradient(#081423 0%,#16304b 48%,#4d5f73 68%,#b07a68 78%);display:flex;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;align-self:center;padding-bottom:60px}
+.hero h1{font-size:clamp(48px,6.6vw,96px);max-width:7.6em}
+.hero h1 em{color:var(--lamp);font-weight:300}
+.hero p{max-width:430px;margin:24px 0 32px;font-size:19px;color:#dbe2e8}
+.actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.actions small{font-size:15px;color:#dbe2e8}
+.beam{transform-origin:1000px 262px;animation:sweep 11s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--night);color:var(--foam);padding:0 var(--pad)}
-.facts div{padding:30px 20px 30px 0}
-.facts .big{display:block;font-size:44px;color:var(--lamp)}
-.facts small{font-size:15px;color:#b6c4d0}
+.facts{background:var(--night);color:var(--paper);padding:0}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.facts li{padding:34px 24px;border-left:1px solid rgba(255,255,255,.13)}
+.facts li:first-child{border:0;padding-left:0}
+.facts b{display:block;font:300 44px/1.1 var(--serif);color:var(--lamp)}
+.facts span{font-size:15px;color:#b9c6d1}
 
-.time{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px}
-.time li{border-top:2px solid var(--line);padding:26px 28px 0 0;position:relative}
-.time li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--red)}
-.time b{display:block;font:300 34px Fraunces,serif;margin-bottom:6px}
-.time h3{font-size:20px;margin-bottom:8px}
-.time p{color:var(--muted);font-size:16px}
+.head{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end;margin-bottom:60px}
+.head p{color:var(--mute)}
+.day{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.day li{border-top:1px solid var(--ink);padding-top:22px;position:relative}
+.day li::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.day time,.day .when{display:block;font:italic 300 32px var(--serif);color:var(--red);margin-bottom:10px}
+.day h3{margin-bottom:8px;font-size:22px}
+.day p{font-size:16px;color:var(--mute)}
 
-.rooms{background:var(--foam)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.room{background:var(--paper);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.room svg{width:100%;height:auto;aspect-ratio:4/3}
-.room div{padding:24px 26px 28px}
-.room p{color:var(--muted);margin-top:8px;font-size:16px}
-.room.wide{grid-column:1/-1;flex-direction:row;background:var(--night);color:var(--foam)}
-.room.wide svg{width:64%;aspect-ratio:2/1}
-.room.wide div{align-self:center;padding:36px}
-.room.wide h3{font-size:36px}
-.room.wide p{color:#c3d0da}
-.two{grid-template-columns:repeat(3,1fr)}
+.rooms{background:var(--deep);color:var(--paper)}
+.rooms .head p{color:#b9c6d1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.room svg{width:100%;height:auto;aspect-ratio:4/3;border-radius:200px 200px 6px 6px}
+.room h3{margin:22px 0 8px}
+.room p{color:#b9c6d1;font-size:16px}
 
-.book{background:var(--night);color:var(--foam)}
-.book .lede{color:#b6c4d0}
-.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;margin-top:44px;align-items:start}
-fieldset{border:0;min-width:0}
-.night{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;border:1px solid #31475c;border-radius:14px;padding:18px 24px;margin-bottom:14px;cursor:pointer;position:relative}
-.night input{position:absolute;opacity:0}
-.night:hover{border-color:#7b93a9}
-.night:has(input:checked){border-color:var(--lamp);background:#1b344a;box-shadow:inset 0 0 0 1px var(--lamp)}
-.night:has(input:focus-visible){outline:3px solid var(--lamp);outline-offset:3px}
-.day{font:300 40px/1 Fraunces,serif;width:52px;text-align:center}
+.book-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:start}
+.nights{border:0;display:grid;gap:12px}
+.night{display:grid;grid-template-columns:76px 1fr auto 24px;gap:18px;align-items:center;background:#fffaf1;border:1.5px solid var(--line);border-radius:14px;padding:16px 22px 16px 16px;cursor:pointer;position:relative}
+.night:hover{border-color:var(--ink)}
+.night input{position:absolute;opacity:0;pointer-events:none}
+.date{text-align:center;border-right:1px solid var(--line);padding-right:14px;font:300 36px/1 var(--serif)}
+.date small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:4px}
 .night strong{display:block;font-weight:600}
-.night small{color:#a9bac9;font-size:14px}
-.price{font:300 30px Fraunces,serif}
-.panel{background:var(--paper);color:var(--ink);border-radius:18px;padding:34px}
+.night span.sub{font-size:14px;color:var(--mute)}
+.price{font:400 28px var(--serif)}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute)}
+.night:has(:checked){border-color:var(--night);background:var(--night);color:var(--paper)}
+.night:has(:checked) .sub{color:#b9c6d1}
+.night:has(:checked) .date{border-color:rgba(255,255,255,.2)}
+.night:has(:checked) .date small{color:var(--lamp)}
+.night:has(:checked) .dot{border:7px solid var(--lamp)}
+.night:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+
+.panel{background:#fffaf1;border:1.5px solid var(--line);border-radius:20px;padding:32px;position:sticky;top:96px}
 .panel h3{margin-bottom:4px}
-.sum{display:flex;justify-content:space-between;align-items:baseline;border-block:1px solid var(--line);padding:14px 0;margin:18px 0}
-.sum .big{font-size:36px}
-.panel label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
-.panel input,.panel select{display:block;width:100%;margin-top:5px;font:400 16px Figtree,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
-.panel .btn{width:100%;margin-top:6px}
-.note{font-size:14px;color:var(--muted);margin-top:12px;text-align:center}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-block:1px solid var(--line);padding:14px 0;margin:18px 0}
+.total b{font:400 40px var(--serif)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields label{font-size:14px;font-weight:600;display:grid;gap:5px}
+.fields .full{grid-column:1/-1}
+input,select{width:100%;font:16px var(--sans);padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.panel .btn{width:100%;margin-top:18px;background:var(--night);color:var(--paper)}
+.panel .btn:hover{background:var(--sea)}
+.note{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.note:empty{display:none}
 
-.quote{text-align:center}
-blockquote{font:300 clamp(28px,3.4vw,46px)/1.3 Fraunces,serif;max-width:24em;margin:0 auto 28px}
-.quote cite{font-style:normal;color:var(--muted)}
+.quote{background:#e7ddcc;text-align:center}
+blockquote p{font:300 clamp(28px,3.6vw,46px)/1.28 var(--serif);max-width:20em;margin:0 auto}
+blockquote footer{margin-top:28px;color:var(--mute)}
 
-.way{background:var(--foam);display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
-.steps{list-style:none;margin-top:30px}
-.steps li{border-top:1px solid var(--line);padding:18px 0}
-.steps strong{display:block}
-.steps span{color:var(--muted)}
-.map{border-radius:16px;overflow:hidden}
-.map svg{width:100%;height:auto;font:600 17px Figtree,sans-serif}
+.way{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:center}
+.way ol{list-style:none;margin:30px 0}
+.way li{display:grid;grid-template-columns:90px 1fr;padding:18px 0;border-top:1px solid var(--line)}
+.way li b{font:italic 300 24px var(--serif);color:var(--red)}
+.warn{border-left:3px solid var(--red);padding:4px 0 4px 18px}
+.map{width:100%;height:auto;border-radius:20px}
 
-.end{background:linear-gradient(#14304a,#08131f);color:var(--foam);text-align:center}
-.end p{margin:0 auto 30px;color:#c3d0da}
-footer{background:#08131f;color:#9fb0bf;padding:36px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;font-size:15px;border-top:1px solid #1f3348}
+.cta{background:var(--night);color:var(--paper);text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:50%;top:-40px;width:1600px;height:360px;translate:-50% 0;background:conic-gradient(from 80deg at 50% 12%,transparent,rgba(255,210,122,.17) 5deg,transparent 14deg,transparent 186deg,rgba(255,210,122,.17) 195deg,transparent 200deg);pointer-events:none}
+.cta .wrap{position:relative}
+.cta p{margin:20px auto 34px;color:#b9c6d1;max-width:460px}
 
-@media(max-width:900px){
+body>footer{background:#07111d;color:#9fb0bd;padding:52px 0 36px;font-size:15px}
+body>footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+body>footer strong{display:block;color:var(--paper);margin-bottom:8px;font-weight:600}
+body>footer a{text-decoration:none;display:block}
+body>footer a:hover{color:var(--lamp)}
+
+@media (max-width:900px){
+ section{padding:72px 0}
+ .wrap{padding:0 20px}
  nav a:not(.btn){display:none}
- .hero{flex-direction:column;align-items:stretch;min-height:0;max-height:none;padding:104px 0 0}
- .hero-copy{margin:0;padding:0 var(--pad)}
- .scene{position:relative;order:2;height:440px;margin-top:8px}
- .hero p{font-size:18px}
- .facts{grid-template-columns:1fr 1fr}
- .time{grid-template-columns:1fr;margin-top:36px}
- .time li{border-top:0;border-left:2px solid var(--line);padding:0 0 30px 28px}
- .time li::before{top:12px;left:-8px}
- .grid,.cols,.way{grid-template-columns:1fr}
- .room.wide{flex-direction:column}
- .room.wide svg{width:100%;aspect-ratio:4/3}
- .room.wide div{padding:26px}
- .cols{gap:24px}
- .night{gap:14px;padding:16px}
- .day{width:44px;font-size:34px}
- .panel{padding:24px}
- .way{gap:36px}
+ .hero{min-height:820px;max-height:none;height:100svh}
+ .hero>svg{top:470px;height:calc(100% - 470px);overflow:hidden}
+ .hero .wrap{align-self:flex-start;padding-top:104px}
+ .hero h1{font-size:46px}
+ .hero p{font-size:17px;margin:18px 0 24px}
+ .facts ul{grid-template-columns:1fr 1fr}
+ .facts li{padding:22px 16px}
+ .facts li:nth-child(odd){border-left:0;padding-left:0}
+ .facts b{font-size:36px}
+ .head,.grid,.book-grid,.way{grid-template-columns:1fr;gap:32px}
+ .head{margin-bottom:40px;gap:16px}
+ .day{grid-template-columns:1fr;gap:28px}
+ .night{grid-template-columns:58px 1fr auto;gap:12px;padding:14px 16px 14px 10px}
+ .date{font-size:30px;padding-right:10px}
+ .dot{display:none}
+ .price{font-size:23px}
+ .panel{position:static;padding:22px}
+ body>footer .wrap{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){.beam{animation:none}html{scroll-behavior:auto}}
+@media (max-width:420px){.fields{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beam{animation:none}}
 </style>
 </head>
 <body>
 
 <header>
- <a class="logo" href="#top">Skarv Light</a>
- <nav aria-label="Main">
-  <a href="#night">The night</a><a href="#rooms">Rooms</a><a href="#way">Getting there</a>
-  <a class="btn" href="#book">Book a night</a>
- </nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><svg width="18" height="28" viewBox="0 0 18 28" aria-hidden="true"><path d="M5 10h8l3 18H2z" fill="currentColor"/><rect x="5" y="4" width="8" height="6" fill="#ffd27a"/><path d="M3 4l6-4 6 4z" fill="currentColor"/></svg>Skarv Light</a>
+  <nav aria-label="Main">
+   <a href="#stay">The night</a>
+   <a href="#rooms">Rooms</a>
+   <a href="#way">Getting there</a>
+   <a class="btn" href="#nights">Book a night</a>
+  </nav>
+ </div>
 </header>
 
 <main id="top">
 <section class="hero">
- <svg class="scene" id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
-   <linearGradient id="bl" x1="1" x2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
-   <linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
-   <radialGradient id="glow"><stop offset="0" stop-color="#ffe2a3" stop-opacity=".9"/><stop offset="1" stop-color="#ffc65c" stop-opacity="0"/></radialGradient>
+   <linearGradient id="bl" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+   <linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a62"/><stop offset="1" stop-color="#0c1a2b"/></linearGradient>
   </defs>
-  <g fill="#fff" opacity=".7"><circle cx="90" cy="120" r="1.5"/><circle cx="300" cy="70" r="1"/><circle cx="520" cy="150" r="1.3"/><circle cx="700" cy="60" r="1.6"/><circle cx="830" cy="190" r="1"/><circle cx="1180" cy="90" r="1.4"/><circle cx="1330" cy="180" r="1"/><circle cx="1270" cy="330" r="1.2"/><circle cx="180" cy="300" r="1"/></g>
-  <g class="beam"><path d="M1020 250L-100 90V380Z" fill="url(#bl)"/><path d="M1020 250L1700 170V340Z" fill="url(#br)"/></g>
-  <rect y="690" width="1440" height="210" fill="#0f2437"/>
-  <g stroke="#6f8ca6" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M80 730h90M260 790h140M560 742h70M640 840h120M120 860h60M1300 760h90M1230 850h130M470 800h40"/></g>
-  <path d="M760 760L830 705 890 690 930 655 1110 650 1160 690 1230 700 1300 765Z" fill="#08121d"/>
-  <path d="M966 660L988 290H1052L1074 660Z" fill="#eee9de"/>
-  <path d="M1020 290H1052L1074 660H1020Z" fill="#c9c6c0"/>
-  <path d="M982 390H1058L1063 470H977ZM972 560H1068L1072 620H969Z" fill="#b8412f"/>
-  <rect x="966" y="278" width="108" height="14" fill="#08121d"/>
-  <path d="M972 278v-22h96v22M990 256v22M1010 256v22M1030 256v22M1050 256v22" stroke="#08121d" stroke-width="3" fill="none"/>
-  <rect x="990" y="222" width="60" height="56" fill="#ffd27a"/>
-  <path d="M1005 222v56M1035 222v56" stroke="#08121d" stroke-width="3"/>
-  <path d="M982 224Q1020 180 1058 224Z" fill="#b8412f"/><path d="M1020 202v-24" stroke="#b8412f" stroke-width="4"/>
-  <circle cx="1020" cy="250" r="80" fill="url(#glow)"/>
-  <g fill="#ffd27a"><rect x="1012" y="335" width="16" height="24" rx="8"/><rect x="1012" y="510" width="16" height="24" rx="8"/></g>
-  <path d="M1008 660v-30a12 12 0 0124 0v30Z" fill="#132a3e"/>
-  <path d="M1078 662v-46l38-26 38 26v46Z" fill="#1d3449"/><rect x="1100" y="626" width="18" height="18" fill="#ffd27a"/>
+  <g fill="#fff" opacity=".75"><circle cx="130" cy="130" r="1.4"/><circle cx="310" cy="88" r="1"/><circle cx="520" cy="160" r="1.2"/><circle cx="690" cy="100" r="1.6"/><circle cx="820" cy="190" r="1"/><circle cx="1180" cy="110" r="1.5"/><circle cx="1330" cy="220" r="1.1"/><circle cx="1260" cy="330" r="1"/><circle cx="60" cy="300" r="1"/><circle cx="760" cy="330" r="1"/></g>
+  <g class="beam">
+   <path d="M1000 262L-200 130V400z" fill="url(#bl)"/>
+   <path d="M1000 262L1700 170V340z" fill="url(#br)"/>
+  </g>
+  <rect y="690" width="1440" height="210" fill="url(#sea)"/>
+  <g stroke="#f0b895" stroke-width="2" opacity=".4" stroke-linecap="round"><path d="M80 712h120M330 730h60M560 705h150M720 752h70M1210 718h130M200 782h90M1320 760h60M470 824h110"/></g>
+  <!-- rock -->
+  <path d="M760 760l60-42 52-8 40-34 66-10h62l54 22 44 4 50 36 76 32z" fill="#0a1522"/>
+  <path d="M912 676l66-10h62l54 22-70 4-40 14z" fill="#16283a"/>
+  <!-- keeper's house -->
+  <path d="M1042 640l46-30 46 30v48h-92z" fill="#d9d3c7"/><path d="M1036 642l52-38 52 38-6 7-46-32-46 32z" fill="#8f3726"/><rect x="1074" y="650" width="18" height="18" fill="#ffd27a"/>
+  <!-- tower -->
+  <path d="M964 296h72l28 378H936z" fill="#ece7dc"/>
+  <path d="M1000 296h36l28 378h-64z" fill="#c9c4ba"/>
+  <path d="M955.500 410h89l8 100h-105z" fill="#b8442f"/><path d="M944.600 558h110.800l5 68h-120.800z" fill="#b8442f"/>
+  <g fill="#1b2d40"><rect x="992" y="346" width="16" height="26" rx="8"/><rect x="992" y="524" width="16" height="26" rx="8" fill="#ffd27a"/><path d="M986 674v-30a14 14 0 0128 0v30z"/></g>
+  <rect x="944" y="286" width="112" height="12" fill="#0a1522"/>
+  <path d="M948 286v-22h104v22M966 264v22M984 264v22M1016 264v22M1034 264v22" stroke="#0a1522" stroke-width="3" fill="none"/>
+  <circle cx="1000" cy="262" r="90" fill="url(#glow)"/>
+  <rect x="976" y="238" width="48" height="48" fill="#ffd27a"/>
+  <path d="M976 238v48M992 238v48M1008 238v48M1024 238v48" stroke="#0a1522" stroke-width="3"/>
+  <path d="M966 240q34-46 68 0z" fill="#b8442f"/><path d="M1000 217v-22" stroke="#0a1522" stroke-width="3"/>
+  <!-- boat -->
+  <g transform="translate(610 742)"><path d="M0 0h92l-14 20H14z" fill="#0a1522"/><path d="M28 0v-18h30l8 18z" fill="#d9d3c7"/><circle cx="46" cy="-30" r="3" fill="#ffd27a"/><path d="M46 0v-30" stroke="#0a1522" stroke-width="2"/></g>
  </svg>
- <div class="hero-copy">
-  <h1>Sleep under a lamp that <em>still turns.</em></h1>
-  <p>Skarv Light is yours for one night: a rock in the sea, two bedrooms, and nobody else until breakfast arrives by boat.</p>
-  <div class="row"><a class="btn" href="#book">See free nights</a><span>From €190 a night · up to four people</span></div>
+ <div class="wrap">
+  <h1>Have the lighthouse <em>to yourselves.</em></h1>
+  <p>One night on a rock off Ostervik, for two to four people. The lamp turns above your bed and breakfast arrives by boat.</p>
+  <div class="actions">
+   <a class="btn" href="#nights">Choose your night</a>
+   <small>Next free: Fri 8 January, €240</small>
+  </div>
  </div>
 </section>
 
-<div class="facts">
- <div><span class="big">14:00</span><small>the boat leaves Ostervik</small></div>
- <div><span class="big">112</span><small>steps to the top</small></div>
- <div><span class="big">18</span><small>sea miles the lamp reaches</small></div>
- <div><span class="big">09:30</span><small>breakfast comes by boat</small></div>
-</div>
+<section class="facts" aria-label="At a glance">
+ <div class="wrap"><ul>
+  <li><b>14:00</b><span>The boat leaves the harbour</span></li>
+  <li><b>112</b><span>Steps to the top</span></li>
+  <li><b>18</b><span>Sea miles the lamp still reaches</span></li>
+  <li><b>09:30</b><span>Breakfast comes by boat</span></li>
+ </ul></div>
+</section>
 
-<section id="night">
- <h2>What a night is like</h2>
- <p class="lede">There is not much to do out here. That is the reason people come.</p>
- <ol class="time">
-  <li><b>14:00</b><h3>The boat leaves</h3><p>Twenty minutes across the sound from Ostervik harbour. Bring warm socks and whatever you want for dinner.</p></li>
-  <li><b>Afternoon</b><h3>112 steps up</h3><p>The stair is narrow and winds all the way to the gallery. Go slowly the first time; the view waits.</p></li>
-  <li><b>After dark</b><h3>The lamp turns</h3><p>It is still a working light and reaches 18 sea miles. Watch its beam pass over the water while dinner cooks.</p></li>
-  <li><b>09:30</b><h3>Breakfast by boat</h3><p>A basket is handed up at the landing. Eat it in the kitchen, or wrapped in a blanket outside.</p></li>
- </ol>
+<section id="stay">
+ <div class="wrap">
+  <div class="head">
+   <h2>What a night out here is like</h2>
+   <p>There is not much to do, and that is the point. You cook, you climb, you watch the weather come in and you go to bed under a working light.</p>
+  </div>
+  <ol class="day">
+   <li><time>14:00</time><h3>The boat leaves</h3><p>Twenty minutes across the water from Ostervik. Bring warm layers, your dinner and someone you like.</p></li>
+   <li><span class="when">Afternoon</span><h3>112 steps up</h3><p>Drop your bags, then climb. From the gallery you see the mainland on one side and only sea on the other.</p></li>
+   <li><span class="when">After dark</span><h3>The lamp turns</h3><p>It still works, and ships up to 18 sea miles away can see it. You can watch its beam pass over the water.</p></li>
+   <li><time>09:30</time><h3>Breakfast arrives</h3><p>The boat brings it to the landing. Take it down to the kitchen or, if it is still, out on the rocks.</p></li>
+  </ol>
+ </div>
 </section>
 
 <section class="rooms" id="rooms">
- <h2>The rooms</h2>
- <p class="lede">A kitchen, two bedrooms for four people, and the gallery around the lamp. All of it is yours.</p>
- <div class="grid">
-  <article class="room">
-   <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of the kitchen with a stove, a table and a round window">
-    <rect width="400" height="300" fill="#d9c7a3"/><rect y="230" width="400" height="70" fill="#8a6446"/>
-    <circle cx="290" cy="90" r="50" fill="#5d86a3" stroke="#f3efe6" stroke-width="10"/><path d="M243 105q47-14 94 0a47 47 0 01-94 0" fill="#2e5570"/>
-    <rect x="30" y="140" width="110" height="100" rx="6" fill="#22303b"/><rect x="48" y="170" width="74" height="46" rx="4" fill="#ffb64d"/><path d="M70 140V0" stroke="#22303b" stroke-width="16"/>
-    <path d="M60 140v-26h46v26M106 120l20-8" stroke="#b8412f" stroke-width="10" fill="#b8412f"/>
-    <path d="M180 200h190M200 200v68M350 200v68" stroke="#4a3122" stroke-width="12"/><rect x="230" y="176" width="22" height="20" fill="#f3efe6"/><rect x="290" y="180" width="44" height="16" rx="8" fill="#b97f45"/>
-   </svg>
-   <div><h3>Kitchen</h3><p>A wood stove, a gas hob, pots that fit four and a table by the round window.</p></div>
-  </article>
-  <article class="room">
-   <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of the lower bedroom with a double bed">
-    <rect width="400" height="300" fill="#8da7a6"/><rect y="235" width="400" height="65" fill="#7d5a40"/>
-    <rect x="160" y="40" width="80" height="100" rx="40" fill="#f3efe6"/><rect x="168" y="48" width="64" height="84" rx="32" fill="#2e5570"/><path d="M200 48v84M168 95h64" stroke="#f3efe6" stroke-width="5"/>
-    <rect x="70" y="140" width="260" height="70" rx="10" fill="#4a3122"/><rect x="95" y="160" width="95" height="34" rx="14" fill="#fbf8f2"/><rect x="210" y="160" width="95" height="34" rx="14" fill="#fbf8f2"/>
-    <rect x="60" y="188" width="280" height="62" rx="10" fill="#b8412f"/><path d="M60 205h280" stroke="#f3efe6" stroke-width="8"/>
-    <path d="M365 235v-70" stroke="#22303b" stroke-width="4"/><path d="M348 168l8-28h18l8 28z" fill="#ffc65c"/>
-   </svg>
-   <div><h3>Lower bedroom</h3><p>A double bed under thick wool, and a window that looks back to the mainland.</p></div>
-  </article>
-  <article class="room">
-   <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of the upper bedroom with two bunks">
-    <rect width="400" height="300" fill="#c99a86"/><rect y="250" width="400" height="50" fill="#6d4c38"/>
-    <path d="M60 30v235M270 30v235" stroke="#4a3122" stroke-width="14"/>
-    <g fill="#24455f"><rect x="60" y="112" width="210" height="34"/><rect x="60" y="214" width="210" height="34"/></g>
-    <g fill="#fbf8f2"><rect x="72" y="90" width="62" height="26" rx="12"/><rect x="72" y="192" width="62" height="26" rx="12"/></g>
-    <path d="M230 112v135M262 112v135M230 145h32M230 178h32M230 211h32" stroke="#e8c893" stroke-width="6"/>
-    <circle cx="335" cy="100" r="34" fill="#2e5570" stroke="#f3efe6" stroke-width="8"/><circle cx="345" cy="90" r="8" fill="#ffe2a3"/>
-   </svg>
-   <div><h3>Upper bedroom</h3><p>Two bunks close to the stair, with reading lamps and a porthole each night owl will claim.</p></div>
-  </article>
-  <article class="room wide">
-   <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of the gallery railing around the lamp at dusk, looking out to sea">
-    <rect width="800" height="400" fill="#27486a"/><rect y="170" width="800" height="50" fill="#b9705a"/><rect y="220" width="800" height="180" fill="#16324a"/>
-    <circle cx="190" cy="215" r="34" fill="#ffc65c"/><rect y="220" width="800" height="40" fill="#16324a"/>
-    <path d="M150 240h80M165 258h50M500 250h70M620 280h90" stroke="#e8a866" stroke-width="3" opacity=".7"/>
-    <path d="M800 40L250 0v150Z" fill="#ffd27a" opacity=".2"/>
-    <path d="M620 400V30h180v370" fill="#ffd27a"/><path d="M620 30v370M680 30v370M740 30v370M620 200h180" stroke="#08121d" stroke-width="8"/>
-    <path d="M0 400V345Q400 310 800 345V400Z" fill="#08121d"/>
-    <path d="M0 270Q400 235 800 270" stroke="#08121d" stroke-width="12" fill="none"/>
-    <path d="M30 268v90M120 261v90M210 256v90M300 254v90M390 253v90M480 253v90M570 255v90" stroke="#08121d" stroke-width="7"/>
-   </svg>
-   <div><h3>The gallery</h3><p>Step out around the lamp, 112 steps above the door. Sunset on one side, open sea on the other, and the beam turning just behind you.</p></div>
-  </article>
+ <div class="wrap">
+  <div class="head">
+   <h2>The whole tower is yours</h2>
+   <p>A kitchen, two bedrooms that sleep four between them, and the gallery around the lamp. No other guests.</p>
+  </div>
+  <div class="grid">
+   <article class="room">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of the kitchen with a stove, kettle and window to the sea">
+     <rect width="400" height="300" fill="#d8b98f"/><rect y="232" width="400" height="68" fill="#6b4a36"/>
+     <circle cx="200" cy="104" r="56" fill="#f3eee4"/><circle cx="200" cy="104" r="46" fill="#7fa2b5"/><path d="M155 112h90a46 46 0 01-90 0z" fill="#2c4a62"/><path d="M200 58v92M154 104h92" stroke="#f3eee4" stroke-width="5"/>
+     <rect x="40" y="176" width="118" height="80" rx="6" fill="#1b2d40"/><rect x="58" y="200" width="82" height="38" rx="4" fill="#ffb55c"/><path d="M62 176V20h16v156" fill="#1b2d40"/>
+     <path d="M88 176q-2-30 26-30t26 30z" fill="#b8442f"/><path d="M98 150q16-26 32 0M138 164l18-14" stroke="#b8442f" stroke-width="5" fill="none"/>
+     <rect x="208" y="190" width="170" height="12" fill="#f3eee4"/><path d="M222 202v60M364 202v60" stroke="#f3eee4" stroke-width="9"/>
+     <path d="M238 190v-20h24v20z" fill="#2c4a62"/><path d="M262 174q14 6 0 12" stroke="#2c4a62" stroke-width="4" fill="none"/><ellipse cx="320" cy="188" rx="34" ry="7" fill="#b8442f"/>
+     <path d="M272 70h96" stroke="#6b4a36" stroke-width="6"/><g fill="#f3eee4"><rect x="280" y="44" width="18" height="23"/><rect x="308" y="36" width="14" height="31"/><circle cx="347" cy="53" r="14"/></g>
+    </svg>
+    <h3>The kitchen</h3>
+    <p>At the foot of the tower. A stove, a table for four and a window at water level.</p>
+   </article>
+   <article class="room">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of a bedroom with two made beds and a round window">
+     <rect width="400" height="300" fill="#8fa9ad"/><rect y="236" width="400" height="64" fill="#5a4334"/>
+     <circle cx="200" cy="96" r="40" fill="#f3eee4"/><circle cx="200" cy="96" r="31" fill="#132a40"/><circle cx="212" cy="86" r="7" fill="#ffd27a"/>
+     <g id="bed"><rect x="26" y="150" width="14" height="112" rx="5" fill="#3b2a20"/><rect x="34" y="202" width="136" height="36" rx="8" fill="#f3eee4"/><rect x="46" y="184" width="44" height="24" rx="10" fill="#fff"/><path d="M92 198h70q10 0 10 10v34H92z" fill="#b8442f"/><path d="M108 198v44M124 198v44" stroke="#f3eee4" stroke-width="4"/><path d="M166 238v24" stroke="#3b2a20" stroke-width="9"/></g>
+     <g transform="matrix(-1 0 0 1 400 0)"><rect x="26" y="150" width="14" height="112" rx="5" fill="#3b2a20"/><rect x="34" y="202" width="136" height="36" rx="8" fill="#f3eee4"/><rect x="46" y="184" width="44" height="24" rx="10" fill="#fff"/><path d="M92 198h70q10 0 10 10v34H92z" fill="#1d4258"/><path d="M108 198v44M124 198v44" stroke="#f3eee4" stroke-width="4"/><path d="M166 238v24" stroke="#3b2a20" stroke-width="9"/></g>
+    </svg>
+    <h3>Two bedrooms</h3>
+    <p>Room for four people in all. Round windows, heavy blankets and the sound of the sea below.</p>
+   </article>
+   <article class="room">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Drawing of the gallery railing around the glowing lamp at dusk">
+     <rect width="400" height="300" fill="#3d5270"/><rect y="196" width="400" height="104" fill="#1d4258"/>
+     <path d="M200 110L0 60v100zM200 110l200-50v100z" fill="#ffd27a" opacity=".3"/>
+     <rect x="148" y="60" width="104" height="170" fill="#ffd27a"/><circle cx="200" cy="120" r="30" fill="#fff4d6"/><path d="M148 60v170M183 60v170M217 60v170M252 60v170M148 176h104" stroke="#0c1a2b" stroke-width="5"/>
+     <path d="M134 62q66-70 132 0z" fill="#b8442f"/>
+     <rect y="262" width="400" height="38" fill="#0c1a2b"/><path d="M0 206h400M30 206v60M98 206v60M166 206v60M234 206v60M302 206v60M370 206v60" stroke="#0c1a2b" stroke-width="7" fill="none"/>
+    </svg>
+    <h3>The gallery</h3>
+    <p>The walkway around the lamp, 112 steps up. Take a flask and stay for the first sweep of light.</p>
+   </article>
+  </div>
  </div>
 </section>
 
-<section class="book" id="book">
- <h2>Choose your night</h2>
- <p class="lede">The next free nights. One price for the whole lighthouse, for up to four people, breakfast included.</p>
- <form class="cols" id="form">
-  <fieldset>
-   <legend hidden>Free nights</legend>
-   <label class="night"><input type="radio" name="night" value="Friday 8 January" data-price="240" checked><span class="day">8</span><span><strong>Friday 8 January</strong><small>Weekend night · home Saturday</small></span><span class="price">€240</span></label>
-   <label class="night"><input type="radio" name="night" value="Tuesday 12 January" data-price="190"><span class="day">12</span><span><strong>Tuesday 12 January</strong><small>Midweek · home Wednesday</small></span><span class="price">€190</span></label>
-   <label class="night"><input type="radio" name="night" value="Wednesday 13 January" data-price="190"><span class="day">13</span><span><strong>Wednesday 13 January</strong><small>Midweek · home Thursday</small></span><span class="price">€190</span></label>
-   <label class="night"><input type="radio" name="night" value="Sunday 24 January" data-price="210"><span class="day">24</span><span><strong>Sunday 24 January</strong><small>End of the weekend · home Monday</small></span><span class="price">€210</span></label>
-  </fieldset>
-  <div class="panel">
-   <h3>Your night</h3>
-   <div class="sum" aria-live="polite"><strong id="when">Friday 8 January</strong><span class="big" id="cost">€240</span></div>
-   <label>People<select name="people"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-   <label>Your name<input name="who" autocomplete="name" required></label>
-   <label>Email<input type="email" name="email" autocomplete="email" required></label>
-   <button class="btn" id="go">Request Friday 8 January</button>
-   <p class="note" id="status" role="status">Opens an email to us with your request. The night is yours once we reply.</p>
+<section id="nights">
+ <div class="wrap">
+  <div class="head">
+   <h2>Pick your night</h2>
+   <p>These are the next four free nights. The price is for the whole lighthouse, whether you come as two or as four.</p>
   </div>
- </form>
+  <form class="book-grid" id="booking">
+   <fieldset class="nights">
+    <legend hidden>Free nights</legend>
+    <label class="night"><input type="radio" name="night" value="Friday 8 January" data-price="240" checked><span class="date">8<small>Jan</small></span><span><strong>Friday</strong><span class="sub">Home on Saturday</span></span><span class="price">€240</span><span class="dot"></span></label>
+    <label class="night"><input type="radio" name="night" value="Tuesday 12 January" data-price="190"><span class="date">12<small>Jan</small></span><span><strong>Tuesday</strong><span class="sub">Home on Wednesday</span></span><span class="price">€190</span><span class="dot"></span></label>
+    <label class="night"><input type="radio" name="night" value="Wednesday 13 January" data-price="190"><span class="date">13<small>Jan</small></span><span><strong>Wednesday</strong><span class="sub">Home on Thursday</span></span><span class="price">€190</span><span class="dot"></span></label>
+    <label class="night"><input type="radio" name="night" value="Sunday 24 January" data-price="210"><span class="date">24<small>Jan</small></span><span><strong>Sunday</strong><span class="sub">Home on Monday</span></span><span class="price">€210</span><span class="dot"></span></label>
+   </fieldset>
+   <div class="panel">
+    <h3 id="chosen" aria-live="polite">Friday 8 January</h3>
+    <p class="sub">Boat from Ostervik at 14:00</p>
+    <div class="total"><span>Whole lighthouse, one night</span><b id="total">€240</b></div>
+    <div class="fields">
+     <label class="full">Your name<input name="name" autocomplete="name" required></label>
+     <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+     <label>Guests<select name="guests"><option>2</option><option>3</option><option>4</option></select></label>
+    </div>
+    <button class="btn" id="send">Request 8 January</button>
+    <p class="note">This opens an e-mail to us. Nothing is booked or paid until we reply.</p>
+    <p class="note" id="status" role="status"></p>
+   </div>
+  </form>
+ </div>
 </section>
 
 <section class="quote">
- <blockquote>“We went up all 112 steps twice just to watch the beam go out over the water. Then the breakfast boat came, and neither of us wanted to get on it.”</blockquote>
- <cite><strong>Jonna Reiter</strong> · stayed in October</cite>
+ <div class="wrap">
+  <blockquote>
+   <p>“We climbed up after supper meaning to stay five minutes. An hour later we were still on the gallery, wrapped in one blanket, counting the beam go round.”</p>
+   <footer>Jonna Reiter, stayed in October</footer>
+  </blockquote>
+ </div>
 </section>
 
-<section class="way" id="way">
- <div>
-  <h2>How to get there</h2>
-  <p class="lede">A train, then a boat. Leave the car at home if you like.</p>
-  <ul class="steps">
-   <li><strong>1. Train to Ostervik</strong><span>The harbour is where the boat waits. Arrive in good time before 14:00.</span></li>
-   <li><strong>2. Boat to Skarv Light, 20 minutes</strong><span>Wear shoes that can take a wet landing.</span></li>
-   <li><strong>The weather decides</strong><span>No boat sails above wind force 7. Check the forecast before you set off.</span></li>
-  </ul>
- </div>
- <div class="map">
-  <svg viewBox="0 0 600 460" role="img" aria-label="Sketch map: train to Ostervik, then 20 minutes by boat to Skarv Light">
-   <rect width="600" height="460" fill="#1d3d57"/>
-   <path d="M0 0H210Q250 80 200 150T215 270Q240 330 170 370T150 460H0Z" fill="#e6dcc3"/>
-   <path d="M0 90Q90 120 190 250" stroke="#15232f" stroke-width="6" fill="none"/><path d="M0 90Q90 120 190 250" stroke="#e6dcc3" stroke-width="2" stroke-dasharray="10 10" fill="none"/>
-   <path d="M200 255Q320 330 455 170" stroke="#ffc65c" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round" fill="none"/>
-   <circle cx="195" cy="253" r="11" fill="#b8412f"/>
-   <path d="M430 180q20-25 55-15t25 25q-40 18-80-10" fill="#e6dcc3"/><path d="M462 172l5-50h12l5 50z" fill="#fbf8f2"/><rect x="466" y="110" width="14" height="12" fill="#ffc65c"/>
-   <g fill="#15232f"><text x="62" y="282">Ostervik</text><text x="30" y="70">train</text></g>
-   <g fill="#f3efe6"><text x="420" y="225">Skarv Light</text><text x="300" y="325">20 min by boat</text></g>
+<section id="way">
+ <div class="wrap way">
+  <div>
+   <h2>How to get there</h2>
+   <ol>
+    <li><b>Train</b><span>Take the train to Ostervik.</span></li>
+    <li><b>Boat</b><span>From Ostervik harbour it is 20 minutes to the light. We leave at 14:00.</span></li>
+   </ol>
+   <p class="warn"><strong>The sea decides.</strong> The boat does not sail above wind force 7. Check the forecast before you travel, and ask us if you are unsure.</p>
+  </div>
+  <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Map: by train to Ostervik, then 20 minutes by boat to Skarv Light">
+   <rect width="640" height="440" fill="#1d4258"/>
+   <g fill="none" stroke="#fff" opacity=".1"><circle cx="490" cy="130" r="50"/><circle cx="490" cy="130" r="95"/><circle cx="490" cy="130" r="145"/></g>
+   <path d="M0 0h170q30 60-5 110t50 110q70 30 40 100t20 120H0z" fill="#e7ddcc"/>
+   <path d="M0 330C70 320 120 300 216 282" stroke="#14222f" stroke-width="5" fill="none"/><path d="M0 330C70 320 120 300 216 282" stroke="#e7ddcc" stroke-width="2" stroke-dasharray="9 9" fill="none"/>
+   <path d="M232 280C350 290 380 160 482 136" stroke="#ffd27a" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" fill="none"/>
+   <circle cx="222" cy="281" r="10" fill="#b8442f" stroke="#fff" stroke-width="3"/>
+   <path d="M462 148l14-12h30l16 12z" fill="#0c1a2b"/><path d="M484 136l3-34h10l3 34z" fill="#f3eee4"/><rect x="486" y="92" width="12" height="10" fill="#ffd27a"/><path d="M483 93l9-9 9 9z" fill="#b8442f"/>
+   <g font-family="Instrument Sans,sans-serif" font-size="20" font-weight="600">
+    <text x="88" y="262" fill="#14222f">Ostervik</text><text x="30" y="364" fill="#14222f" font-size="17" font-weight="400">Railway</text>
+    <text x="492" y="184" fill="#f3eee4" text-anchor="middle">Skarv Light</text>
+    <text x="380" y="262" fill="#ffd27a" font-size="17">20 min by boat</text>
+   </g>
   </svg>
  </div>
 </section>
 
-<section class="end">
- <h2>The lamp is on. Come and see it.</h2>
- <p class="lede">The next free night is Friday 8 January.</p>
- <a class="btn" href="#book">Choose your night</a>
+<section class="cta">
+ <div class="wrap">
+  <h2>The lamp is on. Come and see it.</h2>
+  <p>Four free nights are listed for January, from €190 for the whole lighthouse.</p>
+  <a class="btn" href="#nights">Choose your night</a>
+ </div>
 </section>
 </main>
 
 <footer>
- <span class="logo">Skarv Light</span>
- <span>Boats from Ostervik harbour at 14:00</span>
- <span><a href="mailto:hello@skarvlight.example">hello@skarvlight.example</a></span>
- <span>© 2027 Skarv Light</span>
+ <div class="wrap">
+  <div><strong>Skarv Light</strong>A working lighthouse, 20 minutes by boat from Ostervik.</div>
+  <div><strong>Visit</strong><a href="#stay">The night</a><a href="#rooms">Rooms</a><a href="#way">Getting there</a></div>
+  <div><strong>Contact</strong><a href="mailto:stay@example.com">stay@example.com</a><a href="#nights">Free nights</a></div>
+ </div>
 </footer>
 
 <script>
-const form=document.getElementById('form'),$=id=>document.getElementById(id);
+const head=document.querySelector('header'),onScroll=()=>head.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// On narrow screens, frame the drawing on the tower and keep it below the text.
+const scene=document.getElementById('scene'),mq=matchMedia('(max-width:900px)');
+const frame=()=>{
+ scene.setAttribute('viewBox',mq.matches?'780 180 440 580':'0 0 1440 900');
+ scene.setAttribute('preserveAspectRatio',mq.matches?'xMidYMax meet':'xMidYMax slice');
+};
+mq.addEventListener('change',frame);frame();
+
+const form=document.getElementById('booking');
+const picked=()=>form.querySelector('[name=night]:checked');
 function update(){
- const n=form.querySelector('[name=night]:checked');
- $('when').textContent=n.value;$('cost').textContent='€'+n.dataset.price;$('go').textContent='Request '+n.value;
+ const n=picked();
+ document.getElementById('chosen').textContent=n.value;
+ document.getElementById('total').textContent='€'+n.dataset.price;
+ document.getElementById('send').textContent='Request '+n.value.replace(/^\S+ /,'');
+ document.getElementById('status').textContent='';
 }
-form.addEventListener('change',update);update();
+form.addEventListener('change',e=>{if(e.target.name==='night')update()});
+update();
 form.addEventListener('submit',e=>{
  e.preventDefault();
- const f=new FormData(form),price=form.querySelector('[name=night]:checked').dataset.price;
- const body=`Night: ${f.get('night')} 2027 (€${price})\nPeople: ${f.get('people')}\nName: ${f.get('who')}\nEmail: ${f.get('email')}`;
- location.href='mailto:hello@skarvlight.example?subject='+encodeURIComponent('Booking request, '+f.get('night'))+'&body='+encodeURIComponent(body);
- $('status').textContent='Send the email that just opened to finish. Nothing opened? Write to hello@skarvlight.example.';
+ const d=new FormData(form),n=picked();
+ const body=`Hello,\n\nwe would like to book ${n.value} (€${n.dataset.price}) for ${d.get('guests')} people.\n\n${d.get('name')}\n${d.get('email')}`;
+ location.href=`mailto:stay@example.com?subject=${encodeURIComponent('Skarv Light: '+n.value)}&body=${encodeURIComponent(body)}`;
+ document.getElementById('status').textContent='If no e-mail window opened, write to stay@example.com with your date.';
 });
-// On narrow screens, keep the tower in view below the headline
-const scene=$('scene'),mq=matchMedia('(max-width:900px)');
-const fit=()=>{scene.setAttribute('viewBox',mq.matches?'820 160 420 610':'0 0 1440 900');scene.setAttribute('preserveAspectRatio',mq.matches?'xMidYMax meet':'xMidYMax slice')};
-mq.addEventListener('change',fit);fit();
 </script>
 </body>
 </html>

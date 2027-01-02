@@ -2,355 +2,318 @@
 <html lang="en">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Halden 0.9 pour-over kettle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halden 0.9 pour-over kettle — Halden</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4f2ee;--card:#fff;--ink:#191a18;--soft:#62655f;--line:#dcd8d0;--clay:#a8462c;--stage:#e6e1d8;
---k1:#0f100f;--k2:#4a4c49;--k3:#1c1d1c;
---serif:Newsreader,Georgia,serif;--sans:"Schibsted Grotesk",system-ui,sans-serif}
+:root{--paper:#f5f2ec;--stage:#e7e1d6;--ink:#1d1c1a;--mute:#6a655d;--line:#d8d2c7;--clay:#a4482d;
+ --body:#a4482d;--hi:#cd7455;--lo:#6f2c1a;
+ --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-body[data-finish=steel]{--k1:#7d8284;--k2:#eef0ef;--k3:#999e9f}
-body[data-finish=clay]{--k1:#7c2f1c;--k2:#cd6a4b;--k3:#99402a}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--clay);outline-offset:3px}
-.wrap{max-width:1312px;margin:0 auto;padding:0 24px}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.08}
-h2{font-size:40px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+h1,h2{font-family:var(--serif);font-weight:300;letter-spacing:-.015em;line-height:1.05}
+h2{font-size:38px}
 
 header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;height:76px;gap:56px}
-.logo{font:500 30px var(--serif);letter-spacing:-.02em}
-nav{display:flex;gap:32px;font-size:15px}
-nav a{padding:6px 0;border-bottom:1.5px solid transparent}
-nav a:hover,nav a.on{border-color:var(--ink)}
-.cartbtn{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:500}
-.count{min-width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+header .wrap{display:flex;align-items:center;height:76px;gap:48px}
+.logo{font:400 28px var(--serif);letter-spacing:-.02em}
+nav{display:flex;gap:30px;font-size:15px}
+nav a{padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:currentColor}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:500}
+.badge{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:var(--paper);font-size:12px;display:grid;place-items:center;padding:0 6px}
 
-.crumb{font-size:13px;color:var(--soft);padding:18px 0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:start}
-.stage{background:var(--stage);border-radius:6px;aspect-ratio:816/700;position:relative;overflow:hidden}
-.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.crumbs{font-size:13px;color:var(--mute);padding:18px 0}
+.product{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:start}
+.stage{background:radial-gradient(ellipse at 50% 38%,#f0ece4,var(--stage) 75%);border-radius:4px;aspect-ratio:1/.86;overflow:hidden;position:relative}
+.stage svg{width:100%;height:100%;display:block}
+.finishname{position:absolute;left:20px;bottom:16px;font:italic 300 18px var(--serif);color:var(--mute)}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.thumbs button{background:var(--stage);border-radius:6px;aspect-ratio:16/10;overflow:hidden;border:1.5px solid transparent;position:relative}
+.thumbs button{background:var(--stage);border-radius:4px;border:1px solid transparent;aspect-ratio:16/9;overflow:hidden}
 .thumbs button[aria-pressed=true]{border-color:var(--ink)}
 .thumbs svg{width:100%;height:100%;display:block}
-.thumbs span{position:absolute;left:10px;top:6px;font-size:12px;color:var(--soft)}
 
 .buy{padding-top:8px}
-h1{font-size:62px}
-.sub{color:var(--soft);margin-top:10px;font-size:17px}
-.rating{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px}
-.stars{position:relative;display:inline-block;color:#cbc5ba;letter-spacing:2px;font-size:16px;line-height:1}
+h1{font-size:60px}
+.sub{color:var(--mute);margin-top:8px}
+.rating{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px}
+.stars{position:relative;display:inline-block;color:#cfc8bb;letter-spacing:2px;line-height:1}
 .stars::before{content:"★★★★★"}
-.stars::after{content:"★★★★★";position:absolute;left:0;top:0;width:96%;overflow:hidden;white-space:nowrap;color:var(--ink)}
-.rating a{color:var(--soft);text-decoration:underline;text-underline-offset:3px}
-.price{font:400 36px var(--serif);margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
-fieldset{border:0;margin-top:22px}
-legend{font-size:14px;margin-bottom:12px}
+.stars::after{content:"★★★★★";position:absolute;left:0;top:0;width:96%;overflow:hidden;white-space:nowrap;color:var(--clay)}
+.rating u{text-underline-offset:3px;color:var(--mute)}
+.price{font:400 34px var(--serif);margin:22px 0;padding-top:22px;border-top:1px solid var(--line)}
+fieldset{border:0}
+legend{font-size:14px;margin-bottom:10px}
 legend b{font-weight:600}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:11px 12px;font-size:14px;cursor:pointer;white-space:nowrap;position:relative}
-.sw input{position:absolute;opacity:0}
-.sw i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0002}
-.sw:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--card)}
-.sw:has(:focus-visible){outline:2px solid var(--clay);outline-offset:3px}
-.row{display:flex;gap:10px;margin-top:24px}
+.swatches label{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:11px 12px;cursor:pointer;font-size:14px;white-space:nowrap}
+.swatches input{position:absolute;opacity:0}
+.swatches label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.swatches label:has(input:focus-visible){outline:2px solid var(--clay);outline-offset:3px}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0002}
+.row{display:flex;gap:10px;margin-top:20px}
 .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:4px}
-.qty button{width:40px;height:54px;font-size:20px}
-.qty output{width:26px;text-align:center;font-weight:500}
-.add{flex:1;background:var(--ink);color:#fff;border-radius:4px;font-weight:600;min-height:56px;transition:background .2s}
+.qty button{width:40px;height:100%;font-size:20px}
+.qty output{width:24px;text-align:center}
+.add{flex:1;background:var(--ink);color:var(--paper);border-radius:4px;height:54px;font-weight:600}
 .add:hover{background:var(--clay)}
-.promise{list-style:none;margin-top:22px}
-.promise li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:14px}
-.promise svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.5}
-.promise span{color:var(--soft);display:block}
+.promises{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.promises li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.promises svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4}
+.promises span{color:var(--mute)}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:88px}
-.facts div{padding:36px 28px;border-left:1px solid var(--line)}
-.facts div:first-child{border:0;padding-left:0}
-.facts dt{font:400 44px/1.1 var(--serif)}
-.facts dd{color:var(--soft);font-size:14px;margin-top:6px}
+.facts{margin-top:96px;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.fact{padding:34px 28px;border-left:1px solid var(--line)}
+.fact:first-child{border:0;padding-left:0}
+.fact strong{display:block;font:300 46px/1.1 var(--serif);white-space:nowrap}
+.fact p{color:var(--mute);font-size:14px;margin-top:8px;max-width:24ch}
 
-.quote{display:grid;grid-template-columns:1fr 1fr;margin-top:96px;background:#23241f;color:#f4f2ee;border-radius:6px;overflow:hidden}
-.quote figure{padding:72px 64px;align-self:center}
-.quote blockquote{font:italic 400 34px/1.3 var(--serif)}
-.quote figcaption{margin-top:28px;font-size:14px;color:#b9bbb2}
-.quote>svg{width:100%;height:100%;min-height:380px;display:block}
+.quote{margin:96px auto;text-align:center;max-width:900px}
+.quote blockquote{font:italic 300 40px/1.25 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.quote figcaption{margin-top:22px;font-size:14px;color:var(--mute)}
+.quote .stars{margin-bottom:22px;font-size:18px}
+.quote .stars::after{width:100%}
 
-.with{margin-top:104px}
-.with p{color:var(--soft);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-.item .pic{background:var(--stage);border-radius:6px;aspect-ratio:4/3}
-.item .pic svg{width:100%;height:100%;display:block}
-.item .info{display:flex;justify-content:space-between;gap:12px;margin-top:16px;font-weight:600}
-.item p{font-size:14px;margin-top:2px}
-.item button{margin-top:14px;border:1px solid var(--ink);border-radius:4px;width:100%;padding:12px;font-weight:500;font-size:14px}
-.item button:hover{background:var(--ink);color:#fff}
+.goes{padding-bottom:96px}
+.goes h2{margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pic{background:var(--stage);border-radius:4px;aspect-ratio:4/3}
+.pic svg{width:100%;height:100%;display:block}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.meta h3{font-size:16px;font-weight:600}
+.meta p{font-size:14px;color:var(--mute)}
+.meta button{border:1px solid var(--ink);border-radius:4px;padding:9px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.meta button:hover{background:var(--ink);color:var(--paper)}
 
-footer{border-top:1px solid var(--line);margin-top:104px;padding:40px 0 48px;font-size:14px;color:var(--soft)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer{background:var(--ink);color:#bdb7ad;font-size:14px;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:var(--paper)}
 
-dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;background:var(--paper);color:var(--ink);padding:0}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);max-width:100%;border:0;background:var(--paper);color:var(--ink);padding:28px}
+dialog::backdrop{background:#1d1c1a66}
 dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#0006}
-.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
-.dh h2{font-size:28px}
-#lines{flex:1;overflow:auto;padding:0 24px;list-style:none}
-#lines li{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-#lines small{display:block;color:var(--soft)}
-#lines button{font-size:13px;text-decoration:underline;color:var(--soft)}
-#lines .empty{display:block;color:var(--soft);border:0}
-.df{padding:20px 24px 24px;border-top:1px solid var(--line)}
-.df div{display:flex;justify-content:space-between;font-weight:600;font-size:18px}
-.df .add{width:100%;margin-top:16px}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dhead h2{font-size:30px}
+#lines{list-style:none;flex:1;overflow:auto}
+#lines li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+#lines small{display:block;color:var(--mute)}
+#lines button{font-size:13px;text-decoration:underline;color:var(--mute)}
+.total{display:flex;justify-content:space-between;font-weight:600;padding:16px 0}
+dialog .add{flex:none;width:100%}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px;min-height:20px}
+.sticky{display:none}
 
-@media (max-width:1100px){
-.hero{grid-template-columns:minmax(0,1fr) 380px;gap:32px}
-.sw{flex-direction:column;gap:6px}
+@media(max-width:1000px){
+ .product{grid-template-columns:1fr;gap:28px}
+ .facts{grid-template-columns:1fr 1fr}
+ .fact:nth-child(3){border-left:0;padding-left:0}
+ .fact:nth-child(n+3){border-top:1px solid var(--line)}
 }
-@media (max-width:860px){
-.wrap{padding:0 18px}
-header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}
-.logo{font-size:27px}
-nav{order:3;width:100%;justify-content:space-between;gap:12px;margin-top:8px}
-nav a{padding:10px 0}
-.crumb{padding:12px 0}
-.hero{grid-template-columns:minmax(0,1fr);gap:24px}
-.stage{aspect-ratio:1/1}
-.thumbs{gap:8px}
-.thumbs span{left:7px;top:4px;font-size:11px}
-h1{font-size:46px}
-.sw{flex-direction:row;justify-content:center;gap:7px;padding:11px 4px;font-size:13px}
-.sw i{width:18px;height:18px}
-h2{font-size:32px}
-.facts{grid-template-columns:1fr 1fr;margin-top:48px}
-.facts div{padding:24px 16px}
-.facts div:nth-child(odd){border-left:0;padding-left:0}
-.facts div:nth-child(n+3){border-top:1px solid var(--line)}
-.facts dt{font-size:34px}
-.quote{grid-template-columns:1fr;margin-top:56px}
-.quote figure{padding:40px 26px}
-.quote blockquote{font-size:26px}
-.quote>svg{min-height:0;height:260px}
-.with{margin-top:64px}
-.grid{grid-template-columns:1fr;gap:36px}
-footer{margin-top:64px}
+@media(max-width:640px){
+ .wrap{padding:0 20px}
+ header .wrap{flex-wrap:wrap;height:auto;gap:0;padding-top:14px}
+ nav{order:3;width:100%;justify-content:space-between;padding:10px 0;font-size:14px}
+ .crumbs{padding:12px 0}
+ .stage{aspect-ratio:1/.95;margin:0 -20px;border-radius:0}
+ h1{font-size:46px}
+ h2{font-size:32px}
+ .swatches label{flex-direction:column;gap:6px;padding:10px 4px}
+ .facts{margin-top:56px}
+ .fact{padding:24px 16px}
+ .fact strong{font-size:36px}
+ .quote{margin:64px auto}
+ .quote blockquote{font-size:29px}
+ .cards{grid-template-columns:1fr;gap:32px}
+ .goes{padding-bottom:64px}
+ footer{padding-bottom:120px}
+ .sticky{display:flex;position:fixed;inset:auto 0 0 0;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px;align-items:center;gap:16px;z-index:5;transform:translateY(110%);transition:transform .25s,visibility .25s;visibility:hidden}
+ .sticky.show{transform:none;visibility:visible}
+ .sticky div{font-size:14px;line-height:1.3;white-space:nowrap}
+ .sticky .add{height:48px}
 }
 </style>
 </head>
-<body data-finish="black">
+<body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="450" y2="0">
-<stop offset="0" style="stop-color:var(--k1)"/><stop offset=".24" style="stop-color:var(--k2)"/><stop offset=".5" style="stop-color:var(--k3)"/><stop offset=".86" style="stop-color:var(--k1)"/><stop offset="1" style="stop-color:var(--k3)"/>
-</linearGradient>
-<radialGradient id="shade"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-<!-- kettle: drawn in a 600x500 space, base at y=440 -->
-<g id="kettle">
-  <ellipse cx="310" cy="443" rx="190" ry="20" fill="url(#shade)" style="opacity:var(--sh,1)"/>
-  <!-- handle -->
-  <path d="M385 215C470 190 525 215 522 270C519 335 480 385 416 397" fill="none" stroke="#1d1a17" stroke-width="27" stroke-linecap="round"/>
-  <path d="M400 204C468 188 508 214 510 260" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="5" stroke-linecap="round"/>
-  <!-- gooseneck -->
-  <path d="M206 366C150 366 148 330 142 282C134 222 112 186 62 196L58 186C118 160 160 196 170 270C176 322 184 334 214 336Z" style="fill:var(--k3)"/>
-  <path d="M70 190C122 176 148 208 155 275C160 325 170 345 206 350" fill="none" style="stroke:var(--k2)" stroke-width="5" stroke-linecap="round"/>
-  <!-- body -->
-  <path d="M222 200H398L432 424Q434 440 416 440H204Q186 440 188 424Z" fill="url(#metal)"/>
-  <path d="M190 417H430" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
-  <!-- lid -->
-  <path d="M222 201C232 166 388 166 398 201Z" fill="url(#metal)"/>
-  <rect x="216" y="197" width="188" height="9" rx="4" style="fill:var(--k1)"/>
-  <rect x="300" y="160" width="20" height="18" style="fill:#1d1a17"/>
-  <rect x="284" y="145" width="52" height="20" rx="9" fill="#1d1a17"/>
-  <text x="310" y="392" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="20" fill="#fff" fill-opacity=".75" letter-spacing="1">Halden</text>
-</g>
-</defs>
-</svg>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="#">Halden</a>
-    <nav aria-label="Shop"><a class="on" href="#">Kettles</a><a href="#with">Grinders</a><a href="#with">Filters</a><a href="#">Journal</a></nav>
-    <button class="cartbtn" id="opencart">Cart <span class="count" id="count">0</span></button>
-  </div>
-</header>
+<header><div class="wrap">
+ <a class="logo" href="#">Halden</a>
+ <nav aria-label="Shop"><a href="#" aria-current="page">Kettles</a><a href="#goes">Grinders</a><a href="#goes">Filters</a><a href="#journal">Journal</a></nav>
+ <button class="cartbtn" id="cartbtn">Cart <span class="badge" id="count">0</span></button>
+</div></header>
 
 <main class="wrap">
-  <div class="crumb">Kettles / Halden 0.9</div>
-  <section class="hero">
-    <div>
-      <div class="stage"><svg id="main" viewBox="0 0 600 515" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Halden 0.9 kettle in black"></svg></div>
-      <div class="thumbs" id="thumbs">
-        <button data-view="studio" aria-pressed="true"><svg viewBox="30 110 530 350"><use href="#kettle"/></svg><span>Side</span></button>
-        <button data-view="pour" aria-pressed="false"><svg></svg><span>Pouring</span></button>
-        <button data-view="size" aria-pressed="false"><svg></svg><span>Size</span></button>
-      </div>
+ <div class="crumbs">Kettles / Halden 0.9</div>
+ <section class="product">
+  <div>
+   <div class="stage">
+    <svg id="main" viewBox="0 0 700 600" role="img" aria-label="Halden 0.9 gooseneck kettle in clay red"><use href="#scene"/></svg>
+    <span class="finishname" id="finishname">Clay red</span>
+   </div>
+   <div class="thumbs" aria-label="Views">
+    <button aria-pressed="true" aria-label="Whole kettle" data-vb="0 0 700 600"><svg viewBox="0 60 700 500"><use href="#scene"/></svg></button>
+    <button aria-pressed="false" aria-label="Spout close-up" data-vb="70 160 280 240"><svg viewBox="80 185 240 135"><use href="#scene"/></svg></button>
+    <button aria-pressed="false" aria-label="Lid and handle close-up" data-vb="315 125 300 258"><svg viewBox="310 140 300 169"><use href="#scene"/></svg></button>
+   </div>
+  </div>
+
+  <div class="buy">
+   <h1>Halden 0.9</h1>
+   <p class="sub">A gooseneck pour-over kettle for a slow, even pour.</p>
+   <a class="rating" href="#review"><span class="stars" aria-hidden="true"></span><b>4.8</b><u>312 reviews</u></a>
+   <div class="price">$129</div>
+   <fieldset>
+    <legend>Finish: <b id="legendname">Clay red</b></legend>
+    <div class="swatches">
+     <label><input type="radio" name="finish" value="Black"><span class="dot" style="background:#262524"></span>Black</label>
+     <label><input type="radio" name="finish" value="Steel"><span class="dot" style="background:linear-gradient(135deg,#e8e8e5,#8e9092)"></span>Steel</label>
+     <label><input type="radio" name="finish" value="Clay red" checked><span class="dot" style="background:#a4482d"></span>Clay red</label>
     </div>
+   </fieldset>
+   <div class="row">
+    <div class="qty"><button id="minus" aria-label="One fewer">−</button><output id="qty" aria-label="Quantity">1</output><button id="plus" aria-label="One more">+</button></div>
+    <button class="add" id="addmain">Add to cart — $129</button>
+   </div>
+   <ul class="promises">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v11H2zM13 10h5l4 4v3h-9"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div>Delivery in 2 to 4 days<br><span>Sent in a plastic-free box</span></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"/></svg><div>60 days to return<br><span>Brew with it first. Send it back if it isn't for you.</span></div></li>
+   </ul>
+  </div>
+ </section>
 
-    <div class="buy">
-      <h1>Halden 0.9</h1>
-      <p class="sub">A pour-over kettle with a slow, steady gooseneck spout.</p>
-      <div class="rating"><span class="stars" aria-hidden="true"></span><b>4.8</b><a href="#reviews">312 reviews</a></div>
-      <div class="price">$129</div>
-      <fieldset>
-        <legend>Finish: <b id="fname">Black</b></legend>
-        <div class="swatches">
-          <label class="sw"><input type="radio" name="f" value="black" data-name="Black" checked><i style="background:#1c1d1c"></i>Black</label>
-          <label class="sw"><input type="radio" name="f" value="steel" data-name="Steel"><i style="background:linear-gradient(135deg,#f1f3f2,#858b8d)"></i>Steel</label>
-          <label class="sw"><input type="radio" name="f" value="clay" data-name="Clay red"><i style="background:#a8462c"></i>Clay red</label>
-        </div>
-      </fieldset>
-      <div class="row">
-        <div class="qty"><button id="minus" aria-label="Fewer">−</button><output id="q">1</output><button id="plus" aria-label="More">+</button></div>
-        <button class="add" id="add">Add to cart · $129</button>
-      </div>
-      <ul class="promise">
-        <li><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div>Delivery in 2 to 4 days<span>Sent in a plastic-free box.</span></div></li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4"/></svg><div>60 days to return<span>Brew with it first. Send it back if it isn't for you.</span></div></li>
-      </ul>
-    </div>
-  </section>
+ <section class="facts" aria-label="Facts">
+  <div class="fact"><strong>0.9 L</strong><p>0.9 litres, enough for two large cups and the rinse.</p></div>
+  <div class="fact"><strong>1.1 kg</strong><p>Weighs 1.1 kg, with a balanced handle that sits low in the hand.</p></div>
+  <div class="fact"><strong>Gooseneck</strong><p>A narrow spout that lets you pour a thin, steady stream.</p></div>
+  <div class="fact"><strong>20 min</strong><p>Keeps the temperature for 20 minutes, so a second cup needs no reheat.</p></div>
+ </section>
 
-  <dl class="facts">
-    <div><dt>0.9 l</dt><dd>0.9 litres, enough for three cups</dd></div>
-    <div><dt>1.1 kg</dt><dd>Weight, steady in the hand</dd></div>
-    <div><dt>Gooseneck</dt><dd>Spout for a thin, controlled pour</dd></div>
-    <div><dt>20 min</dt><dd>Keeps the temperature for 20 minutes</dd></div>
-  </dl>
+ <figure class="quote" id="review">
+  <span class="stars" aria-label="5 out of 5"></span>
+  <blockquote>“I stopped drowning my coffee. The water goes exactly where I point it, and it's still hot when I come back for the second cup.”</blockquote>
+  <figcaption>Maren L., Bergen · bought the clay red</figcaption>
+ </figure>
 
-  <section class="quote" id="reviews">
-    <figure>
-      <blockquote>“I stopped rushing the first pour. The water goes exactly where I point it, and the second cup is still hot.”</blockquote>
-      <figcaption><span style="letter-spacing:2px">★★★★★</span><br>Ingrid M., Bergen · bought in clay red</figcaption>
-    </figure>
-    <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="600" height="440" fill="#c9bca8"/>
-      <rect x="360" width="170" height="250" fill="#e9e2d3"/><path d="M445 0V250M360 125H530" stroke="#c9bca8" stroke-width="8"/>
-      <rect y="340" width="600" height="100" fill="#7a5c43"/><rect y="340" width="600" height="8" fill="#94714f"/>
-      <ellipse cx="300" cy="350" rx="90" ry="10" fill="#0003"/>
-      <path d="M245 235H355L325 285H275Z" fill="#f4f2ee"/><rect x="258" y="284" width="84" height="8" rx="3" fill="#ddd8ce"/>
-      <path d="M262 292H338L348 345Q348 352 340 352H260Q252 352 252 345Z" fill="#fff" fill-opacity=".45" stroke="#f4f2ee" stroke-width="3"/>
-      <path d="M255 322H345L348 345Q348 352 340 352H260Q252 352 252 345Z" fill="#4a2b1b"/>
-      <path d="M300 205c-14-18 14-28 0-48M322 215c-10-14 10-22 0-38" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
-      <g transform="translate(428 290)"><path d="M0 0h70v48q0 14-14 14H14Q0 62 0 48z" fill="#a8462c"/><path d="M70 12c26 0 26 30 0 30" fill="none" stroke="#a8462c" stroke-width="9"/></g>
-    </svg>
-  </section>
-
-  <section class="with" id="with">
-    <h2>Goes with it</h2>
-    <p>Three things for a better cup.</p>
-    <div class="grid">
-      <article class="item">
-        <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <ellipse cx="200" cy="262" rx="90" ry="10" fill="url(#shade)"/>
-          <path d="M160 52h80l-8 46h-64z" fill="#5a5e5c" fill-opacity=".55"/><rect x="154" y="42" width="92" height="12" rx="4" fill="#222"/>
-          <rect x="150" y="96" width="100" height="164" rx="12" fill="#2b2c2a"/><rect x="166" y="96" width="14" height="164" fill="#fff" fill-opacity=".07"/>
-          <rect x="172" y="178" width="56" height="62" rx="4" fill="#111"/><rect x="180" y="204" width="40" height="36" rx="3" fill="#8b8f8d"/>
-          <circle cx="200" cy="136" r="19" fill="#c9ccca"/><path d="M200 136v-15" stroke="#222" stroke-width="3"/>
-        </svg></div>
-        <div class="info"><span>Burr grinder</span><span>$89</span></div>
-        <p>40 grind settings, quiet steel burrs.</p>
-        <button data-add="Burr grinder" data-price="89">Add to cart</button>
-      </article>
-      <article class="item">
-        <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <ellipse cx="200" cy="228" rx="140" ry="14" fill="url(#shade)"/>
-          <path d="M98 120h204l30 70H68z" fill="#3a3b38"/><path d="M68 190h264v26q0 8-8 8H76q-8 0-8-8z" fill="#1f201e"/>
-          <ellipse cx="200" cy="145" rx="72" ry="21" fill="#b9bdbb"/><ellipse cx="200" cy="142" rx="72" ry="20" fill="#d9dcda"/>
-          <rect x="163" y="196" width="74" height="22" rx="3" fill="#0d0e0d"/><text x="200" y="212" text-anchor="middle" font-size="15" font-family="monospace" fill="#f2b56b">18.0 g</text>
-        </svg></div>
-        <div class="info"><span>Brew scale</span><span>$49</span></div>
-        <p>Weighs to 0.1 g, with a built-in timer.</p>
-        <button data-add="Brew scale" data-price="49">Add to cart</button>
-      </article>
-      <article class="item">
-        <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
-          <ellipse cx="200" cy="252" rx="120" ry="12" fill="url(#shade)"/>
-          <path d="M120 100h120v148H120z" fill="#b89a72"/><path d="M240 100l26-16v148l-26 16z" fill="#96794f"/><path d="M120 100l26-16h120l-26 16z" fill="#cdb28a"/>
-          <text x="180" y="170" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="24" fill="#2b2118">Halden</text><text x="180" y="194" text-anchor="middle" font-size="12" fill="#2b2118">100 paper filters</text>
-          <path d="M235 176h100l-36 74h-28z" fill="#faf7f0"/><path d="M247 184l28 62M260 180l20 66" stroke="#ddd5c4" fill="none" stroke-width="2"/>
-        </svg></div>
-        <div class="info"><span>Paper filters, 100</span><span>$12</span></div>
-        <p>Unbleached and compostable.</p>
-        <button data-add="Paper filters, 100" data-price="12">Add to cart</button>
-      </article>
-    </div>
-  </section>
+ <section class="goes" id="goes">
+  <h2>Goes with it</h2>
+  <div class="cards">
+   <article>
+    <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
+     <ellipse cx="200" cy="260" rx="90" ry="10" fill="#0000001c"/>
+     <rect x="150" y="120" width="100" height="138" rx="10" fill="#2b2a28"/><rect x="162" y="128" width="12" height="122" rx="6" fill="#fff" opacity=".1"/>
+     <path d="M158 62h84l-8 58h-68z" fill="#8a8278" opacity=".55"/><rect x="154" y="52" width="92" height="14" rx="5" fill="#2b2a28"/>
+     <rect x="172" y="184" width="56" height="60" rx="5" fill="#c9c2b5"/><circle cx="200" cy="154" r="16" fill="#b7bab9"/><path d="M200 154v-12" stroke="#2b2a28" stroke-width="3"/></svg></div>
+    <div class="meta"><div><h3>Burr grinder</h3><p>$89</p></div><button data-name="Burr grinder" data-price="89">Add</button></div>
+   </article>
+   <article>
+    <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
+     <ellipse cx="200" cy="226" rx="140" ry="12" fill="#0000001c"/>
+     <path d="M82 150h236l22 42H60z" fill="#3a3936"/><rect x="60" y="192" width="280" height="32" rx="6" fill="#242321"/>
+     <ellipse cx="200" cy="167" rx="82" ry="13" fill="#52504c"/>
+     <rect x="163" y="199" width="74" height="19" rx="3" fill="#c5cfb4"/><text x="200" y="213" text-anchor="middle" font-family="monospace" font-size="14" fill="#1d1c1a">18.0 g</text></svg></div>
+    <div class="meta"><div><h3>Brew scale with timer</h3><p>$49</p></div><button data-name="Brew scale" data-price="49">Add</button></div>
+   </article>
+   <article>
+    <div class="pic"><svg viewBox="0 0 400 300" aria-hidden="true">
+     <ellipse cx="200" cy="250" rx="110" ry="10" fill="#0000001c"/>
+     <path d="M112 80h150l-48 166h-54z" fill="#d6bd92"/><path d="M130 72h150l-52 174h-52z" fill="#e4d0a8"/><path d="M146 66h146l-56 180h-42z" fill="#efe0bd"/>
+     <path d="M150 74l46 166M288 74l-54 166" stroke="#bda273" stroke-width="2" stroke-dasharray="3 6" fill="none"/></svg></div>
+    <div class="meta"><div><h3>Paper filters, 100</h3><p>$12</p></div><button data-name="Paper filters, 100" data-price="12">Add</button></div>
+   </article>
+  </div>
+ </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Halden</span><span>Delivery in 2 to 4 days · 60 days to return</span></div></footer>
+<footer id="journal"><div class="wrap">
+ <a class="logo" href="#">Halden</a>
+ <div>Delivery in 2 to 4 days · 60 days to return</div>
+ <a href="mailto:hello@example.com">hello@example.com</a>
+</div></footer>
 
-<dialog id="cart" aria-label="Cart">
-  <div class="dh"><h2>Your cart</h2><button id="close">Close</button></div>
-  <ul id="lines"></ul>
-  <div class="df"><div><span>Subtotal</span><span id="total">$0</span></div><button class="add">Check out</button></div>
+<div class="sticky" id="sticky"><div><b>Halden 0.9</b><br><span id="stickyfinish">Clay red</span> · $129</div><button class="add" id="addsticky">Add to cart</button></div>
+
+<dialog id="cart" aria-labelledby="carttitle">
+ <div class="dhead"><h2 id="carttitle">Your cart</h2><button id="close">Close</button></div>
+ <ul id="lines"></ul>
+ <div class="total"><span>Total</span><span id="total">$0</span></div>
+ <button class="add" id="checkout">Check out</button>
+ <p class="note" id="note" role="status"></p>
 </dialog>
 
-<script>
-const $ = s => document.querySelector(s);
-const use = '<use href="#kettle"/>';
-const views = {
-  studio: {box:'0 0 600 515', html:
-    '<rect x="-100" y="440" width="800" height="200" fill="#000" fill-opacity=".07"/>' + use},
-  pour: {box:'0 0 600 515', html:
-    '<rect x="-100" y="465" width="800" height="100" fill="#000" fill-opacity=".07"/>'
-    + '<g transform="translate(150 -5) scale(.82) rotate(-17 310 300)" style="--sh:0">' + use + '</g>'
-    + '<path d="M180 207C150 225 140 270 140 345" fill="none" stroke="#7fa3ad" stroke-width="4" stroke-linecap="round"/>'
-    + '<path d="M80 340H200L170 392H110Z" fill="#fbfaf7"/><rect x="92" y="390" width="96" height="8" rx="3" fill="#cfc9bd"/>'
-    + '<path d="M95 398H185L194 458Q194 466 186 466H94Q86 466 86 458Z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="3"/>'
-    + '<path d="M89 436H191L194 458Q194 466 186 466H94Q86 466 86 458Z" fill="#53301d"/>'},
-  size: {box:'0 0 600 515', html:
-    use + '<g stroke="#62655f" stroke-width="1.5" fill="none"><path d="M58 478H522M58 470v16M522 470v16M555 145V440M547 145h16M547 440h16"/></g>'
-    + '<g font-size="15" fill="#191a18" text-anchor="middle"><text x="290" y="502">29 cm</text><text transform="translate(578 292) rotate(-90)">19 cm</text><text x="310" y="100">0.9 l · 1.1 kg</text></g>'}
-};
-function show(v){
-  $('#main').setAttribute('viewBox', views[v].box);
-  $('#main').innerHTML = views[v].html;
-  document.querySelectorAll('#thumbs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
-}
-document.querySelectorAll('#thumbs button').forEach(b => {
-  const v = b.dataset.view, s = b.querySelector('svg');
-  if (v !== 'studio') { s.setAttribute('viewBox', v === 'pour' ? '0 80 600 420' : '0 70 600 445'); s.innerHTML = views[v].html; }
-  b.onclick = () => show(v);
-});
-show('studio');
+<!-- kettle drawing, shared by the main view and thumbnails -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="metal" x1="0" x2="1">
+   <stop offset="0" style="stop-color:var(--lo)"/><stop offset=".24" style="stop-color:var(--hi)"/><stop offset=".52" style="stop-color:var(--body)"/><stop offset="1" style="stop-color:var(--lo)"/>
+  </linearGradient>
+  <g id="scene">
+   <ellipse cx="370" cy="505" rx="205" ry="18" fill="#000" opacity=".13"/>
+   <!-- handle -->
+   <path d="M455 252C520 214 585 226 585 285C585 360 545 420 478 446" fill="none" stroke="#232220" stroke-width="30" stroke-linecap="round"/>
+   <path d="M470 240C525 222 572 236 575 280" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+   <!-- spout -->
+   <path d="M265 436C190 438 190 370 188 315C186 250 162 212 104 220" fill="none" style="stroke:var(--lo)" stroke-width="23" stroke-linecap="round"/>
+   <path d="M265 433C193 433 193 368 191 315C189 249 163 209 104 217" fill="none" style="stroke:var(--body)" stroke-width="15" stroke-linecap="round"/>
+   <path d="M187 370C186 300 190 225 120 214" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+   <!-- body -->
+   <path d="M280 222H460C474 300 496 390 500 466Q500 488 478 488H262Q240 488 240 466C244 390 266 300 280 222Z" fill="url(#metal)"/>
+   <path d="M293 245C282 315 268 390 265 460" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+   <rect x="238" y="480" width="264" height="22" rx="8" fill="#232220"/>
+   <!-- lid -->
+   <path d="M280 224Q286 188 370 186Q454 188 460 224Z" fill="url(#metal)"/>
+   <rect x="274" y="217" width="192" height="11" rx="5" style="fill:var(--lo)"/>
+   <rect x="357" y="166" width="26" height="22" fill="#33312e"/><rect x="339" y="148" width="62" height="24" rx="12" fill="#232220"/>
+   <text x="370" y="445" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="22" letter-spacing="1" fill="#fff" fill-opacity=".75">Halden</text>
+  </g>
+ </defs>
+</svg>
 
-let qty = 1, finish = 'Black';
-const cart = new Map();
-function buyLabel(){ $('#q').textContent = qty; $('#add').textContent = 'Add to cart · $' + 129 * qty; }
-$('#minus').onclick = () => { qty = Math.max(1, qty - 1); buyLabel(); };
-$('#plus').onclick = () => { qty = Math.min(9, qty + 1); buyLabel(); };
-document.querySelectorAll('input[name=f]').forEach(i => i.onchange = () => {
-  document.body.dataset.finish = i.value;
-  finish = i.dataset.name;
-  $('#fname').textContent = finish;
-  $('#main').setAttribute('aria-label', 'Halden 0.9 kettle in ' + finish.toLowerCase());
+<script>
+const $=id=>document.getElementById(id);
+const finishes={"Black":["#2c2b29","#5b5955","#0f0f0e"],"Steel":["#b4b6b5","#f1f1ee","#6f7274"],"Clay red":["#a4482d","#cd7455","#6f2c1a"]};
+let finish="Clay red",qty=1,cart=[];
+
+document.querySelectorAll('input[name=finish]').forEach(r=>r.onchange=()=>{
+ finish=r.value;
+ ["--body","--hi","--lo"].forEach((v,i)=>document.documentElement.style.setProperty(v,finishes[finish][i]));
+ ["finishname","legendname","stickyfinish"].forEach(i=>$(i).textContent=finish);
+ $("main").setAttribute("aria-label","Halden 0.9 gooseneck kettle in "+finish.toLowerCase());
 });
+const thumbs=document.querySelectorAll('.thumbs button');
+thumbs.forEach(b=>b.onclick=()=>{
+ thumbs.forEach(t=>t.setAttribute("aria-pressed",t===b));
+ $("main").setAttribute("viewBox",b.dataset.vb);
+});
+function setQty(n){qty=Math.min(9,Math.max(1,n));$("qty").textContent=qty;$("addmain").textContent="Add to cart — $"+129*qty}
+$("minus").onclick=()=>setQty(qty-1);
+$("plus").onclick=()=>setQty(qty+1);
+
 function render(){
-  let n = 0, sum = 0;
-  $('#lines').innerHTML = [...cart].map(([name, l]) => {
-    n += l.n; sum += l.n * l.price;
-    return `<li><div>${name}<small>Quantity ${l.n}</small><button data-rm="${name}">Remove</button></div><b>$${l.n * l.price}</b></li>`;
-  }).join('') || '<li class="empty">Your cart is empty.</li>';
-  $('#count').textContent = n;
-  $('#total').textContent = '$' + sum;
+ $("lines").innerHTML=cart.length?cart.map((l,i)=>`<li><div>${l.name}<small>${l.detail}Qty ${l.qty}</small></div><div style="text-align:right">$${l.price*l.qty}<br><button data-i="${i}">Remove</button></div></li>`).join(""):"<li>Your cart is empty.</li>";
+ $("count").textContent=cart.reduce((s,l)=>s+l.qty,0);
+ $("total").textContent="$"+cart.reduce((s,l)=>s+l.price*l.qty,0);
+ $("checkout").disabled=!cart.length;
 }
-function add(name, price, n){
-  const l = cart.get(name) || {price, n:0};
-  l.n += n; cart.set(name, l); render(); $('#cart').showModal();
+function add(name,price,n,detail=""){
+ const line=cart.find(l=>l.name===name&&l.detail===detail);
+ line?line.qty+=n:cart.push({name,price,qty:n,detail});
+ $("note").textContent="";render();$("cart").showModal();
 }
-$('#add').onclick = () => add('Halden 0.9, ' + finish.toLowerCase(), 129, qty);
-document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => add(b.dataset.add, +b.dataset.price, 1));
-$('#lines').onclick = e => { if (e.target.dataset.rm) { cart.delete(e.target.dataset.rm); render(); } };
-$('#opencart').onclick = () => $('#cart').showModal();
-$('#close').onclick = () => $('#cart').close();
-$('#cart').onclick = e => { if (e.target === $('#cart')) $('#cart').close(); };
-render();</script>
+$("addmain").onclick=()=>add("Halden 0.9",129,qty,finish+" · ");
+$("addsticky").onclick=()=>add("Halden 0.9",129,1,finish+" · ");
+document.querySelectorAll('[data-price]').forEach(b=>b.onclick=()=>add(b.dataset.name,+b.dataset.price,1));
+$("lines").onclick=e=>{if(e.target.dataset.i){cart.splice(+e.target.dataset.i,1);render()}};
+$("cartbtn").onclick=()=>$("cart").showModal();
+$("close").onclick=()=>$("cart").close();
+$("cart").onclick=e=>{if(e.target===$("cart"))$("cart").close()};
+$("checkout").onclick=()=>$("note").textContent="This is a demo shop, so no order is placed.";
+new IntersectionObserver(([e])=>$("sticky").classList.toggle("show",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($("addmain"));
+render();
+</script>
 </body>
 </html>

@@ -4,182 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murmur, last night</title>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..600&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#0F1017;--block:#1A1B25;--inset:#262835;--ink:#fff;--ink-2:#BBBCC8;--ink-3:#9799A8;--quiet:#6C6F82;
---dawn:#FFB495;--rem:#FFD9C4;--light:#EC9576;--deep:#A8617A;--on-dawn:#20110C}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:grid;place-items:center;background:#E4E4E2;font:400 16px/1.4 Figtree,system-ui,sans-serif}
-.screen{width:402px;height:874px;position:relative;overflow:hidden;background:var(--ground);color:var(--ink);color-scheme:dark}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
-svg{display:block;flex:none}
-.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0 38px;font-weight:600;font-size:17px}
-.view{position:absolute;inset:54px 0 0;padding:0 20px}
-h1{font-size:15px;font-weight:500;color:var(--ink-2);padding-top:10px;display:flex;justify-content:space-between}
-h1 span:last-child{font-weight:400;color:var(--ink-3)}
-
-.figure{display:flex;align-items:baseline;gap:6px;font-size:68px;font-weight:450;letter-spacing:-.03em;line-height:1;margin-top:12px;white-space:nowrap}
-.figure small{font-size:24px;font-weight:400;letter-spacing:0;color:var(--ink-3);margin-right:10px}
-.figure em{font-style:normal;font-size:16px;letter-spacing:0;color:var(--ink-2);margin-left:auto}
-
-.night{margin-top:14px}
-.lane{height:49px}
-.lane p{display:flex;gap:8px;font-size:13px;line-height:18px;color:var(--ink-3)}
-.lane p b{font-weight:500;color:var(--ink)}
-.track{position:relative;height:24px;margin-top:3px}
-.track::before{content:"";position:absolute;inset:11px 0 auto;height:2px;border-radius:2px;background:var(--inset)}
-.track i{position:absolute;top:0;height:24px;border-radius:7px;background:var(--c)}
-.axis{position:relative;height:40px;border-top:1px solid #ffffff17;font-size:13px;color:var(--ink-3)}
-.axis>span{position:absolute;top:9px}
-.axis .end{right:0}
-.hr{left:74.1%;transform:translateX(-85%);display:flex;gap:6px;align-items:center;color:var(--ink);font-weight:500;white-space:nowrap}
-.hr::before{content:"";position:absolute;left:85%;top:-10px;width:1px;height:9px;background:var(--ink)}
-.hr svg{width:14px;height:14px;fill:var(--dawn)}
-.hr small{font-size:13px;font-weight:400;color:var(--ink-3)}
-
-.week{margin-top:6px;background:var(--block);border-radius:24px;padding:14px 16px 4px;box-shadow:inset 0 0 0 1px #ffffff12}
-h2{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:500}
-h2 span{font-size:13px;font-weight:400;color:var(--ink-3)}
-.bars{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px;text-align:center;font-size:12px;color:var(--ink-3)}
-.bars .col{height:100px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:var(--ink-2)}
-.bars .col i{display:block;height:var(--h);border-radius:10px;background:var(--quiet)}
-.bars .day{display:block;margin-top:4px;line-height:18px}
-.bars .cup{height:16px;display:grid;place-items:center;color:var(--ink)}
-.cup svg{width:15px;height:15px}
-.bars .now .col{color:var(--ink);font-weight:600}
-.bars .now .col i{background:var(--dawn)}
-.bars .now .day{color:var(--ink);font-weight:600}
-.tip{display:flex;gap:12px;align-items:center;border-top:1px solid #ffffff17;margin-top:6px;padding:10px 0 7px}
-.disc{width:40px;height:40px;border-radius:50%;background:var(--inset);display:grid;place-items:center;flex:none}
-.tip b{display:block;font-weight:500}
-.tip p{font-size:13px;color:var(--ink-2)}
-
-.alarm{position:absolute;left:20px;right:20px;bottom:100px;height:64px;border-radius:99px;background:var(--inset);display:flex;justify-content:space-between;align-items:center;padding:6px}
-.time{height:52px;padding:0 18px;border-radius:99px;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:450;letter-spacing:-.02em}
-.time small{font-size:13px;letter-spacing:0;color:var(--ink-2)}
-.commit{height:52px;min-width:150px;padding:0 22px;border-radius:99px;background:var(--dawn);color:var(--on-dawn);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
-.commit[aria-pressed=true]{background:var(--ground);color:var(--ink)}
-nav{position:absolute;left:20px;right:20px;bottom:24px;height:66px;padding:5px;border-radius:99px;background:#242633;box-shadow:inset 0 0 0 1px #ffffff17;display:grid;grid-template-columns:repeat(3,1fr)}
-nav button{border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:500;color:var(--ink-2)}
-nav button[aria-current]{background:#fff;color:#14151D}
-.home{position:absolute;bottom:8px;left:134px;width:134px;height:5px;border-radius:3px;background:#fff}
-
-.rows{list-style:none;margin-top:16px;background:var(--block);border-radius:24px;padding:4px 16px}
-.rows li{display:flex;justify-content:space-between;align-items:center;min-height:60px;border-top:1px solid #ffffff12}
-.rows li:first-child{border:0}
-.rows span{color:var(--ink-2)}
-.big{font-size:24px;font-weight:500;padding-top:10px}
-dialog{position:absolute;inset:auto 8px 8px;width:auto;margin:0;border:0;border-radius:32px;background:#232531;color:var(--ink);padding:12px 20px 20px;z-index:3}
-.scrim{position:absolute;inset:0;background:#0009;z-index:2}
-.grab{width:36px;height:5px;border-radius:3px;background:var(--quiet);margin:0 auto 14px}
-.head{display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:17px}
-.head button{min-height:44px;color:var(--ink-2);font-weight:400;font-size:16px;min-width:56px;text-align:left}
-.step{display:flex;justify-content:space-between;align-items:center;margin:18px 0 22px}
-.step button{width:56px;height:56px;border-radius:50%;background:var(--inset);font-size:28px}
-.step output{font-size:68px;font-weight:450;letter-spacing:-.03em}
-dialog .commit{width:100%;height:56px}
+:root{
+  --ground:#0E1019; --block:#191C29; --inset:#262A3B; --ink:#fff; --ink-2:#BABDCE; --ink-3:#969AAF;
+  --dawn:#FFB48A; --on-dawn:#1C1109;
+  --rem:#D9D6FF; --light:#8F90E8; --deep:#5558B8;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#E6E6E3;font:15px/1.4 Figtree,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.screen{position:relative;width:402px;height:874px;overflow:hidden;background:var(--ground);color:var(--ink);color-scheme:dark}
+.status{height:50px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-weight:600;font-size:16px}
+.view{padding:0 20px}
 [hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 0;color:var(--ink-2)}
+h1,h2,p{margin:0}
+h1{font-size:15px;font-weight:500;color:var(--ink)}
+.hero{padding:12px 4px 14px}
+.figure{font-size:60px;font-weight:350;letter-spacing:-.03em;line-height:1.05}
+.figure small{font-size:24px;font-weight:400;color:var(--ink-3);letter-spacing:0;margin:0 10px 0 3px}
+.hero p{color:var(--ink-2);margin-top:2px}
+.block{background:var(--block);border-radius:24px;padding:16px;margin-bottom:12px}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--ink-3);font-size:12px}
+.chart .seg{transition:opacity .16s;cursor:pointer}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px -8px -8px}
+.stages button{background:var(--inset);border-radius:16px;padding:8px 10px;text-align:left;min-height:56px}
+.stages button[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #fff}
+.stages span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-2)}
+.stages i{width:8px;height:8px;border-radius:3px;background:var(--c)}
+.stages b{display:block;font-weight:500;font-size:16px;white-space:nowrap}
+.title{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2{font-size:17px;font-weight:500}
+.meta{font-size:13px;color:var(--ink-2)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px;text-align:center}
+.day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-3)}
+.day .v{color:var(--ink-2)}
+.track{height:80px;width:28px;display:flex;align-items:flex-end}
+.track i{width:100%;border-radius:10px;background:#494E68}
+.day.coffee .track i{background:transparent;border:1.5px solid var(--dawn)}
+.day.now{color:var(--ink);font-weight:600}
+.day.now .v{color:var(--ink)}
+.day.now .track i{background:#fff}
+.tip{display:flex;align-items:center;gap:14px}
+.tip .cup{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--dawn);display:grid;place-items:center;color:var(--dawn)}
+.tip div{flex:1}
+.tip h2{line-height:1.25}
+.tip .meta{display:block;margin-top:2px}
+.remind{flex:none;height:44px;padding:0 16px;border-radius:99px;background:var(--inset);font-weight:500;font-size:14px}
+.remind[aria-pressed=true]{background:#fff;color:#12131A}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:absolute;left:16px;right:16px;bottom:24px;display:flex;gap:8px}
+nav{flex:1;display:flex;height:66px;padding:5px;border-radius:99px;background:#222637}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:99px;font-size:12px;color:var(--ink-2)}
+nav button[aria-current]{background:#fff;color:#12131A;font-weight:600}
+.alarm{height:66px;padding:0 20px 0 18px;border-radius:99px;background:var(--dawn);color:var(--on-dawn);display:flex;align-items:center;gap:10px;text-align:left}
+.alarm span{font-size:12px;line-height:1.2;display:block}
+.alarm b{font-size:22px;font-weight:500;line-height:1.1;display:block}
+.alarm.off{background:#222637;color:var(--ink-2)}
+dialog{position:fixed;margin:0;border:0;color:#fff;background:#222637;border-radius:32px;padding:20px;width:386px;left:calc(50% - 193px);top:calc(50% + 437px - 8px);translate:0 -100%;color-scheme:dark}
+dialog::backdrop{background:rgb(5 6 10/.6)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.text{min-height:44px;color:var(--ink-2)}
+.stepper{display:flex;justify-content:space-between;align-items:center;margin:20px 0}
+.stepper button{width:56px;height:56px;border-radius:50%;background:#32374D;font-size:26px}
+.stepper output{font-size:60px;font-weight:350;letter-spacing:-.03em}
+.commit{width:100%;height:56px;border-radius:99px;background:var(--dawn);color:var(--on-dawn);font-weight:600;font-size:16px}
+.page-title{font-size:32px;font-weight:450;padding:14px 4px 18px;letter-spacing:-.02em}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #ffffff17}
+.row:first-child{border:0;padding-top:0}.row:last-child{padding-bottom:0}
+.row span:last-child{color:var(--ink-2);text-align:right}
 </style>
 </head>
 <body>
 <main class="screen">
-  <div class="status" aria-hidden="true">
-    <span>06:52</span>
-    <svg width="68" height="13" viewBox="0 0 68 13" fill="#fff"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M32 13l-3-3.5a4.500 4.500 0 016 0zM26 6.500a9 9 0 0112 0l-1.800 2a6.500 6.500 0 00-8.400 0zM23 3a13.500 13.500 0 0118 0l-1.700 2a11 11 0 00-14.600 0z"/><rect x="43" y=".5" width="22" height="12" rx="3.500" fill="none" stroke="#fff" opacity=".45"/><rect x="45" y="2.500" width="14" height="8" rx="2"/><path d="M66.500 4.500v4c2-.5 2-3.500 0-4z"/></svg>
+  <div class="status" aria-hidden="true"><span>07:02</span>
+    <svg width="68" height="13" viewBox="0 0 68 13" fill="#fff"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M32 13l-8-8c4-4.500 12-4.500 16 0z"/><rect x="44" y="1" width="21" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="46" y="3" width="14" height="7" rx="1.500"/><path d="M66.500 5v3c2-.500 2-2.500 0-3z"/></svg>
   </div>
 
-  <section class="view" id="sleep">
-    <h1><span>Friday, 25 December</span><span>In bed 23:18 – 06:46</span></h1>
-    <p class="figure" aria-label="Asleep 7 hours 12 minutes">7<small>h</small>12<small>min</small><em>asleep</em></p>
-    <div class="night" role="img" aria-label="Sleep stages. Awake around 02:10 and 04:35. REM 1 hour 46 minutes, light 4 hours 2 minutes, deep 1 hour 24 minutes. Lowest heart rate 52 at 04:50.">
-      <div class="lane"><p><b>Awake</b>02:10 and 04:35</p><div class="track" data-s="W" style="--c:#fff"></div></div>
-      <div class="lane"><p><b>REM</b>1 h 46 min</p><div class="track" data-s="R" style="--c:var(--rem)"></div></div>
-      <div class="lane"><p><b>Light</b>4 h 02 min</p><div class="track" data-s="L" style="--c:var(--light)"></div></div>
-      <div class="lane"><p><b>Deep</b>1 h 24 min</p><div class="track" data-s="D" style="--c:var(--deep)"></div></div>
-      <div class="axis">
-        <span>23:18</span>
-        <span class="hr"><svg viewBox="0 0 24 24"><path d="M12 21S3 15 3 8.500A4.800 4.800 0 0112 6a4.800 4.800 0 019 2.500C21 15 12 21 12 21z"/></svg>52 bpm <small>04:50</small></span>
-        <span class="end">06:46</span>
+  <section class="view" id="night">
+    <header><h1>Last night</h1><span>Friday, 1 January</span></header>
+    <div class="hero">
+      <div class="figure" aria-label="Asleep 7 hours 12 minutes">7<small>h</small>12<small>min</small></div>
+      <p>asleep, in bed 23:18 to 06:46</p>
+    </div>
+
+    <div class="block">
+      <svg class="chart" id="chart" viewBox="0 0 330 180" role="img" aria-label="Sleep stages from 23:18 to 06:46. Awake at 02:10 and 04:35. Lowest heart rate 52 at 04:50."></svg>
+      <div class="stages">
+        <button data-s="3" aria-pressed="false" style="--c:var(--deep)"><span><i></i>Deep</span><b>1 h 24</b></button>
+        <button data-s="2" aria-pressed="false" style="--c:var(--light)"><span><i></i>Light</span><b>4 h 02</b></button>
+        <button data-s="1" aria-pressed="false" style="--c:var(--rem)"><span><i></i>REM</span><b>1 h 46</b></button>
+        <button data-s="0" aria-pressed="false" style="--c:var(--dawn)"><span><i></i>Awake</span><b>16 min</b></button>
       </div>
     </div>
 
-    <section class="week" aria-labelledby="wk">
-      <h2 id="wk">7 nights <span>Average 7 h 10 min</span></h2>
-      <ol class="bars" id="bars"></ol>
-      <div class="tip">
-        <span class="disc"><svg class="i cupi" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 10h1.500a2.500 2.500 0 010 5H17M8 3v2.500M12.500 3v2.500"/></svg></span>
-        <div><b>No coffee after 16:00</b><p>On days you have it, you sleep 38 min less</p></div>
-      </div>
-    </section>
+    <div class="block">
+      <div class="title"><h2>Seven nights</h2><span class="meta">Average 6 h 58</span></div>
+      <div class="week" id="week"></div>
+    </div>
 
-    <div class="alarm">
-      <button class="time" id="edit" aria-label="Change tonight's alarm time"><span id="t">06:45</span><small>tonight</small></button>
-      <button class="commit" id="set" aria-pressed="false">Set alarm</button>
+    <div class="block tip">
+      <span class="cup" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></span>
+      <div><h2>38 min less sleep</h2><span class="meta">with coffee after 16:00</span></div>
+      <button class="remind" id="remind" aria-pressed="false">Remind me</button>
     </div>
   </section>
 
   <section class="view" id="trends" hidden>
-    <p class="big">Trends</p>
-    <ul class="rows">
-      <li>Asleep, 7 nights<span>7 h 10 min</span></li>
-      <li>With late coffee<span>6 h 43 min</span></li>
-      <li>Without late coffee<span>7 h 21 min</span></li>
-    </ul>
+    <h1 class="page-title">Trends</h1>
+    <div class="block">
+      <div class="row"><span>Asleep, 7 nights</span><span>6 h 58 average</span></div>
+      <div class="row"><span>Nights with late coffee</span><span>6 h 36 average</span></div>
+      <div class="row"><span>Nights without</span><span>7 h 14 average</span></div>
+      <div class="row"><span>Longest night</span><span>Sunday, 7 h 28</span></div>
+    </div>
   </section>
+
   <section class="view" id="profile" hidden>
-    <p class="big">Profile</p>
-    <ul class="rows">
-      <li>Sleep goal<span>7 h 30 min</span></li>
-      <li>Usual bedtime<span>23:15</span></li>
-      <li>Alarm sound<span>Soft rain</span></li>
-    </ul>
+    <h1 class="page-title">Profile</h1>
+    <div class="block">
+      <div class="row"><span>Nora Lindqvist</span><span>nora@example.com</span></div>
+      <div class="row"><span>Usual bedtime</span><span>23:15</span></div>
+      <div class="row"><span>Coffee reminder</span><span id="remState">Off</span></div>
+    </div>
   </section>
 
-  <nav aria-label="Main">
-    <button data-v="sleep" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg>Sleep</button>
-    <button data-v="trends"><svg class="i" viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg>Trends</button>
-    <button data-v="profile"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>Profile</button>
-  </nav>
-  <div class="home"></div>
+  <div class="bar">
+    <nav aria-label="Main">
+      <button data-v="night" aria-current="page"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg>Night</button>
+      <button data-v="trends"><svg class="ic" viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg>Trends</button>
+      <button data-v="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4-6 8-6s7 1.500 8 6"/></svg>Profile</button>
+    </nav>
+    <button class="alarm" id="alarm" aria-haspopup="dialog">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M4 6l3-3M20 6l-3-3"/></svg>
+      <span><span id="alarmLabel">Alarm tonight</span><b id="alarmTime">06:45</b></span>
+    </button>
+  </div>
 
-  <div class="scrim" id="scrim" hidden></div>
-  <dialog id="sheet" aria-labelledby="sh">
-    <div class="grab"></div>
-    <div class="head"><button id="cancel">Cancel</button><span id="sh">Tonight's alarm</span><span style="width:56px"></span></div>
-    <div class="step"><button id="minus" aria-label="5 minutes earlier">−</button><output id="o">06:45</output><button id="plus" aria-label="5 minutes later">+</button></div>
-    <button class="commit" id="save">Set alarm for 06:45</button>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><button class="text" id="cancel">Cancel</button><h2 id="sheetTitle">Alarm tonight</h2><button class="text" id="off">Turn off</button></div>
+    <div class="stepper">
+      <button data-step="-5" aria-label="5 minutes earlier">−</button>
+      <output id="draft" aria-live="polite">06:45</output>
+      <button data-step="5" aria-label="5 minutes later">+</button>
+    </div>
+    <button class="commit" id="set">Set alarm for 06:45</button>
   </dialog>
 </main>
+
 <script>
-const $=s=>document.querySelector(s);
-// minutes after 23:18: [stage, from, to]
-const night="L0 18,D18 60,L60 82,R82 96,L96 118,D118 146,L146 172,W172 181,L181 212,D212 226,L226 262,R262 292,L292 317,W317 324,L324 346,R346 382,L382 414,R414 440,L440 448";
-night.split(",").forEach(x=>{const s=x[0],[a,b]=x.slice(1).split(" ").map(Number);
-  const i=document.createElement("i");i.style.left=a/4.48+"%";i.style.width=(b-a)/4.48+"%";$(`[data-s=${s}]`).append(i)});
+const $=id=>document.getElementById(id);
+/* stages: 0 awake, 1 REM, 2 light, 3 deep; minutes from 23:18 */
+const night=[[2,18],[3,40],[2,30],[1,16],[2,22],[3,28],[2,18],[0,8],[2,22],[3,16],[2,40],[1,34],[2,25],[0,8],[2,24],[1,26],[2,30],[1,30],[2,13]];
+const names=['Awake','REM','Light','Deep'], col=['var(--dawn)','var(--rem)','var(--light)','var(--deep)'];
+const clock=m=>{m=(m+1440)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const k=330/448; let t=0, segs='', links='', prev;
+for(const [s,d] of night){
+  const x=t*k, y=20+s*30;
+  if(prev!==undefined) links+=`<path d="M${x} ${20+Math.min(s,prev)*30+13}V${20+Math.max(s,prev)*30+13}" stroke="#4A4F6B" stroke-width="1"/>`;
+  segs+=`<rect class="seg" data-s="${s}" x="${x+.5}" y="${y}" width="${Math.max(d*k-1,5)}" height="26" rx="${s?6:3}" fill="${col[s]}"><title>${names[s]} ${clock(1398+t)} to ${clock(1398+t+d)}</title></rect>`;
+  prev=s; t+=d;
+}
+const hx=332*k;
+$('chart').innerHTML=
+  `<text x="${176*k}" y="12" text-anchor="middle" style="fill:var(--dawn)">02:10</text><text x="${321*k}" y="12" text-anchor="middle" style="fill:var(--dawn)">04:35</text>`+
+  links+segs+
+  `<path d="M${hx} 20V154" stroke="#fff" stroke-width="1" stroke-dasharray="2 3"/><circle cx="${hx}" cy="154" r="3.500" fill="#fff"/>`+
+  `<text x="0" y="176">23:18</text><text x="330" y="176" text-anchor="end">06:46</text>`+
+  `<text x="${hx-10}" y="158.5" text-anchor="end" style="fill:#fff;font-size:13px">♥ Lowest 52 bpm at 04:50</text>`;
 
-const cup=$(".cupi").outerHTML.replace("i cupi","i");
-[["Sat",450],["Sun",444],["Mon",399,1],["Tue",440],["Wed",407,1],["Thu",438],["Fri",432]].forEach(([d,m,c],n)=>{
-  const t=`${m/60|0}:${String(m%60).padStart(2,"0")}`;
-  $("#bars").insertAdjacentHTML("beforeend",`<li class="${n==6?"now":""}" aria-label="${d}: ${t} asleep${c?", coffee after 16:00":""}"><div class="col"><span>${t}</span><i style="--h:${(m/450*78).toFixed(1)}px"></i></div><span class="day">${d}</span><span class="cup">${c?cup:""}</span></li>`)});
+document.querySelectorAll('.stages button').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  document.querySelectorAll('.stages button').forEach(o=>o.setAttribute('aria-pressed',o===b&&on));
+  document.querySelectorAll('.seg').forEach(r=>r.style.opacity=!on||r.dataset.s===b.dataset.s?1:.2);
+});
 
-let mins=405,draft=405;
-const fmt=m=>String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-const set=$("#set"),sheet=$("#sheet"),scrim=$("#scrim");
-const setOn=on=>{set.setAttribute("aria-pressed",on);set.textContent=on?"✓ Alarm set":"Set alarm"};
-set.onclick=()=>setOn(set.getAttribute("aria-pressed")!="true");
-const show=()=>{$("#o").textContent=fmt(draft);$("#save").textContent="Set alarm for "+fmt(draft)};
-const close=()=>{sheet.close();scrim.hidden=true;$("#edit").focus()};
-$("#edit").onclick=()=>{draft=mins;show();scrim.hidden=false;sheet.show();$("#plus").focus()};
-$("#minus").onclick=()=>{draft=(draft+1435)%1440;show()};
-$("#plus").onclick=()=>{draft=(draft+5)%1440;show()};
-$("#cancel").onclick=scrim.onclick=close;
-$("#save").onclick=()=>{mins=draft;$("#t").textContent=fmt(mins);setOn(true);close()};
-sheet.onkeydown=e=>{if(e.key=="Escape")close()};
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");
-  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=b.dataset.v)});
+$('week').innerHTML=[['Sat',390,1],['Sun',448],['Mon',405,1],['Tue',422],['Wed',393,1],['Thu',434],['Fri',432]].map(([d,m,c],i)=>{
+  const v=`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+  return `<div class="day${c?' coffee':''}${i===6?' now':''}" role="img" aria-label="${d}: ${v} asleep${c?', coffee after 16:00':''}"><span class="v">${v}</span><span class="track"><i style="height:${(m/480*80).toFixed(0)}px"></i></span><span>${d}</span></div>`}).join('');
+
+$('remind').onclick=e=>{
+  const b=e.currentTarget, on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on); b.textContent=on?'Set, 15:45':'Remind me'; $('remState').textContent=on?'15:45 daily':'Off';
+};
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(o=>o.removeAttribute('aria-current'));
+  b.setAttribute('aria-current','page');
+  ['night','trends','profile'].forEach(v=>$(v).hidden=v!==b.dataset.v);
+});
+
+let alarm=405, draft=405;
+const show=()=>{$('draft').textContent=clock(draft);$('set').textContent='Set alarm for '+clock(draft)};
+$('alarm').onclick=()=>{draft=alarm;show();$('sheet').showModal()};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{draft=(draft+ +b.dataset.step+1440)%1440;show()});
+$('cancel').onclick=()=>$('sheet').close();
+const apply=on=>{$('alarm').classList.toggle('off',!on);$('alarmLabel').textContent=on?'Alarm tonight':'Alarm off';$('alarmTime').textContent=clock(alarm);$('sheet').close()};
+$('set').onclick=()=>{alarm=draft;apply(true)};
+$('off').onclick=()=>apply(false);
 </script>
 </body>
 </html>
